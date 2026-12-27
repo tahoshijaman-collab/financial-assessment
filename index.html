@@ -1151,6 +1151,20 @@ if(reset){const r=reset.cloneNode(true);reset.replaceWith(r);r.addEventListener(
 const floating=document.createElement('div');
 floating.id='floatingSave';floating.innerHTML='<span data-k="saveMsg" aria-live="polite"></span><button type="button" class="primary">Save</button>';
 document.body.append(floating);
+const floatingCalc=document.createElement('button');
+floatingCalc.id='floatingCalc';
+floatingCalc.type='button';
+floatingCalc.className='primary';
+floatingCalc.title='Calculate assessment';
+floatingCalc.setAttribute('aria-label','Calculate assessment');
+floatingCalc.innerHTML='<span aria-hidden="true">=</span><span>Calculate</span>';
+document.body.append(floatingCalc);
+floatingCalc.addEventListener('click',()=>{
+  if(typeof calculate==='function')calculate();
+  const target=document.getElementById('section10');
+  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+  note('Assessment calculated.');
+});
 let queue=Promise.resolve();
 const queued=(id,withMaster)=>queue=queue.catch(()=>{}).then(()=>saveSelected(id,withMaster));
 const note=t=>floating.querySelector('[data-k=saveMsg]').textContent=t;
@@ -1325,10 +1339,12 @@ addEventListener('hashchange',route);route();
 #floatingSave{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 36px));padding:8px 8px 8px 12px;border:1.5px solid #aebed1;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(35,56,86,.18)}
 #floatingSave [data-k=saveMsg]{color:#52627a;font-size:12px;max-width:280px}
 #floatingSave button{min-height:42px;padding:10px 18px;border-radius:999px}
+#floatingCalc{position:fixed;right:18px;bottom:82px;z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(35,56,86,.18)}
+#floatingCalc span:first-child{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);font-size:18px;font-weight:900}
 main{padding-bottom:96px!important}
 @media print{.print-skip,#githubBar,#settingsImport,#pickDialog{display:none!important}#printName{display:block;font-weight:700}}
-@media(max-width:760px){#floatingSave{right:12px;bottom:12px;max-width:calc(100vw - 24px)}#floatingSave [data-k=saveMsg]{max-width:180px}}
-@media print{#floatingSave{display:none!important}}
+@media(max-width:760px){#floatingSave{right:12px;bottom:12px;max-width:calc(100vw - 24px)}#floatingSave [data-k=saveMsg]{max-width:180px}#floatingCalc{right:12px;bottom:76px}}
+@media print{#floatingSave,#floatingCalc{display:none!important}}
 </style>
 <script>
 function pickModal(title,items,okText,done){
