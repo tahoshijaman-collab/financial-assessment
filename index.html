@@ -251,7 +251,7 @@ input:focus,select:focus{border-color:#9a7b3f!important;box-shadow:0 0 0 3px #9a
 body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-serif;font-variant-numeric:lining-nums}
 </style>
 <style>
-.sponsor-panel .account-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.2fr) auto;align-items:start;gap:10px}
+.sponsor-panel .account-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.2fr) minmax(90px,auto) auto;align-items:start;gap:10px}
 .sponsor-panel .account-row .account-status{margin-top:0;min-height:40px;display:flex;align-items:center}
 .acct-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .acct-tiles>div{background:#fffdf8;border:1px solid #e4ddcc;border-radius:10px;padding:8px 12px;font-size:12px}
@@ -325,7 +325,6 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px"><h3 style="margin:0">A · Self funding (sponsor accounts)</h3><label for="sponsorCount" style="display:flex;align-items:center;gap:6px;margin:0">Sponsor <select id="sponsorCount" style="width:auto"><option value="1">1</option><option value="2">2</option></select></label></div>
       <p class="sub">এক বা দুইজন স্পন্সরের অ্যাকাউন্ট যোগ করুন। শুধু অ্যাকাউন্টের ধরন, ব্যালেন্স এবং কতদিন ধরে টাকা রাখা আছে তা দিন।</p>
       <input id="fundTargetBDT" type="hidden" value="1500000" disabled>
-      </div>
       <div id="sponsorAccountPanels"></div>
       <div class="metrics" style="margin-top:16px">
       </div>
