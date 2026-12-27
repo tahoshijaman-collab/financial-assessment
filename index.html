@@ -938,7 +938,31 @@ async function loadNewest(){
   if(!cfg.owner||!cfg.repo)return;
   try{
     const root=await api('students');
-    if(!root){say('No saved students yet. The folder is created on the first Save.');return}
+    if(!root){
+      const master=await api('master.json');
+      if(!master||!master.content){say('No saved students yet. The folder is created on the first Save.');return}
+      const snapshot=JSON.parse(dec(master.content));
+      if(snapshot.format!=='StudyPermitMaster'||!Array.isArray(snapshot.students)){throw new Error('Invalid master.json')}
+
+      const masterIds=new Set();
+      let loaded=0;
+      for(const item of snapshot.students){
+        if(!item||!item.id||!item.data||!item.data.fields)continue;
+        masterIds.add(item.id);
+        const old=store.profiles[item.id];
+        if(old&&old.dirty)continue;
+        const name=item.name||item.data.fields.studentName||item.id;
+        store.profiles[item.id]={name,data:copy(item.data),savedData:copy(item.data),dirty:false};
+        loaded++;
+      }
+      for(const [id,p] of Object.entries(store.profiles)){
+        if(id!==DRAFT&&!masterIds.has(id)&&!p.dirty)delete store.profiles[id];
+      }
+      if(store.current===DRAFT&&real().length)show(real()[0][0]);
+      else if(!store.profiles[store.current])store.current=Object.keys(store.profiles)[0];
+      persist();paint();say(loaded+' student profile(s) loaded from master.json.');
+      return;
+    }
     const entries=Array.isArray(root)?root:[];
     const candidates=[];
     for(const e of entries){
