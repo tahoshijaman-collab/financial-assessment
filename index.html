@@ -779,7 +779,7 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ }};
 const copy=o=>JSON.parse(JSON.stringify(o));
 const DRAFT='new-student-draft';
 const TOKEN_KEY='study_permit_token';
-let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:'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'||read(TOKEN_KEY,'')};
+let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:read(TOKEN_KEY,'')};
 let store=read(STORE,null);
 const real=()=>Object.entries(store.profiles).filter(([id])=>id!==DRAFT);
 const cur=()=>store.profiles[store.current];
@@ -837,10 +837,11 @@ function paint(){
   const n=document.querySelector('.brand-name');if(n)n.textContent=cur().name;
   document.title=cur().name+' | Study Permit Financial Assessment';
 }
+const sig=d=>JSON.stringify({...d,savedAt:0});
 function capture(){
   const p=cur();if(!p)return false;
-  const d=collectAssessment(),before=JSON.stringify(p.data);
-  if(before===JSON.stringify(d))return false;
+  const d=collectAssessment();
+  if(sig(p.data)===sig(d))return false;
   p.data=d;p.dirty=true;
   const name=(d.fields.studentName||'').trim();if(name)p.name=name;
   persist();paint();return true;
@@ -913,12 +914,21 @@ async function putMaster(){
   const path=`${dir}/master_${base}${suffix}.json`;
   return api(path,{method:'PUT',body:{message:'Create master snapshot',branch:cfg.branch,content:enc(JSON.stringify(masterData(),null,2))}});
 }
-async function saveSelected(id){
+function ensureProfile(){
+  if(store.current!==DRAFT)return;
+  capture();
+  const name=(cur().data.fields.studentName||'').trim();if(!name)return;
+  const id=idFor(name);
+  store.profiles[id]={...cur(),name,dirty:true};delete store.profiles[DRAFT];store.current=id;
+  persist();paint();
+}
+async function saveSelected(id,withMaster=true){
   capture();const p=store.profiles[id];if(!p||id===DRAFT)throw new Error('Select or add a student first');
   if(!cfg.token)throw new Error('Enter a GitHub token in Settings');
-  await putUnique('students',id,{id,name:p.name,data:p.data},'Save '+p.name);
-  p.savedData=copy(p.data);p.dirty=false;
-  await putMaster();
+  const snap=copy(p.data);
+  await putUnique('students',id,{id,name:p.name,data:snap},'Save '+p.name);
+  p.savedData=snap;p.dirty=sig(p.data)!==sig(snap);
+  if(withMaster)await putMaster();
   persist();paint();
 }
 function ready(){return cfg.owner&&cfg.repo&&cfg.token}
@@ -928,7 +938,7 @@ async function loadNewest(){
   if(!cfg.owner||!cfg.repo)return;
   try{
     const root=await api('students');
-    if(!root)throw new Error('Student folder not found');
+    if(!root){say('No saved students yet. The folder is created on the first Save.');return}
     const entries=Array.isArray(root)?root:[];
     const candidates=[];
     for(const e of entries){
@@ -1092,11 +1102,31 @@ if(reset){const r=reset.cloneNode(true);reset.replaceWith(r);r.addEventListener(
 const floating=document.createElement('div');
 floating.id='floatingSave';floating.innerHTML='<span data-k="saveMsg" aria-live="polite"></span><button type="button" class="primary">Save</button>';
 document.body.append(floating);
+let queue=Promise.resolve();
+const queued=(id,withMaster)=>queue=queue.catch(()=>{}).then(()=>saveSelected(id,withMaster));
+const note=t=>floating.querySelector('[data-k=saveMsg]').textContent=t;
+// auto-save: a new JSON 30 seconds after the last change
+const pending=new Set();let lastEdit=0;
+const edited=e=>{if(e.isTrusted){pending.add(store.current);lastEdit=Date.now()}};
+const form=document.querySelector('main section');
+form.addEventListener('input',edited);form.addEventListener('change',edited);
+form.addEventListener('click',e=>{if(e.target.closest('[data-add-account],[data-remove-account],#incomeAdd,[data-remove]'))edited(e)});
+setInterval(async()=>{
+  if(!lastEdit||Date.now()-lastEdit<30000||!ready())return;
+  lastEdit=0;capture();
+  if(pending.delete(DRAFT)){ensureProfile();if(store.current!==DRAFT)pending.add(store.current)}
+  const ids=[...pending].filter(id=>store.profiles[id]&&store.profiles[id].dirty);pending.clear();
+  for(const id of ids){
+    try{await queued(id,false);note('Auto-saved: '+store.profiles[id].name)}
+    catch(e){note('Auto-save failed: '+e.message)}
+  }
+},1000);
 floating.querySelector('button').addEventListener('click',()=>{
-  capture();optionModal('Save which student?',real().map(([id,p])=>({label:p.name+(p.dirty?' •':''),value:id,checked:id===store.current})),'Save',async(id)=>{
+  capture();ensureProfile();
+  if(!real().length){note('Student name likhun, tarpor Save chapun.');return}optionModal('Save which student?',real().map(([id,p])=>({label:p.name+(p.dirty?' •':''),value:id,checked:id===store.current})),'Save',async(id)=>{
     try{
       show(id);
-      await saveSelected(id);
+      await queued(id,true);
       floating.querySelector('[data-k=saveMsg]').textContent='Saved successfully.';
     }catch(e){floating.querySelector('[data-k=saveMsg]').textContent='Save failed: '+e.message}
   });
