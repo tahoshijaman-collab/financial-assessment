@@ -1155,16 +1155,12 @@ const floatingCalc=document.createElement('button');
 floatingCalc.id='floatingCalc';
 floatingCalc.type='button';
 floatingCalc.className='primary';
-floatingCalc.title='Calculate assessment';
-floatingCalc.setAttribute('aria-label','Calculate assessment');
-floatingCalc.innerHTML='<span aria-hidden="true">=</span><span>Calculate</span>';
+floatingCalc.title='Open calculator';
+floatingCalc.setAttribute('aria-label','Open calculator');
+floatingCalc.setAttribute('onclick','openCalculator()');
+floatingCalc.innerHTML='<span aria-hidden="true">=</span><span>Calculator</span>';
 document.body.append(floatingCalc);
-floatingCalc.addEventListener('click',()=>{
-  if(typeof calculate==='function')calculate();
-  const target=document.getElementById('section10');
-  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-  note('Assessment calculated.');
-});
+floatingCalc.addEventListener('click',()=>{if(typeof openCalculator==='function')openCalculator()});
 let queue=Promise.resolve();
 const queued=(id,withMaster)=>queue=queue.catch(()=>{}).then(()=>saveSelected(id,withMaster));
 const note=t=>floating.querySelector('[data-k=saveMsg]').textContent=t;
@@ -1341,6 +1337,24 @@ addEventListener('hashchange',route);route();
 #floatingSave button{min-height:42px;padding:10px 18px;border-radius:999px}
 #floatingCalc{position:fixed;right:18px;bottom:82px;z-index:40;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(35,56,86,.18)}
 #floatingCalc span:first-child{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);font-size:18px;font-weight:900}
+#calculatorDialog{border:1.5px solid #b8c7d9;border-radius:14px;padding:16px;width:min(390px,92vw);background:#fbfaf6;color:#2f3542;box-shadow:0 18px 50px rgba(31,47,74,.28)}
+#calculatorDialog::backdrop{background:rgba(10,18,32,.55)}
+.calc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.calc-head h3{margin:0;font-size:18px;color:#1f2f4a}
+.calc-head button{padding:6px 10px}
+.calc-tabs{display:flex;gap:8px;margin-bottom:12px}
+.calc-tabs button{flex:1}
+.calc-tabs button.active{background:#1f2f4a;color:#fff}
+.calc-panel{min-height:320px}
+#calcExpression{height:58px;margin-bottom:10px;text-align:right;font-size:24px;font-variant-numeric:tabular-nums}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-grid button{min-height:52px;font-size:17px;background:#f1ede3;border:1px solid #d6cdb8;color:#2f3542}
+.calc-grid button.calc-action{background:#e6edf5;color:#1f2f4a}
+.calc-grid button.primary{background:#1f2f4a;color:#fff}
+.calc-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.calc-dates label{display:block;margin-bottom:4px}
+.calc-calc-date{width:100%}
+.calc-result{min-height:44px;margin-top:12px;padding:10px;border:1px solid #d6cdb8;border-radius:9px;background:#f4f0e4;color:#1f2f4a;font-weight:750}
 main{padding-bottom:96px!important}
 @media print{.print-skip,#githubBar,#settingsImport,#pickDialog{display:none!important}#printName{display:block;font-weight:700}}
 @media(max-width:760px){#floatingSave{right:12px;bottom:12px;max-width:calc(100vw - 24px)}#floatingSave [data-k=saveMsg]{max-width:180px}#floatingCalc{right:12px;bottom:76px}}
@@ -1372,6 +1386,145 @@ function openPrint(){
   });
 }
 addEventListener('afterprint',()=>document.querySelectorAll('.print-skip').forEach(c=>c.classList.remove('print-skip')));
+
+function openCalculator(){
+  document.getElementById('calculatorDialog')?.remove();
+  const d=document.createElement('dialog');
+  d.id='calculatorDialog';
+  d.innerHTML=`
+    <div class="calc-head"><h3>Calculators</h3><button type="button" class="ghost" data-close aria-label="Close calculator">✕</button></div>
+    <div class="calc-tabs" role="tablist">
+      <button type="button" class="secondary" data-tab="number" role="tab">Number</button>
+      <button type="button" class="secondary" data-tab="date" role="tab">Date difference</button>
+    </div>
+    <div data-panel="number" class="calc-panel">
+      <input id="calcExpression" type="text" inputmode="decimal" aria-label="Calculation expression" value="0" readonly>
+      <div class="calc-grid" aria-label="Calculator buttons">
+        <button type="button" data-key="C" class="calc-action">C</button>
+        <button type="button" data-key="(">(</button>
+        <button type="button" data-key=")">)</button>
+        <button type="button" data-key="/" class="calc-action">÷</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><button type="button" data-key="*" class="calc-action">×</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="-" class="calc-action">−</button>
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="+" class="calc-action">+</button>
+        <button type="button" data-key="back" class="calc-action">⌫</button><button type="button" data-key="0">0</button><button type="button" data-key=".">.</button><button type="button" data-key="=" class="primary">=</button>
+      </div>
+      <div id="calcError" class="calc-result" aria-live="polite"></div>
+    </div>
+    <div data-panel="date" class="calc-panel" hidden>
+      <div class="calc-dates">
+        <div><label for="calcDateFrom">From date</label><input id="calcDateFrom" type="date"></div>
+        <div><label for="calcDateTo">To date</label><input id="calcDateTo" type="date"></div>
+      </div>
+      <button type="button" class="primary calc-calc-date">Calculate difference</button>
+      <div id="calcDateResult" class="calc-result" aria-live="polite"></div>
+    </div>`;
+  document.body.append(d);
+
+  const expression=d.querySelector('#calcExpression');
+  const error=d.querySelector('#calcError');
+  const setExpression=value=>{
+    expression.value=value;
+  };
+  d.querySelectorAll('[data-tab]').forEach(tab=>{
+    tab.onclick=()=>{
+      d.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===tab));
+      d.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tab.dataset.tab);
+    };
+  });
+  d.querySelector('[data-tab="number"]').classList.add('active');
+  d.querySelector('[data-close]').onclick=()=>d.close();
+
+  d.querySelectorAll('[data-key]').forEach(button=>{
+    button.onclick=()=>{
+      const key=button.dataset.key;
+      if(key==='C'){setExpression('0');error.textContent='';return}
+      if(key==='back'){setExpression(expression.value.length>1?expression.value.slice(0,-1):'0');return}
+      if(key==='='){
+        try{
+          const value=evaluateExpression(expression.value);
+          if(!Number.isFinite(value))throw new Error('Result is not a finite number');
+          setExpression(Number.isInteger(value)?String(value):String(Number(value.toFixed(10))));
+          error.textContent='';
+        }catch(e){error.textContent='Invalid calculation';}
+        return;
+      }
+      const current=expression.value==='0'&&!/[().]/.test(key)?'':expression.value;
+      setExpression(current+key);
+    };
+  });
+
+  const today=new Date();
+  const todayUTC=new Date(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()));
+  const iso=d=>d.toISOString().slice(0,10);
+  d.querySelector('#calcDateFrom').value=iso(todayUTC);
+  d.querySelector('#calcDateTo').value=iso(todayUTC);
+  d.querySelector('.calc-calc-date').onclick=()=>{
+    const from=d.querySelector('#calcDateFrom').value,to=d.querySelector('#calcDateTo').value,result=d.querySelector('#calcDateResult');
+    if(!from||!to){result.textContent='Select both dates.';return}
+    const a=new Date(from+'T00:00:00Z'),b=new Date(to+'T00:00:00Z');
+    const diff=Math.round((b-a)/86400000);
+    const sign=diff<0?-1:1;
+    const start=new Date(Math.min(a,b)),end=new Date(Math.max(a,b));
+    let years=end.getUTCFullYear()-start.getUTCFullYear();
+    let months=end.getUTCMonth()-start.getUTCMonth();
+    let days=end.getUTCDate()-start.getUTCDate();
+    if(days<0){months--;const previousMonth=new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth(),0));days+=previousMonth.getUTCDate()}
+    if(months<0){years--;months+=12}
+    const words=[];
+    if(years)words.push(years+' year'+(years===1?'':'s'));
+    if(months)words.push(months+' month'+(months===1?'':'s'));
+    if(days||!words.length)words.push(days+' day'+(days===1?'':'s'));
+    result.textContent=Math.abs(diff)+' total day'+(Math.abs(diff)===1?'':'s')+(sign<0?' (reverse order)':'')+' · '+words.join(', ');
+  };
+  d.showModal();
+}
+
+function evaluateExpression(input){
+  const text=String(input).replace(/\s+/g,'');
+  let index=0;
+  const peek=()=>text[index];
+  const parseNumber=()=>{
+    const start=index;
+    if(peek()==='.')index++;
+    while(/[0-9]/.test(peek()||''))index++;
+    if(peek()==='.')index++;
+    while(/[0-9]/.test(peek()||''))index++;
+    if(index===start)throw new Error('Number expected');
+    return Number(text.slice(start,index));
+  };
+  const parseFactor=()=>{
+    if(peek()==='+'){index++;return parseFactor()}
+    if(peek()==='-'){index++;return -parseFactor()}
+    if(peek()==='('){index++;const value=parseExpression();if(peek()!==')')throw new Error('Closing parenthesis expected');index++;return value}
+    if(/[0-9.]/.test(peek()||''))return parseNumber();
+    throw new Error('Invalid expression');
+  };
+  const parseTerm=()=>{
+    let value=parseFactor();
+    while(peek()==='*'||peek()==='/'||peek()==='%'){
+      const op=text[index++];
+      const right=parseFactor();
+      if(op==='*')value*=right;
+      if(op==='/' ){if(right===0)throw new Error('Division by zero');value/=right}
+      if(op==='%' ){if(right===0)throw new Error('Division by zero');value%=right}
+    }
+    return value;
+  };
+  const parseExpression=()=>{
+    let value=parseTerm();
+    while(peek()==='+'||peek()==='-'){
+      const op=text[index++];
+      const right=parseTerm();
+      value=op==='+'?value+right:value-right;
+    }
+    return value;
+  };
+  if(!text)throw new Error('Empty expression');
+  const value=parseExpression();
+  if(index!==text.length)throw new Error('Unexpected character');
+  return value;
+}
 </script>
 </body>
 </html>
