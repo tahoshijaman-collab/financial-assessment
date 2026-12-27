@@ -812,6 +812,14 @@ document.querySelector('main').prepend(bar);
 const q=k=>bar.querySelector(`[data-k="${k}"]`);
 function say(t){const m=bar&&q('msg');if(m)m.textContent=t}
 const cur=()=>store.profiles[store.current];
+const DRAFT='new-student-draft';
+let typed=false;
+document.addEventListener('input',e=>{if(e.isTrusted&&e.target.closest('main section'))typed=true});
+const real=()=>Object.entries(store.profiles).filter(([id])=>id!==DRAFT);
+function idFor(name){
+  const base=name.normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u0980-\u09ff]+/g,'-').replace(/^-+|-+$/g,'')||'student';
+  let id=base,n=2;while(store.profiles[id]||id==='master')id=base+'-'+n++;return id;
+}
 const persist=()=>{};
 function paint(){
   q('pick').innerHTML='';
@@ -849,7 +857,7 @@ let busy=Promise.resolve();
 const queue=fn=>busy=busy.then(fn).catch(e=>say(e.message+'. Unsynced changes remain in this tab.'));
 
 async function push(id,manual){
-  const p=store.profiles[id];if(!p)return;
+  const p=store.profiles[id];if(!p||id===DRAFT)return;
   const remote=await api(path(id));
   if(remote&&remote.sha!==p.sha){
     if(!manual){p.conflict=true;persist();say(p.name+': GitHub has a different version. Press Save to GitHub or Load from GitHub.');return}
@@ -876,20 +884,20 @@ async function pull(manual){
     store.profiles[id]={name:j.name||id,data:j.data,sha:file.sha,dirty:false};n++;
     if(id===store.current)show(id);
   }
+  const d=store.profiles[DRAFT];
+  if(d&&!typed&&real().length){delete store.profiles[DRAFT];if(store.current===DRAFT)show(real()[0][0])}
   persist();paint();say(n+' student profile(s) loaded from GitHub.');
 }
 
 if(!store){
-  store={profiles:{},current:'student-a'};
-  const first=collectAssessment();
-  store.profiles['student-a']={name:first.fields.studentName||'Student A',data:first,dirty:false};
-  ['B','C','D'].forEach(x=>store.profiles['student-'+x.toLowerCase()]={name:'Student '+x,data:blank('Student '+x),dirty:false});
+  store={profiles:{},current:DRAFT};
+  store.current=DRAFT;store.profiles[DRAFT]={name:'New student',data:collectAssessment(),dirty:false};
   persist();paint();
 }else show(store.current);
 
 // Auto save: a few seconds after the last change, every edited student and master.json go to GitHub.
 let lastEdit=0,retryAt=0,saving=false,masterDue=false;
-const waiting=()=>Object.keys(store.profiles).filter(id=>store.profiles[id].dirty&&!store.profiles[id].conflict);
+const waiting=()=>Object.keys(store.profiles).filter(id=>id!==DRAFT&&store.profiles[id].dirty&&!store.profiles[id].conflict);
 setInterval(()=>{
   const now=Date.now();
   if(capture()){lastEdit=now;say(ready()?'Changes will be saved to GitHub…':'Not saved yet. Connect GitHub in Settings to save this profile.')}
@@ -909,7 +917,7 @@ q('pick').addEventListener('change',e=>{
   const next=e.target.value;capture();
   show(next);
 });
-const master=()=>({format:'StudyPermitMaster',version:1,savedAt:new Date().toISOString(),students:Object.entries(store.profiles).map(([id,p])=>({id,name:p.name,data:p.data}))});
+const master=()=>({format:'StudyPermitMaster',version:1,savedAt:new Date().toISOString(),students:real().map(([id,p])=>({id,name:p.name,data:p.data}))});
 function download(name,obj){
   const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');
   a.href=url;a.download=name.replace(/[\\/:*?"<>|]+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.json';
@@ -924,7 +932,7 @@ q('file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
     const m=JSON.parse(await f.text());
-    const list=(m.students||[]).filter(x=>x&&/^[\w-]+$/.test(x.id)&&x.data&&x.data.fields);
+    const list=(m.students||[]).filter(x=>x&&/^[\w\u0980-\u09ff-]+$/.test(x.id)&&x.data&&x.data.fields);
     if(m.format!=='StudyPermitMaster'||!list.length)throw new Error();
     if(!confirm('Import '+list.length+' student(s)? Profiles with the same ID will be replaced.'))return;
     capture();
@@ -944,6 +952,7 @@ const acts={
   imp(){q('file').click()},
   push(){
     capture();
+    if(!real().length){say('Type the student’s name in the box above and press Add student first.');return}
     if(!ready()){location.hash='settingsPage';q('cfgbox').hidden=false;say('Enter the repository and token first.');return}
     queue(async()=>{
       for(const id of Object.keys(store.profiles))await push(id,true);
@@ -955,14 +964,15 @@ const acts={
     const name=q('name').value.trim();
     if(!name){say('Type the new student’s name first.');return}
     capture();
-    const id='student-'+Date.now().toString(36);
-    const data=q('dup').checked?copy(cur().data):blank(name);data.fields.studentName=name;
+    const id=idFor(name),fromDraft=store.current===DRAFT;
+    const data=q('dup').checked||fromDraft?copy(cur().data):blank(name);
+    if(fromDraft)delete store.profiles[DRAFT];data.fields.studentName=name;
     store.profiles[id]={name,data,dirty:true};q('name').value='';show(id);say(name+' added.');
   },
   pull(){capture();queue(()=>pull(true))},
   del(){
     const id=store.current,p=cur();
-    if(Object.keys(store.profiles).length<2){say('Keep at least one student.');return}
+    if(id===DRAFT){say('This profile is not saved yet.');return}
     if(!confirm('Delete '+p.name+'?'))return;
     queue(async()=>{
       if(cfg.owner&&cfg.repo){
@@ -972,7 +982,9 @@ const acts={
           await api(path(id),{method:'DELETE',body:{message:'Delete '+p.name,sha:remote.sha,branch:cfg.branch}});
         }
       }
-      delete store.profiles[id];masterDue=true;show(Object.keys(store.profiles)[0]);say(p.name+' deleted.');
+      delete store.profiles[id];masterDue=true;
+      if(!real().length)store.profiles[DRAFT]={name:'New student',data:blank(''),dirty:false};
+      show(Object.keys(store.profiles)[0]);say(p.name+' deleted.');
     });
   },
   cfg(){q('cfgbox').hidden=!q('cfgbox').hidden},
@@ -985,7 +997,7 @@ const acts={
 bar.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a]()});
 bar.querySelectorAll('[data-c]').forEach(el=>el.value=cfg[el.dataset.c]||'');
 const localSave=document.getElementById('saveLocalBtn');
-if(localSave){const b=localSave.cloneNode(true);localSave.replaceWith(b);b.textContent='Save to GitHub';b.addEventListener('click',()=>{capture();if(!ready()){location.hash='settingsPage';q('cfgbox').hidden=false;say('Connect a GitHub repository and token to save this profile.');return}queue(async()=>{await push(store.current,true);await pushMaster()})})}
+if(localSave){const b=localSave.cloneNode(true);localSave.replaceWith(b);b.textContent='Save to GitHub';b.addEventListener('click',()=>{capture();if(!ready()){location.hash='settingsPage';q('cfgbox').hidden=false;say('Connect a GitHub repository and token to save this profile.');return}if(store.current===DRAFT){say('Type the student’s name at the top and press Add student first.');return}queue(async()=>{await push(store.current,true);await pushMaster()})})}
 const reset=document.getElementById('resetBtn');
 if(reset){const r=reset.cloneNode(true);reset.replaceWith(r);r.addEventListener('click',()=>{
   if(!confirm('Clear all entries for '+cur().name+'?'))return;
