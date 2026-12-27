@@ -290,12 +290,12 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
         <div><label for="tuitionMode">Tuition entry method</label><select id="tuitionMode"><option value="same">Same every year</option><option value="custom">Different tuition by year · enter separately</option></select></div>
         <div><label for="scholarshipMode">1st year scholarship?</label><select id="scholarshipMode"><option value="no">No</option><option value="yes">Yes</option></select></div>
 <div id="scholarshipWrap" hidden><label for="scholarship">Scholarship amount (CAD)</label><input id="scholarship" type="number" min="0" step="1" value="" placeholder="Amount"></div>
-<div id="annualTuitionWrap"><label for="annualTuition">Annual tuition (CAD)</label><input id="annualTuition" type="number" min="0" step="0.01" value="31400"><div class="help" id="tuitionMultiplyNote">3 academic years × CAD 31,400 = CAD 94,200 tuition total.</div><div class="help" id="tuitionBDTBreakdown" aria-live="polite">BDT equivalent will appear here.</div></div>
+<div id="annualTuitionWrap"><label for="annualTuition">Annual tuition (CAD)</label><input id="annualTuition" type="number" min="0" step="0.01" value=""><div class="help" id="tuitionMultiplyNote">3 academic years × CAD 31,400 = CAD 94,200 tuition total.</div><div class="help" id="tuitionBDTBreakdown" aria-live="polite">BDT equivalent will appear here.</div></div>
         <div id="customTuitionFields" class="fields full" hidden>
-          <div><label for="tuition1">Year 1 tuition (CAD)</label><input class="tuition" id="tuition1" type="number" min="0" step="0.01" value="31400"></div>
-          <div><label for="tuition2">Year 2 tuition (CAD)</label><input class="tuition" id="tuition2" type="number" min="0" step="0.01" value="31400"></div>
-          <div><label for="tuition3">Year 3 tuition (CAD)</label><input class="tuition" id="tuition3" type="number" min="0" step="0.01" value="31400"></div>
-          <div id="year4TuitionWrap"><label for="tuition4">Year 4 tuition (CAD)</label><input class="tuition" id="tuition4" type="number" min="0" step="0.01" value="31400"></div>
+          <div><label for="tuition1">Year 1 tuition (CAD)</label><input class="tuition" id="tuition1" type="number" min="0" step="0.01" value=""></div>
+          <div><label for="tuition2">Year 2 tuition (CAD)</label><input class="tuition" id="tuition2" type="number" min="0" step="0.01" value=""></div>
+          <div><label for="tuition3">Year 3 tuition (CAD)</label><input class="tuition" id="tuition3" type="number" min="0" step="0.01" value=""></div>
+          <div id="year4TuitionWrap"><label for="tuition4">Year 4 tuition (CAD)</label><input class="tuition" id="tuition4" type="number" min="0" step="0.01" value=""></div>
         </div>
         <div class="help full" id="customTuitionBDTBreakdown" aria-live="polite" hidden>BDT equivalent will appear here.</div>
         <div class="summaryline full"><span>Total tuition · full program (CAD)</span><strong id="tuitionTotalCAD">CAD 0</strong></div>
@@ -313,7 +313,12 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
         <div class="summaryline"><span>Total required liquid funds (BDT)</span><strong id="sponsorTargetTotalBDT">৳0</strong></div>
         <div class="summaryline"><span>Less: sponsor's entered liquid funds</span><strong id="sponsorTargetAvailableBDT">৳0</strong></div>
         <div class="summaryline"><span>Additional funds shortfall</span><strong id="sponsorTargetGapBDT">৳0</strong></div>
-      </div>
+      <div id="intakeBox" style="grid-column:1/-1;border-top:2px solid #71d7b4;margin-top:14px;padding-top:12px">
+<h3 style="margin:0 0 8px">Intake &amp; fund timeline</h3>
+<label for="intake">Intake (ক্লাস শুরু)</label><select id="intake"><option value="">Select intake</option><option value="2027-01">January 2027</option><option value="2027-05">May 2027</option><option value="2027-06">June 2027</option><option value="2027-09">September 2027</option><option value="2028-01">January 2028</option><option value="2028-05">May 2028</option><option value="2028-06">June 2028</option><option value="2028-09">September 2028</option><option value="2029-01">January 2029</option><option value="2029-05">May 2029</option><option value="2029-06">June 2029</option><option value="2029-09">September 2029</option></select>
+<div id="intakeSummary" style="margin:10px 0;font-weight:600"></div><div id="intakeRows"></div>
+<input type="date" id="uniDone" aria-label="কবে হয়েছে" hidden><input type="date" id="prepDone" aria-label="কবে হয়েছে" hidden><input type="date" id="visaDone" aria-label="কবে হয়েছে" hidden></div>
+</div>
 
     <div class="card span-12" id="section02">
       <h2>03 · Liquid funds</h2>
@@ -330,8 +335,8 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
       <div class="summaryline"><span>Savings share of all liquid funds</span><strong id="savingsShare">0%</strong></div>
             <div id="sectionBank" style="margin-top:28px;scroll-margin-top:18px"><h3>B · Investor funding (repayable after studies) &amp; FDR</h3><p class="sub">Borrowed study funding, kept separate from the sponsor's own funds. It is counted only when the agreement box is ticked.</p><div class="fields"><div><label for="investorStructure">Investor money goes into</label><select id="investorStructure"><option value="fdr">FDR only</option><option value="savings">Savings account only (Pubali Bank)</option><option value="both">Both FDR and Savings</option></select></div>
 <div id="savAmountWrap" hidden><label for="savAmount">Savings loan amount (BDT, incl. margin)</label><input id="savAmount" type="number" min="0" step="100000" value="" placeholder="e.g. 1500000"></div>
-<div id="savMonthsWrap" hidden><label for="savMonths">Savings tenure</label><select id="savMonths"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select></div>
-<div><label for="loanMode">Amount method</label><select id="loanMode"><option value="auto">Target minus sponsor funds</option><option value="manual">Enter manually</option></select></div><div><label for="bankLoanAmount">Investor funding amount (BDT)</label><input id="bankLoanAmount" type="number" min="0" value="0" ></div><div><label for="fdrMarginPct">FDR margin (%)</label><input id="fdrMarginPct" type="number" min="0" value="10" ></div><div><label for="fdrChargePct">FDR service charge (% of FDR part)</label><input id="fdrChargePct" type="number" min="0" value="2" ></div><div><label for="fdrProfitPct">Expected FDR profit (% yearly)</label><input id="fdrProfitPct" type="number" min="0" value="8.5" ></div><div><label for="fdrTaxPct">Tax on FDR profit (%)</label><input id="fdrTaxPct" type="number" min="0" value="10" ></div><div><label for="fdrMonths">FDR duration (months)</label><input id="fdrMonths" type="number" min="0" value="12" ></div><div><label for="invFdrMonths">Investor FDR money held for (months)</label><input id="invFdrMonths" type="number" min="0" step="0.5" value="0"></div>
+<div id="savMonthsWrap" hidden><label for="savMonths">Savings tenure</label><select id="savMonths"><option value="" selected>Select</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6">6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option><option value="12">12 months</option></select></div>
+<div><label for="loanMode">Amount method</label><select id="loanMode"><option value="auto">Target minus sponsor funds</option><option value="manual">Enter manually</option></select></div><div><label for="bankLoanAmount">Investor funding amount (BDT)</label><input id="bankLoanAmount" type="number" min="0" value="0" ></div><div><label for="fdrMarginPct">FDR margin (%)</label><input id="fdrMarginPct" type="number" min="0" value="10" ></div><div><label for="fdrChargePct">FDR service charge (% of FDR part)</label><input id="fdrChargePct" type="number" min="0" value="2" ></div><div><label for="fdrProfitPct">Expected FDR profit (% yearly)</label><input id="fdrProfitPct" type="number" min="0" value="8.5" ></div><div><label for="fdrTaxPct">Tax on FDR profit (%)</label><input id="fdrTaxPct" type="number" min="0" value="10" ></div><div><label for="fdrMonths">FDR duration (months)</label><input id="fdrMonths" type="number" min="0" value="" ></div><div><label for="invFdrMonths">Investor FDR money held for (months)</label><input id="invFdrMonths" type="number" min="0" step="0.5" value="0"></div>
           <div><label for="invSavMonths">Investor savings money held for (months)</label><input id="invSavMonths" type="number" min="0" step="0.5" value="0"></div><div class="full"><label><input type="checkbox" id="agreement" style="width:auto"> Signed agreement on file: the student can spend this money in Canada during studies, and none is returned or locked before then</label></div></div><div id="savResult" style="overflow-x:auto"></div><div class="summaryline"><span>Required liquid funds target</span><strong id="bankTargetBreakdown">—</strong></div><div class="summaryline"><span>Sponsor's own liquid funds</span><strong id="bankOwnFundsBreakdown">—</strong></div><div class="summaryline"><span>Funding gap before investor funding</span><strong id="bankShortfallBreakdown">—</strong></div><div class="summaryline"><span>Investor funding amount</span><strong id="bankPrincipalDisplay">—</strong></div><div class="summaryline"><span>FDR margin deposit</span><strong id="fdrMargin">—</strong></div><div class="summaryline"><span>FDR service charge</span><strong id="fdrCharges">—</strong></div><div class="summaryline"><span>Savings margin + excise duty</span><strong id="savChargeLine">—</strong></div><div class="summaryline"><span>Total bank charge (FDR + Savings)</span><strong id="bankChargeTotal">—</strong></div><div class="summaryline"><span>Net amount in FDR</span><strong id="fdrNetDeposit">—</strong></div><div class="summaryline"><span>Expected FDR profit after tax</span><strong id="fdrProfit">—</strong></div><div class="summaryline"><span>Expected amount at maturity (কম-বেশি হতে পারে, কতদিন টাকা রাখছেন তার উপর)</span><strong id="fdrReturn">—</strong></div><div class="summaryline"><span>Net FDR cost or benefit</span><strong id="fdrNetCost">—</strong></div><div style="margin:14px 0"><style>#termAgree:not(:checked)~#termBox{display:none}</style><input type="checkbox" id="termAgree" style="width:auto"> <label for="termAgree" style="display:inline;font-weight:700">Term agreement: আমি এই service নিচ্ছি এবং investor-এর টাকা ফেরত দিতে সম্মত</label><div id="termBox"><div class="summaryline"><span>Total repayable to investor</span><strong id="repayTotal">—</strong></div><div class="summaryline"><span>Status</span><strong id="investorStatus">—</strong></div><div class="callout">Declare this as repayable funding in the application. FDR figures are planning estimates; confirm the bank's written terms.</div></div></div></div>
       <div id="totalLiquid" style="margin-top:28px">
         <h3 style="margin:0 0 8px">C · Total liquid fund availability</h3>
@@ -354,7 +359,7 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
 #section05 .fields .help,#section05 .fields .amount-words{font-size:10.5px;margin-top:2px}
 @media(max-width:800px){#section05 .fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style><div class="fields">
-        <div><label for="fx">Exchange rate · BDT per CAD</label><input id="fx" type="number" min="0.01" step="0.0001" value="86.9910"><div class="help">১ CAD-এর বিপরীতে বাংলাদেশি টাকা।</div></div>
+        <div><label for="fx">Exchange rate · BDT per CAD</label><input id="fx" type="number" min="0.01" step="0.0001" value=""><div class="help">১ CAD-এর বিপরীতে বাংলাদেশি টাকা।</div></div>
         <div><label for="applicationFee">Application fee (CAD)</label><input id="applicationFee" type="number" min="0" step="1" value="" placeholder="Enter amount"><div class="help" id="applicationFeeBDT">BDT equivalent: ৳0</div></div>
         <div><label for="tuitionPaid">Tuition deposit (CAD)</label><input id="tuitionPaid" type="number" min="0" step="1" value="" placeholder="Enter deposit"><div class="help" id="tuitionPaidBDT">BDT equivalent: ৳0</div></div>
         <div><label for="refusalFee">Refusal-এ কর্তন (CAD)</label><input id="refusalFee" type="number" min="0" value="500"></div>
@@ -485,6 +490,26 @@ document.addEventListener('input',e=>{if(e.target.matches('input[type=number]'))
 
 let sponsorData=[{accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]}];
 const LOCAL_SAVE_KEY='tausif_canadian_study_permit_assessment_v2';
+const DAY=864e5,toDate=s=>new Date(s+'T00:00:00Z'),todayUTC=()=>{const n=new Date();return new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))};
+function addMonths(d,m){const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+m,1)),last=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(d.getUTCDate(),last));return x}
+function syncAges(){(sponsorData||[]).forEach(s=>s.accounts.forEach(a=>{if(!a.start)return;const s0=toDate(a.start),t=todayUTC();let n=Math.max(0,Math.round((t-s0)/DAY));n=t>=addMonths(s0,6)?Math.max(180,n):Math.min(179,n);a.age=n;a.unit='days'}))}
+function renderIntake(){
+ const sel=document.getElementById('intake'),rows=document.getElementById('intakeRows'),sum=document.getElementById('intakeSummary');if(!sel||!rows)return;
+ const show=d=>d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),num=n=>n.toLocaleString('bn-BD'),diff=(a,b)=>Math.round((a-b)/DAY),t=todayUTC();
+ const acc=(sponsorData[0]?.accounts||[]).filter(a=>Number(a.amount)>0),missing=acc.filter(a=>!a.start).length,dates=acc.map(a=>a.start).filter(Boolean).sort();
+ const fund=dates.length&&!missing?toDate(dates[dates.length-1]):null,mature=fund?addMonths(fund,6):null;
+ let head=mature?`ফান্ড ৬ মাস পূর্ণ হবে ${show(mature)}`+(mature>t?` · আর ${num(diff(mature,t))} দিন`:' · পূর্ণ হয়েছে'):(acc.length?'সেকশন ২-এ প্রতিটা অ্যাকাউন্টের শুরুর তারিখ দিন':'সেকশন ২-এ ফান্ডের পরিমাণ ও শুরুর তারিখ দিন');
+ if(!sel.value){sum.textContent=head;rows.innerHTML='';return}
+ const intake=toDate(sel.value+'-01'),visa=addMonths(intake,-1),prep=new Date(visa-20*DAY),uni=addMonths(prep,-2),lastFund=addMonths(visa,-6),bestFund=addMonths(prep,-6);
+ const row=(d,title,note,bad,id)=>{const v=id?document.getElementById(id).value:'';return `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.3)"><strong style="min-width:130px">${show(d)}</strong><div style="flex:1;min-width:160px">${title}<div style="font-size:12px;color:${bad?'#e5a15a':'inherit'}">${note}</div></div>${id?`<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-done="${id}" style="width:auto" ${v?'checked':''}>হয়েছে?</label>${v?`<input type="date" data-date="${id}" value="${v}" style="width:150px">`:''}`:''}</div>`};
+ const task=(d,title,id)=>{const v=document.getElementById(id).value,late=diff(v?toDate(v):t,d);return row(d,title,v?(late>0?`${num(late)} দিন দেরিতে হয়েছে`:'✓ সময়মতো হয়েছে'):(late>0?`⚠ ${num(late)} দিন দেরি`:`আর ${num(-late)} দিন`),late>0,id)};
+ const late=diff(fund||t,lastFund);
+ const fundNote=late>0?`⚠ ${num(late)} দিন দেরি`:fund?`✓ ${show(fund)} থেকে শুরু`:`আর ${num(-late)} দিন`;
+ rows.innerHTML=row(bestFund,'ফান্ড রাখা শুরু (প্রস্তাবিত)','ডকুমেন্ট প্রস্তুতির ৬ মাস আগে')+row(lastFund,'ফান্ড রাখা শুরুর শেষ দিন',fundNote,late>0)+task(uni,'ইউনিভার্সিটি অ্যাপ্লিকেশন','uniDone')+task(prep,'ভিসা ডকুমেন্ট প্রস্তুতি শুরু','prepDone')+task(visa,'ভিসা আবেদন','visaDone')+row(intake,'ক্লাস শুরু','ইনটেক');
+ if(mature&&mature>visa)head+=' · ⚠ ভিসার শেষ তারিখের পরে, পরের ইনটেক বিবেচনা করুন';
+ sum.textContent=head;
+}
+document.addEventListener('change',e=>{const id=e.target.dataset&&(e.target.dataset.done||e.target.dataset.date);if(id){const f=document.getElementById(id),n=new Date();f.value=e.target.dataset.done?(e.target.checked?new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10):''):e.target.value;renderIntake();f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}))}else if(e.target.id==='intake')renderIntake()});
 function collectAssessment(){
  const fields={};
  document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{
@@ -497,7 +522,7 @@ function collectAssessment(){
  return {format:'TausifStudyPermitAssessment',version:1,savedAt:new Date().toISOString(),fields,sponsorData,incomeSources,incomeItems:JSON.parse(JSON.stringify(incomeItems))};
 }
 function applyAssessment(data){
- document.getElementById('sponsorScenario').value='auto';document.getElementById('investorStructure').value='fdr';document.getElementById('savAmount').value='';document.getElementById('savMonths').value='6';document.getElementById('scholarshipMode').value='no';document.getElementById('scholarship').value='';$('invFdrMonths').value='0';$('invSavMonths').value='0';$('familyPeriod').value='1';
+ document.getElementById('sponsorScenario').value='auto';document.getElementById('investorStructure').value='fdr';document.getElementById('savAmount').value='';document.getElementById('savMonths').value='';document.getElementById('scholarshipMode').value='no';document.getElementById('scholarship').value='';$('invFdrMonths').value='0';$('invSavMonths').value='0';$('familyPeriod').value='1';['intake','uniDone','prepDone','visaDone'].forEach(id=>$(id).value='');
 
  if(!data||data.format!=='TausifStudyPermitAssessment'||!data.fields||typeof data.fields!=='object')throw new Error('This JSON file is not a valid Tausif assessment backup.');
  sponsorData=Array.isArray(data.sponsorData)&&data.sponsorData.length?data.sponsorData:[{accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]}];
@@ -529,13 +554,14 @@ const accountTypes=['FDR','Savings Account','Current Account','Sanchayapatra','D
 function maturityLabel(days){if(days>=180)return '<span class="status good">Matured · 6+ months</span>';const left=180-days,m=Math.floor(left/30),d=left%30;return `<span class="status partial">আর ${[m?m+' মাস':'',d?d+' দিন':''].filter(Boolean).join(' ')} বাকি</span>`}
 function ageDays(age,unit){return Math.max(0,Number(age)||0)*(unit==='weeks'?7:unit==='days'?1:30)}
 function renderSponsorPanels(){
+ syncAges();
  const count=1;const root=$('sponsorAccountPanels');root.innerHTML='';
  for(let si=0;si<count;si++){const sp=sponsorData[si];const panel=document.createElement('div');panel.className='sponsor-panel';panel.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0;color:#243b5a">Sponsor ${si+1} · Liquid fund accounts</h3><strong id="sponsorTotal${si}" style="color:#147a5b">৳0</strong></div><div id="accountList${si}"></div><button type="button" class="mini-btn" data-add-account="${si}">＋ Add Account</button><div class="acct-tiles"><div>Matured funds<strong id="sponsorMatured${si}">৳0</strong><span id="sponsorMaturedCad${si}">$0</span></div><div>Needs maturity<strong id="sponsorPending${si}">৳0</strong><span id="sponsorPendingCad${si}">$0</span></div><div>Savings balance<strong id="sponsorSavings${si}">৳0</strong><span id="sponsorSavingsCad${si}">$0</span></div></div>`;root.appendChild(panel);
-  const list=panel.querySelector('#accountList'+si);sp.accounts.forEach((a,ai)=>{const row=document.createElement('div');row.className='account-row';row.innerHTML=`<div><label>Account ${ai+1} · Type</label><select data-si="${si}" data-ai="${ai}" data-field="type">${accountTypes.map(t=>`<option ${a.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Amount (BDT)</label><input data-si="${si}" data-ai="${ai}" data-field="amount" type="number" min="0" step="1000" value="${a.amount}"></div><div><label>Held for</label><div style="display:flex;gap:5px"><input data-si="${si}" data-ai="${ai}" data-field="age" type="number" min="0" step="1" value="${a.age}" style="min-width:0"><select data-si="${si}" data-ai="${ai}" data-field="unit" style="width:104px;flex:none"><option value="days" ${a.unit==='days'?'selected':''}>Days</option><option value="weeks" ${a.unit==='weeks'?'selected':''}>Weeks</option><option value="months" ${a.unit==='months'?'selected':''}>Months</option></select></div></div><div><label>Maturity</label><div class="account-status">${maturityLabel(ageDays(a.age,a.unit))}</div></div><div><label>&nbsp;</label><button type="button" class="mini-btn" data-remove-account="${si}" data-ai="${ai}" aria-label="Remove account" title="Remove account">✕</button></div>`;list.appendChild(row)});
+  const list=panel.querySelector('#accountList'+si);sp.accounts.forEach((a,ai)=>{const row=document.createElement('div');row.className='account-row';row.innerHTML=`<div><label>Account ${ai+1} · Type</label><select data-si="${si}" data-ai="${ai}" data-field="type">${accountTypes.map(t=>`<option ${a.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Amount (BDT)</label><input data-si="${si}" data-ai="${ai}" data-field="amount" type="number" min="0" step="1000" value="${a.amount}"></div><div><label>কবে থেকে শুরু?</label><input type="date" data-si="${si}" data-ai="${ai}" data-field="start" value="${a.start||''}"></div><div><label>Held for</label><div style="display:flex;gap:5px"><input data-si="${si}" data-ai="${ai}" data-field="age" type="number" min="0" step="1" value="${a.age}" style="min-width:0"><select data-si="${si}" data-ai="${ai}" data-field="unit" style="width:104px;flex:none"><option value="days" ${a.unit==='days'?'selected':''}>Days</option><option value="weeks" ${a.unit==='weeks'?'selected':''}>Weeks</option><option value="months" ${a.unit==='months'?'selected':''}>Months</option></select></div></div><div><label>Maturity</label><div class="account-status">${maturityLabel(ageDays(a.age,a.unit))}</div></div><div><label>&nbsp;</label><button type="button" class="mini-btn" data-remove-account="${si}" data-ai="${ai}" aria-label="Remove account" title="Remove account">✕</button></div>`;list.appendChild(row)});
  }
  root.querySelectorAll('[data-add-account]').forEach(b=>b.addEventListener('click',()=>{sponsorData[Number(b.dataset.addAccount)].accounts.push({type:'Savings Account',amount:0,age:0,unit:'months'});renderSponsorPanels();calculate()}));
  root.querySelectorAll('[data-remove-account]').forEach(b=>b.addEventListener('click',()=>{const si=Number(b.dataset.removeAccount),ai=Number(b.dataset.ai);sponsorData[si].accounts.splice(ai,1);if(!sponsorData[si].accounts.length)sponsorData[si].accounts.push({type:'Savings Account',amount:0,age:0,unit:'months'});renderSponsorPanels();calculate()}));
- root.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{const si=Number(el.dataset.si),ai=Number(el.dataset.ai);sponsorData[si].accounts[ai][el.dataset.field]=el.dataset.field==='type'||el.dataset.field==='unit'?el.value:Number(el.value);const status=el.closest('.account-row').querySelector('.account-status');if(status)status.innerHTML=maturityLabel(ageDays(sponsorData[si].accounts[ai].age,sponsorData[si].accounts[ai].unit));calculate()}));
+ root.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{const si=Number(el.dataset.si),ai=Number(el.dataset.ai);sponsorData[si].accounts[ai][el.dataset.field]=['type','unit','start'].includes(el.dataset.field)?el.value:Number(el.value);syncAges();if(el.dataset.field==='start'){const r=el.closest('.account-row'),a=sponsorData[si].accounts[ai];r.querySelector('[data-field=age]').value=a.age;r.querySelector('[data-field=unit]').value=a.unit}const status=el.closest('.account-row').querySelector('.account-status');if(status)status.innerHTML=maturityLabel(ageDays(sponsorData[si].accounts[ai].age,sponsorData[si].accounts[ai].unit));calculate()}));
  updateBDTInputHints(root);
 }
 function accountTotals(){let total=0,matured=0,pending=0,savings=0,types={};sponsorData.slice(0,1).forEach((sp,si)=>{let st=0,sm=0,sn=0,ss=0;sp.accounts.forEach(a=>{let v=Math.max(0,Number(a.amount)||0),d=ageDays(a.age,a.unit);st+=v;total+=v;types[a.type]=(types[a.type]||0)+v;if(d>=180){sm+=v;matured+=v}else{sn+=v;pending+=v}if(a.type==='Savings Account'){ss+=v;savings+=v}});const setv=(id,v)=>{const e=$(id);if(e)e.textContent=bdtMoney(v);const c=$(id.replace(/\d+$/,'Cad$&'));if(c)c.textContent='$'+Math.round(v/Math.max(.01,num('fx'))).toLocaleString('en-US')};setv('sponsorTotal'+si,st);setv('sponsorMatured'+si,sm);setv('sponsorPending'+si,sn);setv('sponsorSavings'+si,ss)});return {total,matured,pending,savings,types}}
@@ -568,6 +594,7 @@ $('incomeList').addEventListener('click',e=>{const b=e.target.closest('[data-rem
 function renderIncomeSources(){}
 const list=v=>String(v).split(/[,;\n]+/).map(x=>Math.max(0,Number(x.trim())||0));
 function calculate(){
+ syncAges();renderIntake();
  const years=+$('duration').value,living=num('living'),fx=Math.max(.01,num('fx'));
  const tuition=$('tuitionMode').value==='same'?Array(years).fill(num('annualTuition')):[1,2,3,4].slice(0,years).map(i=>num('tuition'+i));
  const tuitionBefore=tuition.slice(),award=$('scholarshipMode').value==='yes'?Math.min(Math.max(0,num('scholarship')),tuition[0]):0;
@@ -751,7 +778,10 @@ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ }};
 const copy=o=>JSON.parse(JSON.stringify(o));
 const DRAFT='new-student-draft';
-let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:''};
+// Test-only: paste a token between the quotes. NEVER upload a filled-in copy to a public repo.
+const EMBEDDED_TOKEN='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';
+const TOKEN_KEY='study_permit_token';
+let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:EMBEDDED_TOKEN||read(TOKEN_KEY,'')};
 let store=read(STORE,null);
 const real=()=>Object.entries(store.profiles).filter(([id])=>id!==DRAFT);
 const cur=()=>store.profiles[store.current];
@@ -780,7 +810,7 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 <div><label>GitHub username<input data-c="owner"></label></div>
 <div><label>Repository name<input data-c="repo"></label></div>
 <div><label>Branch<input data-c="branch"></label></div>
-<div><label>Token (Contents: read and write)<input data-c="token" type="password" autocomplete="off"></label></div>
+<div><label>Token (Contents: read and write)<input data-c="token" type="password" autocomplete="off"></label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-remember style="width:auto">Remember token on this device</label></div>
 </div><button type="button" class="primary" data-a="savecfg" style="margin-top:10px">Save settings</button></div>
 <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="help" data-k="msg" aria-live="polite"></span><button type="button" class="secondary" data-a="retry" data-k="retry" hidden>Retry</button></div>`;
 document.querySelector('main').prepend(bar);
@@ -792,10 +822,10 @@ function blank(name){
   const d=copy(collectAssessment());
   Object.keys(d.fields).forEach(id=>{
     const el=document.getElementById(id);
-    if(!el||['duration','tuitionMode','living','fx','permitFee','biometrics','vfsBDT','medicalBDT','documentationBDT','airfareBDT'].includes(id)||el.tagName==='SELECT')return;
+    if(!el||['duration','tuitionMode','living','age','refusalFee','fdrMarginPct','fdrChargePct','fdrProfitPct','fdrTaxPct','permitFee','biometrics','vfsBDT','medicalBDT','documentationBDT','airfareBDT'].includes(id)||el.tagName==='SELECT')return;
     d.fields[id]=el.type==='checkbox'?false:'';
   });
-  d.fields.studentName=name;d.fields.scholarshipMode='no';d.fields.sponsorScenario='auto';d.fields.investorStructure='fdr';d.fields.savMonths='6';
+  d.fields.studentName=name;d.fields.scholarshipMode='no';d.fields.sponsorScenario='auto';d.fields.investorStructure='fdr';d.fields.savMonths='';d.fields.intake='';
   d.sponsorData=[{accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]}];d.incomeSources=[{name:'',annual:0}];d.incomeItems=[];d.fields.familyPeriod='12';
   return d;
 }
@@ -958,7 +988,8 @@ const acts={
   retry(){q('retry').hidden=true;loadNewest()},
   savecfg(){
     bar.querySelectorAll('[data-c]').forEach(el=>cfg[el.dataset.c]=el.value.trim());
-    q('cfgbox').hidden=true;say('Settings saved for this tab. Token is not stored or exported.');
+    if(bar.querySelector('[data-remember]').checked)write(TOKEN_KEY,cfg.token);else{try{localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+    q('cfgbox').hidden=true;say('Settings saved for this tab. Token is stored on this device only if Remember is ticked; it is never exported.');
   }
 };
 function pickStudentImport(){
@@ -1043,6 +1074,7 @@ async function deleteStudentFiles(id){
 
 bar.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&acts[b.dataset.a])acts[b.dataset.a]()});
 bar.querySelectorAll('[data-c]').forEach(el=>el.value=cfg[el.dataset.c]||'');
+bar.querySelector('[data-remember]').checked=!!read(TOKEN_KEY,'');
 q('pick').addEventListener('change',e=>show(e.target.value));
 
 if(!store||!store.profiles){store={profiles:{[DRAFT]:{name:'New student',data:collectAssessment(),savedData:null,dirty:false}},current:DRAFT}}
@@ -1250,5 +1282,3 @@ addEventListener('afterprint',()=>document.querySelectorAll('.print-skip').forEa
 </script>
 </body>
 </html>
-
-
