@@ -500,12 +500,12 @@ function renderIntake(){
  const fund=dates.length&&!missing?toDate(dates[dates.length-1]):null,mature=fund?addMonths(fund,6):null;
  let head=mature?`ফান্ড ৬ মাস পূর্ণ হবে ${show(mature)}`+(mature>t?` · আর ${num(diff(mature,t))} দিন`:' · পূর্ণ হয়েছে'):(acc.length?'সেকশন ২-এ প্রতিটা অ্যাকাউন্টের শুরুর তারিখ দিন':'সেকশন ২-এ ফান্ডের পরিমাণ ও শুরুর তারিখ দিন');
  if(!sel.value){sum.textContent=head;rows.innerHTML='';return}
- const intake=toDate(sel.value+'-01'),visa=addMonths(intake,-1),prep=new Date(visa-20*DAY),uni=addMonths(prep,-2),lastFund=addMonths(visa,-6),bestFund=addMonths(prep,-6);
+ const intake=toDate(sel.value+'-01'),visa=new Date(addMonths(intake,-1)-15*DAY),prep=new Date(visa-20*DAY),uni=addMonths(prep,-2),lastFund=addMonths(prep,-6);
  const row=(d,title,note,bad,id)=>{const v=id?document.getElementById(id).value:'';return `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:8px 0;border-top:1px solid rgba(128,128,128,.3)"><strong style="min-width:130px">${show(d)}</strong><div style="flex:1;min-width:160px">${title}<div style="font-size:12px;color:${bad?'#e5a15a':'inherit'}">${note}</div></div>${id?`<label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" data-done="${id}" style="width:auto" ${v?'checked':''}>হয়েছে?</label>${v?`<input type="date" data-date="${id}" value="${v}" style="width:150px">`:''}`:''}</div>`};
  const task=(d,title,id)=>{const v=document.getElementById(id).value,late=diff(v?toDate(v):t,d);return row(d,title,v?(late>0?`${num(late)} দিন দেরিতে হয়েছে`:'✓ সময়মতো হয়েছে'):(late>0?`⚠ ${num(late)} দিন দেরি`:`আর ${num(-late)} দিন`),late>0,id)};
  const late=diff(fund||t,lastFund);
  const fundNote=late>0?`⚠ ${num(late)} দিন দেরি`:fund?`✓ ${show(fund)} থেকে শুরু`:`আর ${num(-late)} দিন`;
- rows.innerHTML=row(bestFund,'ফান্ড রাখা শুরু (প্রস্তাবিত)','ডকুমেন্ট প্রস্তুতির ৬ মাস আগে')+row(lastFund,'ফান্ড রাখা শুরুর শেষ দিন',fundNote,late>0)+task(uni,'ইউনিভার্সিটি অ্যাপ্লিকেশন','uniDone')+task(prep,'ভিসা ডকুমেন্ট প্রস্তুতি শুরু','prepDone')+task(visa,'ভিসা আবেদন','visaDone')+row(intake,'ক্লাস শুরু','ইনটেক');
+ rows.innerHTML=row(lastFund,'ফান্ড রাখা শুরুর শেষ দিন',fundNote,late>0)+task(uni,'ইউনিভার্সিটি অ্যাপ্লিকেশন','uniDone')+task(prep,'ভিসা ডকুমেন্ট প্রস্তুতি শুরু','prepDone')+task(visa,'ভিসা আবেদন','visaDone')+row(intake,'ক্লাস শুরু','ইনটেক');
  if(mature&&mature>visa)head+=' · ⚠ ভিসার শেষ তারিখের পরে, পরের ইনটেক বিবেচনা করুন';
  sum.textContent=head;
 }
