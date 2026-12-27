@@ -1070,23 +1070,48 @@ q('masterFile').addEventListener('change',async e=>{
 });
 
 function openDelete(){
-  const id=store.current,p=cur();if(id===DRAFT){say('This profile is not saved yet.');return}
+  capture();
+  const profiles=real();
+  if(!profiles.length){say('There are no saved profiles to delete.');return}
   const d=document.createElement('dialog');d.id='pickDialog';
-  d.innerHTML=`<h3>Delete option</h3><div><label><input type="radio" name="del" value="one" checked> Delete current profile only</label><label><input type="radio" name="del" value="all"> Delete all profiles</label></div><label style="margin-top:10px">Type DELETE to confirm<input data-confirm></label><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-no>Cancel</button><button type="button" class="primary" data-ok>Delete</button></div>`;
+  d.innerHTML=`<h3>Select profiles to delete</h3><label><input type="checkbox" data-all> <strong>Select all</strong></label><div data-list></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-no>Cancel</button><button type="button" class="primary" data-ok disabled>Delete</button></div>`;
+  const list=d.querySelector('[data-list]');
+  const all=d.querySelector('[data-all]');
+  const ok=d.querySelector('[data-ok]');
+  profiles.forEach(([id,p])=>{
+    const l=document.createElement('label');
+    const c=document.createElement('input');
+    c.type='checkbox';c.value=id;c.checked=false;
+    l.append(c,document.createTextNode(p.name));
+    list.append(l);
+  });
+  const boxes=[...list.querySelectorAll('input')];
+  const sync=()=>{
+    const count=boxes.filter(b=>b.checked).length;
+    all.checked=count===boxes.length;
+    all.indeterminate=count>0&&count<boxes.length;
+    ok.disabled=count===0;
+    ok.textContent=count?'Delete ('+count+')':'Delete';
+  };
+  all.onchange=()=>{boxes.forEach(b=>b.checked=all.checked);sync()};
+  list.onchange=sync;sync();
   d.querySelector('[data-no]').onclick=()=>d.close();
   d.querySelector('[data-ok]').onclick=async()=>{
-    if(d.querySelector('[data-confirm]').value!=='DELETE')return;
-    const all=d.querySelector('[name=del]:checked').value==='all';d.close();
+    const ids=boxes.filter(b=>b.checked).map(b=>b.value);
+    if(!ids.length)return;
+    d.close();
     try{
       if(!cfg.token)throw new Error('Enter a GitHub token in Settings');
-      if(all){
-        const sr=await api('students');for(const e of (Array.isArray(sr)?sr:[])){await deleteEntry(e)}
-        const mr=await api('master');for(const e of (Array.isArray(mr)?mr:[])){await deleteEntry(e,'master')}
-        store={profiles:{[DRAFT]:{name:'New student',data:blank(''),savedData:null,dirty:false}},current:DRAFT};
-      }else{
-        await deleteStudentFiles(id);delete store.profiles[id];if(!real().length)store.profiles[DRAFT]={name:'New student',data:blank(''),savedData:null,dirty:false};store.current=Object.keys(store.profiles)[0];await putMaster();
+      for(const id of ids){
+        await deleteStudentFiles(id);
+        delete store.profiles[id];
       }
-      persist();show(store.current);say(all?'All profiles deleted.':'Profile deleted.');
+      if(!real().length){
+        store.profiles[DRAFT]={name:'New student',data:blank(''),savedData:null,dirty:false};
+      }
+      store.current=Object.keys(store.profiles)[0];
+      await putMaster();
+      persist();show(store.current);say(ids.length===1?'1 profile deleted.':ids.length+' profiles deleted.');
     }catch(err){say('Delete failed: '+err.message)}
   };
   document.body.append(d);d.showModal();
