@@ -779,7 +779,7 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ }};
 const copy=o=>JSON.parse(JSON.stringify(o));
 const DRAFT='new-student-draft';
 // Test-only: paste a token between the quotes. NEVER upload a filled-in copy to a public repo.
-const EMBEDDED_TOKEN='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';
+const EMBEDDED_TOKEN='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';
 const TOKEN_KEY='study_permit_token';
 let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:EMBEDDED_TOKEN||read(TOKEN_KEY,'')};
 let store=read(STORE,null);
