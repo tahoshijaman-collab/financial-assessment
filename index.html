@@ -263,7 +263,7 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
 <aside class="sidebar" aria-label="Main navigation">
   <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">Financial Assessment</div></div></div>
   <div class="nav-label">WORKSPACE</div>
-  <nav class="side-nav"><a href="#section01" class="active"><span class="nav-icon">↗</span>Student &amp; tuition</a><a href="#sectionTarget"><span class="nav-icon">◎</span>Required funds</a><a href="#section02"><span class="nav-icon">⇄</span>Liquid funds</a><a href="#sectionBank"><span class="nav-icon">৳</span>Investor funding</a><a href="#section05"><span class="nav-icon">⌁</span>Arrival costs</a><a href="#section06"><span class="nav-icon">◔</span>First year</a><a href="#section08"><span class="nav-icon">▥</span>Fund allocation</a><a href="#section10"><span class="nav-icon">◎</span>Shortfall</a><a href="#section04"><span class="nav-icon">৳</span>Income &amp; tax</a><a href="#section07"><span class="nav-icon">▦</span>Overview</a><a href="#settingsPage"><span class="nav-icon">⚙</span>Settings &amp; Import</a></nav>
+  <nav class="side-nav"><a href="#section01" class="active"><span class="nav-icon">↗</span>Student &amp; tuition</a><a href="#sectionTarget"><span class="nav-icon">◎</span>Required funds</a><a href="#section02"><span class="nav-icon">⇄</span>Liquid funds</a><a href="#sectionBank"><span class="nav-icon">৳</span>Investor funding</a><a href="#section05"><span class="nav-icon">⌁</span>Arrival costs</a><a href="#section06"><span class="nav-icon">◔</span>First year</a><a href="#section08"><span class="nav-icon">▥</span>Fund allocation</a><a href="#section10"><span class="nav-icon">◎</span>Shortfall</a><a href="#section04"><span class="nav-icon">৳</span>Income &amp; tax</a><a href="#section07"><span class="nav-icon">▦</span>Overview</a><a href="#settingsPage"><span class="nav-icon">⚙</span>Settings &amp; Data</a></nav>
   <div class="side-bottom"><strong>Study permit workspace</strong><span>Financial readiness assessment<br>Canada · Bangladesh</span></div>
 </aside>
 <header>
@@ -763,15 +763,20 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 <input data-k="name" placeholder="New student name" style="width:200px">
 <label style="margin:0"><input type="checkbox" data-k="dup" style="width:auto"> copy current</label>
 <button type="button" class="secondary" data-a="add">Add student</button>
-<button type="button" class="ghost" data-a="export">Export JSON</button>
-<button type="button" class="ghost" data-a="impSingle">Import JSON</button>
-<button type="button" class="ghost" data-a="impMaster">Import master JSON</button>
-<button type="button" class="ghost" data-a="del">Delete</button>
-<button type="button" class="ghost" data-a="cfg">Settings</button>
+
+</div>
+<div data-k="cfgbox" hidden style="margin-top:14px">
+<h2>Settings &amp; important actions</h2>
+<p class="sub">Manage student JSON files and connect this assessment to GitHub.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 16px">
+<button type="button" class="secondary" data-a="export">Export JSON</button>
+<button type="button" class="secondary" data-a="impSingle">Import JSON</button>
+<button type="button" class="secondary" data-a="impMaster">Import master JSON</button>
+<button type="button" class="ghost" data-a="del">Delete profiles</button>
 <input type="file" data-k="singleFile" accept=".json,application/json" hidden>
 <input type="file" data-k="masterFile" accept=".json,application/json" hidden>
 </div>
-<div data-k="cfgbox" hidden style="margin-top:14px"><div class="fields">
+<div class="fields">
 <div><label>GitHub username<input data-c="owner"></label></div>
 <div><label>Repository name<input data-c="repo"></label></div>
 <div><label>Branch<input data-c="branch"></label></div>
@@ -1245,3 +1250,5 @@ addEventListener('afterprint',()=>document.querySelectorAll('.print-skip').forEa
 </script>
 </body>
 </html>
+
+
