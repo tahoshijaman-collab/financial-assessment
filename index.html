@@ -263,7 +263,7 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
 <aside class="sidebar" aria-label="Main navigation">
   <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">Financial Assessment</div></div></div>
   <div class="nav-label">WORKSPACE</div>
-  <nav class="side-nav"><a href="#section01" class="active"><span class="nav-icon">↗</span>Student &amp; tuition</a><a href="#sectionTarget"><span class="nav-icon">◎</span>Required funds</a><a href="#section02"><span class="nav-icon">⇄</span>Liquid funds</a><a href="#sectionBank"><span class="nav-icon">৳</span>Investor funding</a><a href="#section05"><span class="nav-icon">⌁</span>Arrival costs</a><a href="#section06"><span class="nav-icon">◔</span>First year</a><a href="#section08"><span class="nav-icon">▥</span>Fund allocation</a><a href="#section10"><span class="nav-icon">◎</span>Shortfall</a><a href="#section04"><span class="nav-icon">৳</span>Income &amp; tax</a><a href="#section07"><span class="nav-icon">▦</span>Overview</a></nav>
+  <nav class="side-nav"><a href="#section01" class="active"><span class="nav-icon">↗</span>Student &amp; tuition</a><a href="#sectionTarget"><span class="nav-icon">◎</span>Required funds</a><a href="#section02"><span class="nav-icon">⇄</span>Liquid funds</a><a href="#sectionBank"><span class="nav-icon">৳</span>Investor funding</a><a href="#section05"><span class="nav-icon">⌁</span>Arrival costs</a><a href="#section06"><span class="nav-icon">◔</span>First year</a><a href="#section08"><span class="nav-icon">▥</span>Fund allocation</a><a href="#section10"><span class="nav-icon">◎</span>Shortfall</a><a href="#section04"><span class="nav-icon">৳</span>Income &amp; tax</a><a href="#section07"><span class="nav-icon">▦</span>Overview</a><a href="#settingsPage"><span class="nav-icon">⚙</span>Settings &amp; Import</a></nav>
   <div class="side-bottom"><strong>Study permit workspace</strong><span>Financial readiness assessment<br>Canada · Bangladesh</span></div>
 </aside>
 <header>
@@ -426,7 +426,7 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
       <div class="summaryline"><span>Own liquid funds remaining after study costs</span><strong id="ownFundsRemaining">CAD 0</strong></div>
       <div class="callout" id="readiness">Enter the student's costs and sponsor funds to see the assessment.</div>
       <div class="actions">
-        <button class="primary" onclick="window.print()">Print / Save as PDF</button>
+        <button class="primary" onclick="openPrint()">Print / Save as PDF</button>
         <button class="secondary" id="csvBtn">Export calculation as CSV</button>
         <button class="secondary" id="saveLocalBtn">Save to GitHub</button>
         <button class="secondary" id="downloadJsonBtn">Download JSON</button>
@@ -762,7 +762,7 @@ updateBDTInputHints();
 <script>
 (function(){
 // Preset: fill owner and repo here once, or use the Settings button.
-const CONFIG={owner:'',repo:'',branch:'main',folder:'students',token:''};
+const CONFIG={owner:'tahoshijaman-collab',repo:'student-data',branch:'main',folder:'students',token:''};
 const STORE='study_permit_students_v1',CFG='study_permit_github_v1';
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){say('Browser storage unavailable. Download a JSON backup.')}};
@@ -933,12 +933,18 @@ q('file').addEventListener('change',async e=>{
   }catch(err){say('This is not a valid master JSON file.')}
 });
 const acts={
-  one(){capture();const p=cur();download(p.name,p.data)},
+  one(){
+    capture();
+    pickModal('Which student do you want to export?',Object.entries(store.profiles).map(([id,p])=>({id,label:p.name,checked:id===store.current})),'Export',ids=>{
+      if(ids.length===1){const p=store.profiles[ids[0]];download(p.name,p.data);return}
+      const m=master();m.students=m.students.filter(x=>ids.includes(x.id));download('selected_students',m);
+    });
+  },
   all(){capture();download('master_students',master())},
   imp(){q('file').click()},
   push(){
     capture();
-    if(!ready()){q('cfgbox').hidden=false;say('Enter the repository and token first.');return}
+    if(!ready()){location.hash='settingsPage';q('cfgbox').hidden=false;say('Enter the repository and token first.');return}
     queue(async()=>{
       for(const id of Object.keys(store.profiles))await push(id,true);
       await pushMaster();
@@ -979,7 +985,7 @@ const acts={
 bar.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a]()});
 bar.querySelectorAll('[data-c]').forEach(el=>el.value=cfg[el.dataset.c]||'');
 const localSave=document.getElementById('saveLocalBtn');
-if(localSave){const b=localSave.cloneNode(true);localSave.replaceWith(b);b.textContent='Save to GitHub';b.addEventListener('click',()=>{capture();if(!ready()){q('cfgbox').hidden=false;say('Connect a GitHub repository and token to save this profile.');return}queue(async()=>{await push(store.current,true);await pushMaster()})})}
+if(localSave){const b=localSave.cloneNode(true);localSave.replaceWith(b);b.textContent='Save to GitHub';b.addEventListener('click',()=>{capture();if(!ready()){location.hash='settingsPage';q('cfgbox').hidden=false;say('Connect a GitHub repository and token to save this profile.');return}queue(async()=>{await push(store.current,true);await pushMaster()})})}
 const reset=document.getElementById('resetBtn');
 if(reset){const r=reset.cloneNode(true);reset.replaceWith(r);r.addEventListener('click',()=>{
   if(!confirm('Clear all entries for '+cur().name+'?'))return;
@@ -1103,6 +1109,62 @@ const watch=()=>obs.observe(main,{subtree:true,childList:true,characterData:true
 main.addEventListener('input',()=>setTimeout(render,0));
 render();
 })();
+</script>
+<style>
+body:not(.view-settings) [data-k="cfgbox"],body:not(.view-settings) #settingsImport,#githubBar [data-a="cfg"],#githubBar [data-a="imp"],#githubBar [data-a="one"],#githubBar [data-a="all"],#githubBar [data-a="pull"],#importJsonBtn{display:none!important}
+body.view-settings main>:not(#githubBar):not(#settingsImport),body.view-settings #githubBar>div:first-child{display:none!important}
+body.view-settings [data-k="cfgbox"]{display:block!important}
+</style>
+<script>
+(function(){
+const main=document.querySelector('main'),bar=main.firstElementChild;bar.id='githubBar';
+const box=document.createElement('div');box.id='settingsImport';box.className='card';
+box.innerHTML='<h2>Load, Export &amp; Import</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="secondary" data-go="pull">Load from GitHub</button><button type="button" class="secondary" data-go="one">Export this student</button><button type="button" class="secondary" data-go="all">Export master JSON</button><button type="button" class="secondary" data-go="imp">Import master JSON (all students)</button><button type="button" class="secondary" data-go="single">Import JSON (current student)</button></div>';
+bar.after(box);
+box.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;(b.dataset.go==='single'?document.getElementById('importJsonBtn'):bar.querySelector('[data-a="'+b.dataset.go+'"]')).click()});
+function route(){
+  const h=location.hash.slice(1),on=h==='settingsPage';
+  document.body.classList.toggle('view-settings',on);
+  document.querySelectorAll('.side-nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(h||'section01')));
+  if(on)scrollTo(0,0);else if(h){const t=document.getElementById(h);if(t)t.scrollIntoView()}
+}
+addEventListener('hashchange',route);route();
+})();
+</script>
+<style>
+#pickDialog{border:1px solid #c9b98f;border-radius:14px;padding:18px;width:min(420px,92vw);max-height:85vh;overflow:auto;background:#fffdf7;color:#1f2d48}
+#pickDialog::backdrop{background:rgba(10,18,32,.55)}
+#pickDialog label{display:flex;gap:10px;align-items:center;margin:0;padding:7px 0;font-size:14px}
+#pickDialog input{width:auto;min-height:0;margin:0}
+#printName{display:none}
+@media print{.print-skip,#githubBar,#settingsImport,#pickDialog{display:none!important}#printName{display:block;font-weight:700}}
+</style>
+<script>
+function pickModal(title,items,okText,done){
+  document.getElementById('pickDialog')?.remove();
+  const d=document.createElement('dialog');d.id='pickDialog';
+  d.innerHTML='<h3 style="margin:0 0 8px"></h3><label><input type="checkbox" data-all> <strong>Select all</strong></label><div data-list></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-no>Cancel</button><button type="button" class="primary" data-ok></button></div>';
+  d.querySelector('h3').textContent=title;
+  const list=d.querySelector('[data-list]'),all=d.querySelector('[data-all]'),ok=d.querySelector('[data-ok]');ok.textContent=okText;
+  items.forEach(it=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=it.id;c.checked=it.checked;l.append(c,document.createTextNode(it.label));list.append(l)});
+  const boxes=[...list.querySelectorAll('input')];
+  const sync=()=>{const n=boxes.filter(b=>b.checked).length;all.checked=n===boxes.length;ok.disabled=!n};
+  all.onchange=()=>{boxes.forEach(b=>b.checked=all.checked);sync()};list.onchange=sync;sync();
+  d.querySelector('[data-no]').onclick=()=>d.close();
+  ok.onclick=()=>{const ids=boxes.filter(b=>b.checked).map(b=>b.value);d.close();done(ids)};
+  document.body.append(d);d.showModal();
+}
+function openPrint(){
+  const cards=[...document.querySelectorAll('main section>.card')];
+  pickModal('What do you want to print / save as PDF?',cards.map((c,i)=>({id:String(i),label:c.querySelector('h2').textContent.trim(),checked:true})),'Print / Save PDF',ids=>{
+    cards.forEach((c,i)=>c.classList.toggle('print-skip',!ids.includes(String(i))));
+    let n=document.getElementById('printName');
+    if(!n){n=document.createElement('p');n.id='printName';document.querySelector('header').append(n)}
+    n.textContent='Student: '+(document.getElementById('studentName').value.trim()||document.querySelector('.brand-name').textContent);
+    window.print();
+  });
+}
+addEventListener('afterprint',()=>document.querySelectorAll('.print-skip').forEach(c=>c.classList.remove('print-skip')));
 </script>
 </body>
 </html>
