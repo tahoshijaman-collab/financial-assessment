@@ -778,10 +778,8 @@ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){re
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ }};
 const copy=o=>JSON.parse(JSON.stringify(o));
 const DRAFT='new-student-draft';
-// Test-only: paste a token between the quotes. NEVER upload a filled-in copy to a public repo.
-const EMBEDDED_TOKEN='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';
 const TOKEN_KEY='study_permit_token';
-let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:EMBEDDED_TOKEN||read(TOKEN_KEY,'')};
+let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:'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'||read(TOKEN_KEY,'')};
 let store=read(STORE,null);
 const real=()=>Object.entries(store.profiles).filter(([id])=>id!==DRAFT);
 const cur=()=>store.profiles[store.current];
