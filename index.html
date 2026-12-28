@@ -263,7 +263,7 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
 <aside class="sidebar" aria-label="Main navigation">
   <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">Financial Assessment</div></div></div>
   <div class="nav-label">WORKSPACE</div>
-  <nav class="side-nav"><a href="#section01" class="active"><span class="nav-icon">↗</span>Student &amp; tuition</a><a href="#sectionTarget"><span class="nav-icon">◎</span>Required funds</a><a href="#section02"><span class="nav-icon">⇄</span>Liquid funds</a><a href="#sectionBank"><span class="nav-icon">৳</span>Investor funding</a><a href="#section05"><span class="nav-icon">⌁</span>Arrival costs</a><a href="#section06"><span class="nav-icon">◔</span>First year</a><a href="#section08"><span class="nav-icon">▥</span>Fund allocation</a><a href="#section10"><span class="nav-icon">◎</span>Shortfall</a><a href="#section04"><span class="nav-icon">৳</span>Income &amp; tax</a><a href="#section07"><span class="nav-icon">▦</span>Overview</a><a href="#settingsPage"><span class="nav-icon">⚙</span>Settings &amp; Data</a></nav>
+  <nav class="side-nav"><a href="#section01" class="active"><span class="nav-icon">↗</span>Student &amp; tuition</a><a href="#sectionTarget"><span class="nav-icon">◎</span>Required funds</a><a href="#section02"><span class="nav-icon">⇄</span>Liquid funds</a><a href="#sectionBank"><span class="nav-icon">৳</span>Investor funding</a><a href="#section05"><span class="nav-icon">⌁</span>Arrival costs</a><a href="#section08"><span class="nav-icon">▥</span>Fund allocation</a><a href="#section10"><span class="nav-icon">◎</span>Shortfall</a><a href="#section04"><span class="nav-icon">৳</span>Income &amp; tax</a><a href="#section07"><span class="nav-icon">▦</span>Overview</a><a href="#settingsPage"><span class="nav-icon">⚙</span>Settings &amp; Data</a></nav>
   <div class="side-bottom"><strong>Study permit workspace</strong><span>Financial readiness assessment<br>Canada · Bangladesh</span></div>
 </aside>
 <header>
@@ -379,17 +379,6 @@ body,button,input,select,textarea{font-family:"Public Sans","Tiro Bangla",sans-s
       <div class="summaryline"><span>Bank service charge from FDR margin (not refundable)</span><strong id="chargeLine">—</strong></div><div class="summaryline"><span>FDR deposit after service charge (refundable)</span><strong id="netDepLine">—</strong></div><div class="summaryline"><span>All listed expenses before / up to arrival</span><strong id="departureTotalSummary">৳0</strong></div><div class="summaryline"><span>FDR থেকে মেয়াদ শেষে ফেরত (কম-বেশি হতে পারে, কতদিন টাকা রাখছেন তার উপর)</span><strong id="fdrReturnArrival">৳0</strong></div>
       <div class="summaryline"><span>Total non-refundable expense (without the FDR deposit)</span><strong id="nonRefund">—</strong></div><div class="callout">মোট = University application fee + Tuition deposit + Visa application fee + Biometrics + VFS fee + Medical examination + Documentation cost + One-way plane fare + Bank service charge + FDR deposit (মার্জিন থেকে চার্জ বাদে)। এই সেকশনে অন্য কোনো living cost বা backup খরচ যোগ করা হবে না।</div>
     </div><style>#arrivalTable{margin-top:18px;overflow-x:auto}#arrivalTable th,#arrivalTable td{padding:9px 12px!important}#arrivalTable tr.cat td{padding-top:20px!important;font-weight:700;color:#1f2f4a}#arrivalTable tr.sub td{font-weight:700;background:#f4f0e4}#arrivalTable tr.tot td{font-weight:700;font-size:15px;border-top:2px solid #b9a46f}</style><div id="arrivalTable"></div>
-    </div>
-
-    <div class="card span-12" id="section06">
-      <h2>05 · First-year cost scenarios</h2><p class="sub">IRCC-এর প্রথম বছরের proof-of-funds হিসাব এবং বাংলাদেশ থেকে কানাডা পৌঁছানো পর্যন্ত প্রাথমিক খরচ আলাদাভাবে দেখানো হয়েছে।</p>
-      <div class="metrics">
-        <div class="metric"><div class="k">IRCC first-year proof target</div><div class="v" id="irccTarget">CAD 0</div><div class="note">Tuition + IRCC living + travel</div></div>
-        <div class="metric"><div class="k">3 months living budget</div><div class="v" id="actualAnnual">BDT 0</div><div class="note">Living assumption ÷ 4</div></div>
-      </div>
-      <div class="summaryline"><span>Total cost until Canada arrival</span><strong id="actualBudgetCAD">CAD 0</strong></div>
-      <div class="summaryline"><span>Tuition remaining after deposit</span><strong id="tuitionAfterDeposit">CAD 0</strong></div>
-      <p class="help">এই অংশের প্রাথমিক খরচ বাংলাদেশ থেকে কানাডায় পৌঁছানো পর্যন্ত নগদ প্রয়োজন বোঝায়। টিউশন ডিপোজিট দেওয়া থাকলে তার রসিদ/প্রমাণ সংরক্ষণ করুন। IRCC proof-of-funds হিসাব আলাদা।</p>
     </div>
 
     <div class="card span-12" id="section08">
@@ -687,7 +676,6 @@ function calculate(){
  investorStatus:charge>margin?'Warning: service charge is higher than the margin':savBad?'Savings part not counted: amount outside limits':!P?'No investor funding needed':ok?'Counted as repayable funding':'Not counted: agreement not confirmed',
  applicationFeeBDTTotal:B0(num('applicationFee')*fx),applicationFeeCADTotal:money(num('applicationFee')),tuitionDepositBDT:B0(num('tuitionPaid')*fx),tuitionDepositCAD:money(num('tuitionPaid')),departureTotalBDT:B0(arrival+Math.max(0,margin-charge)),departureTotalLakh:Math.round((arrival+Math.max(0,margin-charge))/1e5)+' lakh',departureTotalSummary:B0(arrival+Math.max(0,margin-charge)),visaFeeSummary:B0(num('permitFee')*fx),biometricsSummary:B0(num('biometrics')*fx),vfsSummary:B0(num('vfsBDT')),documentationSummary:B0(num('documentationBDT')),airfareTotal:B0(num('airfareBDT')),medicalSummary:B0(num('medicalBDT')),netDepLine:B0(Math.max(0,margin-charge)),chargeLine:B0(charge),nonRefund:B0(arrival),
  applicationFeeBDT:'= '+B0(num('applicationFee')*fx),tuitionPaidBDT:'= '+B0(num('tuitionPaid')*fx),permitFeeBDT:'= '+B0(num('permitFee')*fx),biometricsBDT:'= '+B0(num('biometrics')*fx),
- irccTarget:money(firstCost+num('airfareBDT')/fx),actualAnnual:B0(living*fx/4),actualBudgetCAD:money((arrival+Math.max(0,margin-charge))/fx),tuitionAfterDeposit:money(tuition[0]-deposit),
  totalCost:money(totalCost),maturedNet:money(own/fx),firstCoverage:pct(firstCost?first/firstCost*100:0),firstCoverageNote:`${money(first)} of ${money(firstCost)} (sponsor + investor)`,fullCoverage:pct(totalCost?(totalCost-short)/totalCost*100:0),fullCoverageNote:'Including deposit paid and confirmed investor funding',
  ownFundsDisplay:B0(own),targetFundsDisplay:B0(target),fundingGapDisplay:B0(gap),ownTuitionCovered:money(ownT),ownLivingCovered:money(ownL),ownFundsRemaining:money(o),
  remainingTuition:money(remT),remainingLiving:money(remL),shortfall:money(short),otherFunds:money(invUsed),
