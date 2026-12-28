@@ -448,6 +448,7 @@ const money = n => {
   const bdt = new Intl.NumberFormat('en-BD',{maximumFractionDigits:0}).format(amount * (Number($('fx')?.value) || 86.9910));
   return `${cad}  ·  ৳${bdt}`;
 };
+const fxRate = () => num('fx') || 86.991;
 const pct = n => `${(n || 0).toFixed(0)}%`;
 const set = (id,v) => $(id).textContent = v;
 function bdtInWords(n){
@@ -491,6 +492,10 @@ const DAY=864e5,toDate=s=>new Date(s+'T00:00:00Z'),todayUTC=()=>{const n=new Dat
 function addMonths(d,m){const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+m,1)),last=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+1,0)).getUTCDate();x.setUTCDate(Math.min(d.getUTCDate(),last));return x}
 function syncAges(){(sponsorData||[]).forEach(s=>s.accounts.forEach(a=>{if(!a.start)return;const s0=toDate(a.start),t=todayUTC();let n=Math.max(0,Math.round((t-s0)/DAY));n=t>=addMonths(s0,6)?Math.max(180,n):Math.min(179,n);a.age=n;a.unit='days'}))}
 function renderIntake(){
+ document.querySelectorAll('#intake option[value^="20"]').forEach(o=>{
+  const visa=addMonths(toDate(o.value+'-01'),-1)-15*DAY,base=o.dataset.base||(o.dataset.base=o.textContent);
+  o.textContent=visa<todayUTC()?base+' (visa date passed)':base;
+ });
  const sel=document.getElementById('intake'),rows=document.getElementById('intakeRows'),sum=document.getElementById('intakeSummary');if(!sel||!rows)return;
  const show=d=>d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),num=n=>n.toLocaleString('bn-BD'),diff=(a,b)=>Math.round((a-b)/DAY),t=todayUTC();
  const acc=activeSponsors().flatMap(s=>s.accounts).filter(a=>Number(a.amount)>0),missing=acc.filter(a=>!a.start).length,dates=acc.map(a=>a.start).filter(Boolean).sort();
@@ -518,11 +523,16 @@ function collectAssessment(){
  const incomeSources=[...document.querySelectorAll('[data-income-source]')].map(row=>({name:row.querySelector('[data-income-name]').value,annual:Number(row.querySelector('[data-income-amount]').value)||0}));
  return {format:'TausifStudyPermitAssessment',version:1,savedAt:new Date().toISOString(),fields,sponsorData,incomeSources,incomeItems:JSON.parse(JSON.stringify(incomeItems))};
 }
+function cleanSponsors(list){
+ const n=v=>Math.max(0,Number(v)||0);
+ return (Array.isArray(list)&&list.length?list:[{}]).map(sp=>{const a=sp&&Array.isArray(sp.accounts)&&sp.accounts.length?sp.accounts:[{}];
+  return {accounts:a.map(x=>{x=x||{};const o={type:accountTypes.includes(x.type)?x.type:'Other',amount:n(x.amount),age:n(x.age),unit:['days','weeks','months'].includes(x.unit)?x.unit:'months'};if(/^\d{4}-\d{2}-\d{2}$/.test(x.start))o.start=x.start;return o})}});
+}
 function applyAssessment(data){
  document.getElementById('sponsorScenario').value='auto';document.getElementById('investorStructure').value='fdr';document.getElementById('savAmount').value='';document.getElementById('savMonths').value='';document.getElementById('scholarshipMode').value='no';document.getElementById('scholarship').value='';$('invFdrMonths').value='0';$('invSavMonths').value='0';$('familyPeriod').value='1';['intake','uniDone','prepDone','visaDone'].forEach(id=>$(id).value='');$('sponsorCount').value=data&&data.fields&&data.fields.sponsorCount==='2'?'2':'1';
 
  if(!data||data.format!=='TausifStudyPermitAssessment'||!data.fields||typeof data.fields!=='object')throw new Error('This JSON file is not a valid Tausif assessment backup.');
- sponsorData=Array.isArray(data.sponsorData)&&data.sponsorData.length?data.sponsorData:[{accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]}];
+ sponsorData=cleanSponsors(data.sponsorData);
  incomeSources=Array.isArray(data.incomeSources)?data.incomeSources:[{name:'',annual:0}];
  renderSponsorPanels(); renderIncomeSources();
  incomeItems=Array.isArray(data.incomeItems)?data.incomeItems.filter(x=>x&&incomeNames[x.k]).map(x=>({...newIncome(x.k),...x,tenants:[...(x.tenants||[])]})):oldIncome(data.fields);renderIncomeList();
@@ -549,10 +559,6 @@ function restoreAssessmentLocal(){
 
 const accountTypes=['FDR','Savings Account','Current Account','Sanchayapatra','DPS','Other'];
 function maturityLabel(days){if(days>=180)return '<span class="status good">Matured · 6+ months</span>';const left=180-days,m=Math.floor(left/30),d=left%30;return `<span class="status partial">আর ${[m?m+' মাস':'',d?d+' দিন':''].filter(Boolean).join(' ')} বাকি</span>`}
-function bnSpan(m,d){const n=x=>x.toLocaleString('bn-BD');return [m?n(m)+' মাস':'',d?n(d)+' দিন':''].filter(Boolean).join(' ')||'০ দিন'}
-function calSpan(from,to){let m=0;while(addMonths(from,m+1)<=to)m++;return bnSpan(m,Math.round((to-addMonths(from,m))/DAY))}
-function heldLabel(a){if(a.start){const s0=toDate(a.start),t=todayUTC();return s0>t?'এখনো শুরু হয়নি':calSpan(s0,t)}const d=ageDays(a.age,a.unit);return d?bnSpan(Math.floor(d/30),d%30):'শুরুর তারিখ দিন'}
-function leftLabel(a){if(!a.start)return maturityLabel(ageDays(a.age,a.unit));const t=todayUTC(),end=addMonths(toDate(a.start),6);return t>=end?'<span class="status good">✓ ৬ মাস পূর্ণ হয়েছে</span>':`<span class="status partial">আর ${calSpan(t,end)} বাকি</span>`}
 function ageDays(age,unit){return Math.max(0,Number(age)||0)*(unit==='weeks'?7:unit==='days'?1:30)}
 function sponsorCount(){return document.getElementById('sponsorCount').value==='2'?2:1}
 function activeSponsors(){return sponsorData.slice(0,sponsorCount())}
@@ -560,15 +566,15 @@ function renderSponsorPanels(){
  syncAges();
  const count=sponsorCount();while(sponsorData.length<count)sponsorData.push({accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]});const root=$('sponsorAccountPanels');root.innerHTML='';
  for(let si=0;si<count;si++){const sp=sponsorData[si];const panel=document.createElement('div');panel.className='sponsor-panel';panel.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0;color:#243b5a">Sponsor ${si+1} · Liquid fund accounts</h3><strong id="sponsorTotal${si}" style="color:#147a5b">৳0</strong></div><div id="accountList${si}"></div><button type="button" class="mini-btn" data-add-account="${si}">＋ Add Account</button><div class="acct-tiles"><div>Matured funds<strong id="sponsorMatured${si}">৳0</strong><span id="sponsorMaturedCad${si}">$0</span></div><div>Needs maturity<strong id="sponsorPending${si}">৳0</strong><span id="sponsorPendingCad${si}">$0</span></div><div>Savings balance<strong id="sponsorSavings${si}">৳0</strong><span id="sponsorSavingsCad${si}">$0</span></div></div>`;root.appendChild(panel);
-  const list=panel.querySelector('#accountList'+si);sp.accounts.forEach((a,ai)=>{const row=document.createElement('div');row.className='account-row';row.innerHTML=`<div><label>Account ${ai+1} · Type</label><select data-si="${si}" data-ai="${ai}" data-field="type">${accountTypes.map(t=>`<option ${a.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Amount (BDT)</label><input data-si="${si}" data-ai="${ai}" data-field="amount" type="number" min="0" step="1000" value="${a.amount}"></div><div><label>কবে থেকে শুরু?</label><input type="date" data-si="${si}" data-ai="${ai}" data-field="start" value="${a.start||''}"></div><div><label>রাখা হয়েছে</label><div class="account-status account-held">${heldLabel(a)}</div></div><div><label>Maturity</label><div class="account-status account-left">${leftLabel(a)}</div></div><div><label>&nbsp;</label><button type="button" class="mini-btn" data-remove-account="${si}" data-ai="${ai}" aria-label="Remove account" title="Remove account">✕</button></div>`;list.appendChild(row)});
+  const list=panel.querySelector('#accountList'+si);sp.accounts.forEach((a,ai)=>{const row=document.createElement('div');row.className='account-row';row.innerHTML=`<div><label>Account ${ai+1} · Type</label><select data-si="${si}" data-ai="${ai}" data-field="type">${accountTypes.map(t=>`<option ${a.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div><label>Amount (BDT)</label><input data-si="${si}" data-ai="${ai}" data-field="amount" type="number" min="0" step="1000" value="${a.amount}"></div><div><label>কবে থেকে শুরু?</label><input type="date" data-si="${si}" data-ai="${ai}" data-field="start" value="${a.start||''}"></div><div><label>Held for</label><div style="display:flex;gap:5px"><input data-si="${si}" data-ai="${ai}" data-field="age" type="number" min="0" step="1" value="${a.age}" style="min-width:0"><select data-si="${si}" data-ai="${ai}" data-field="unit" style="width:104px;flex:none"><option value="days" ${a.unit==='days'?'selected':''}>Days</option><option value="weeks" ${a.unit==='weeks'?'selected':''}>Weeks</option><option value="months" ${a.unit==='months'?'selected':''}>Months</option></select></div></div><div><label>Maturity</label><div class="account-status">${maturityLabel(ageDays(a.age,a.unit))}</div></div><div><label>&nbsp;</label><button type="button" class="mini-btn" data-remove-account="${si}" data-ai="${ai}" aria-label="Remove account" title="Remove account">✕</button></div>`;list.appendChild(row)});
  }
  root.querySelectorAll('[data-add-account]').forEach(b=>b.addEventListener('click',()=>{sponsorData[Number(b.dataset.addAccount)].accounts.push({type:'Savings Account',amount:0,age:0,unit:'months'});renderSponsorPanels();calculate()}));
  root.querySelectorAll('[data-remove-account]').forEach(b=>b.addEventListener('click',()=>{const si=Number(b.dataset.removeAccount),ai=Number(b.dataset.ai);sponsorData[si].accounts.splice(ai,1);if(!sponsorData[si].accounts.length)sponsorData[si].accounts.push({type:'Savings Account',amount:0,age:0,unit:'months'});renderSponsorPanels();calculate()}));
- root.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{const si=Number(el.dataset.si),ai=Number(el.dataset.ai);sponsorData[si].accounts[ai][el.dataset.field]=['type','unit','start'].includes(el.dataset.field)?el.value:Number(el.value);syncAges();const r=el.closest('.account-row'),a=sponsorData[si].accounts[ai];if(el.dataset.field==='start'&&!a.start){a.age=0;a.unit='days'}r.querySelector('.account-held').innerHTML=heldLabel(a);r.querySelector('.account-left').innerHTML=leftLabel(a);calculate()}));
+ root.querySelectorAll('[data-field]').forEach(el=>el.addEventListener('input',()=>{const si=Number(el.dataset.si),ai=Number(el.dataset.ai);sponsorData[si].accounts[ai][el.dataset.field]=['type','unit','start'].includes(el.dataset.field)?el.value:Number(el.value);syncAges();if(el.dataset.field==='start'){const r=el.closest('.account-row'),a=sponsorData[si].accounts[ai];r.querySelector('[data-field=age]').value=a.age;r.querySelector('[data-field=unit]').value=a.unit}const status=el.closest('.account-row').querySelector('.account-status');if(status)status.innerHTML=maturityLabel(ageDays(sponsorData[si].accounts[ai].age,sponsorData[si].accounts[ai].unit));calculate()}));
  updateBDTInputHints(root);
 }
-function accountTotals(){let total=0,matured=0,pending=0,savings=0,types={};activeSponsors().forEach((sp,si)=>{let st=0,sm=0,sn=0,ss=0;sp.accounts.forEach(a=>{let v=Math.max(0,Number(a.amount)||0),d=ageDays(a.age,a.unit);st+=v;total+=v;types[a.type]=(types[a.type]||0)+v;if(d>=180){sm+=v;matured+=v}else{sn+=v;pending+=v}if(a.type==='Savings Account'){ss+=v;savings+=v}});const setv=(id,v)=>{const e=$(id);if(e)e.textContent=bdtMoney(v);const c=$(id.replace(/\d+$/,'Cad$&'));if(c)c.textContent='$'+Math.round(v/Math.max(.01,num('fx'))).toLocaleString('en-US')};setv('sponsorTotal'+si,st);setv('sponsorMatured'+si,sm);setv('sponsorPending'+si,sn);setv('sponsorSavings'+si,ss)});return {total,matured,pending,savings,types}}
-function updateAccountSummary(){const t=accountTotals();$('sponsorAvailable').value=t.total;$('unmatured').value=t.pending/Math.max(.01,num('fx'));$('other').value=0;const setv=(id,v)=>{if($(id))$(id).textContent=bdtMoney(v)};setv('combinedLiquidBDT',t.total);setv('combinedMaturedBDT',t.matured);setv('combinedPendingBDT',t.pending);setv('combinedSavingsBDT',t.savings);setv('savingsGapBDT',Math.max(0,1500000-t.savings));$('savingsShare').textContent=(t.total?t.savings/t.total*100:0).toFixed(0)+'%';return t}
+function accountTotals(){let total=0,matured=0,pending=0,savings=0,types={};activeSponsors().forEach((sp,si)=>{let st=0,sm=0,sn=0,ss=0;sp.accounts.forEach(a=>{let v=Math.max(0,Number(a.amount)||0),d=ageDays(a.age,a.unit);st+=v;total+=v;types[a.type]=(types[a.type]||0)+v;if(d>=180){sm+=v;matured+=v}else{sn+=v;pending+=v}if(a.type==='Savings Account'){ss+=v;savings+=v}});const setv=(id,v)=>{const e=$(id);if(e)e.textContent=bdtMoney(v);const c=$(id.replace(/\d+$/,'Cad$&'));if(c)c.textContent='$'+Math.round(v/fxRate()).toLocaleString('en-US')};setv('sponsorTotal'+si,st);setv('sponsorMatured'+si,sm);setv('sponsorPending'+si,sn);setv('sponsorSavings'+si,ss)});return {total,matured,pending,savings,types}}
+function updateAccountSummary(){const t=accountTotals();$('sponsorAvailable').value=t.total;$('unmatured').value=t.pending/fxRate();$('other').value=0;const setv=(id,v)=>{if($(id))$(id).textContent=bdtMoney(v)};setv('combinedLiquidBDT',t.total);setv('combinedMaturedBDT',t.matured);setv('combinedPendingBDT',t.pending);setv('combinedSavingsBDT',t.savings);setv('savingsGapBDT',Math.max(0,1500000-t.savings));$('savingsShare').textContent=(t.total?t.savings/t.total*100:0).toFixed(0)+'%';return t}
 function renderSponsorTaxPanels(){const root=$('sponsorTaxPanels');if(!root||root.dataset.ready)return;root.dataset.ready='1';root.className='sponsor-tax-grid';root.innerHTML='';for(let si=0;si<2;si++){const n=si+1,card=document.createElement('div');card.className='sponsor-tax-card';card.innerHTML=`<h3>Sponsor ${n} · Income & ITR</h3><div class="fields"><div><label>Gross income (BDT)</label><input id="sp${n}income" type="number" min="0" value="0"></div><div><label>Taxable income (BDT)</label><input id="sp${n}taxable" type="number" min="0" value="0"></div><div><label>Annual expenditure (BDT)</label><input id="sp${n}expense" type="number" min="0" value="0"></div><div><label>Assessment year</label><select id="sp${n}fy"><option value="2026">2026–27</option><option value="2025">2025–26</option></select></div><div><label>ITR filed?</label><select id="sp${n}itr"><option value="yes">Yes</option><option value="no">No</option></select></div></div><div class="summaryline"><span>Estimated tax</span><strong id="sp${n}taxOut">৳0</strong></div><div class="summaryline"><span>Net surplus after tax</span><strong id="sp${n}surplusOut">৳0</strong></div>`;root.appendChild(card)}root.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calculate));updateBDTInputHints(root)}
 
 let incomeSources=[{name:'',annual:0}];
@@ -597,8 +603,10 @@ $('incomeList').addEventListener('click',e=>{const b=e.target.closest('[data-rem
 function renderIncomeSources(){}
 const list=v=>String(v).split(/[,;\n]+/).map(x=>Math.max(0,Number(x.trim())||0));
 function calculate(){
+ let w=$('fxWarn');if(!w){w=document.createElement('div');w.id='fxWarn';w.className='help';w.setAttribute('role','alert');w.style.color='#b4233a';$('fx').after(w)}
+ w.textContent=num('fx')?'':'No exchange rate entered. Using an old fallback of ৳86.991 per CAD: press "Update rate" or type the rate.';
  syncAges();renderIntake();
- const years=+$('duration').value,living=num('living'),fx=Math.max(.01,num('fx'));
+ const years=+$('duration').value,living=num('living'),fx=fxRate();
  const tuition=$('tuitionMode').value==='same'?Array(years).fill(num('annualTuition')):[1,2,3,4].slice(0,years).map(i=>num('tuition'+i));
  const tuitionBefore=tuition.slice(),award=$('scholarshipMode').value==='yes'?Math.min(Math.max(0,num('scholarship')),tuition[0]):0;
  tuition[0]-=award;window.__tuition={gross:tuitionBefore,net:tuition,award};
@@ -824,7 +832,7 @@ function blank(name){
   const d=copy(collectAssessment());
   Object.keys(d.fields).forEach(id=>{
     const el=document.getElementById(id);
-    if(!el||['duration','tuitionMode','living','age','refusalFee','fdrMarginPct','fdrChargePct','fdrProfitPct','fdrTaxPct','permitFee','biometrics','vfsBDT','medicalBDT','documentationBDT','airfareBDT'].includes(id)||el.tagName==='SELECT')return;
+    if(!el||['fx','duration','tuitionMode','living','age','refusalFee','fdrMarginPct','fdrChargePct','fdrProfitPct','fdrTaxPct','permitFee','biometrics','vfsBDT','medicalBDT','documentationBDT','airfareBDT'].includes(id)||el.tagName==='SELECT')return;
     d.fields[id]=el.type==='checkbox'?false:'';
   });
   d.fields.studentName=name;d.fields.scholarshipMode='no';d.fields.sponsorScenario='auto';d.fields.sponsorCount='1';d.fields.investorStructure='fdr';d.fields.savMonths='';d.fields.intake='';
