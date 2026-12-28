@@ -505,7 +505,7 @@ document.addEventListener('change',e=>{const id=e.target.dataset&&(e.target.data
 function collectAssessment(){
  const fields={};
  document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{
-  if(el.type==='file')return;
+  if(el.type==='file'||el.closest('dialog'))return;
   if(el.type==='checkbox')fields[el.id]=el.checked;
   else if(el.type==='radio'){if(el.checked)fields[el.name||el.id]=el.value;}
   else fields[el.id]=el.value;
@@ -846,9 +846,10 @@ function blank(name){
   const d=copy(collectAssessment());
   Object.keys(d.fields).forEach(id=>{
     const el=document.getElementById(id);
-    if(!el||['fx','duration','tuitionMode','living','age','refusalFee','fdrMarginPct','fdrChargePct','fdrProfitPct','fdrTaxPct','permitFee','biometrics','vfsBDT','medicalBDT','documentationBDT','airfareBDT'].includes(id)||el.tagName==='SELECT')return;
+    if(!el||el.readOnly||['fx','duration','tuitionMode','age','refusalFee','fdrMarginPct','fdrChargePct','fdrProfitPct','fdrTaxPct','permitFee','biometrics','vfsBDT'].includes(id)||el.tagName==='SELECT')return;
     d.fields[id]=el.type==='checkbox'?false:'';
   });
+  Object.assign(d.fields,{living:'23448',medicalBDT:'9500',airfareBDT:'100000',documentationBDT:'',vfsBDT:'6500',refusalFee:'500',permitFee:'150',biometrics:'85'});
   d.fields.studentName=name;d.fields.scholarshipMode='no';d.fields.sponsorScenario='auto';d.fields.sponsorCount='1';d.fields.investorStructure='fdr';d.fields.savMonths='';d.fields.intake='';
   d.sponsorData=[{accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]}];d.incomeSources=[{name:'',annual:0}];d.incomeItems=[];d.fields.familyPeriod='12';
   return d;
@@ -874,12 +875,13 @@ function capture(){
   const name=(d.fields.studentName||'').trim();if(name)p.name=name;
   persist();paint();return true;
 }
-function show(id){
+function show(id,skipCapture){
   if(!store.profiles[id])return;
-  capture();store.current=id;applyAssessment(copy(cur().data));cur().data=collectAssessment();persist();paint();
+  if(!skipCapture)capture();store.current=id;applyAssessment(copy(cur().data));cur().data=collectAssessment();persist();paint();
 }
 
 function optionModal(title,options,okText,done){
+  document.getElementById('pickDialog')?.remove();
   const d=document.createElement('dialog');d.id='pickDialog';
   d.innerHTML=`<h3 style="margin:0 0 8px"></h3><div data-list></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-no>Cancel</button><button type="button" class="primary" data-ok></button></div>`;
   d.querySelector('h3').textContent=title;d.querySelector('[data-ok]').textContent=okText;
@@ -894,6 +896,7 @@ function optionModal(title,options,okText,done){
   document.body.append(d);d.showModal();
 }
 function confirmModal(title,text,okText,done){
+  document.getElementById('pickDialog')?.remove();
   const d=document.createElement('dialog');d.id='pickDialog';
   d.innerHTML=`<h3 style="margin:0 0 8px"></h3><p></p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-no>Cancel</button><button type="button" class="primary" data-ok></button></div>`;
   d.querySelector('h3').textContent=title;d.querySelector('p').textContent=text;d.querySelector('[data-ok]').textContent=okText;
@@ -1031,7 +1034,20 @@ async function loadNewest(force){
 const acts={
   add(){
     const name=q('name').value.trim();if(!name){say('Type the new student name first.');return}
-    capture();const id=idFor(name),data=q('dup').checked?copy(cur().data):blank(name);
+    capture();
+    if(store.current===DRAFT&&cur().dirty){
+      let old=(cur().data.fields.studentName||'').trim()||(prompt('আগের অসংরক্ষিত student-এর নাম লিখুন')||'').trim();
+      if(!old)return;
+      cur().data.fields.studentName=old;
+      const oid=idFor(old);
+      store.profiles[oid]={...cur(),name:old,dirty:true};
+      delete store.profiles[DRAFT];
+      store.current=oid;
+      applyAssessment(copy(cur().data));
+      persist();
+      if(ready())queued(oid,true).catch(e=>say('Save failed: '+e.message));
+    }
+    const id=idFor(name),data=q('dup').checked?copy(cur().data):blank(name);
     data.fields.studentName=name;if(store.current===DRAFT)delete store.profiles[DRAFT];
     store.profiles[id]={name,data,savedData:null,dirty:true};q('name').value='';show(id);say(name+' ready to save.');
   },
@@ -1068,14 +1084,14 @@ function pickStudentImport(){
 }
 
 q('singleFile').addEventListener('change',async e=>{
-  const file=e.target.files[0],id=e.target.dataset.target;e.target.value='';
+  const file=e.target.files[0],id=e.target.dataset.target;e.target.value='';capture();
   if(!file||!id)return;
   try{
     const j=JSON.parse(await file.text());const data=j.data||j;
     if(!data.fields)throw new Error('Not a valid student JSON file');
     if(!confirm('This will replace '+(store.profiles[id]?.name||id)+' with the imported information?'))return;
     const name=(j.name||data.fields.studentName||store.profiles[id]?.name||id).trim();
-    store.profiles[id]={name,data,savedData:store.profiles[id]?.savedData||null,dirty:true};show(id);say(name+' information imported. Press floating Save to update GitHub.');
+    store.profiles[id]={name,data,savedData:store.profiles[id]?.savedData||null,dirty:true};show(id,true);say(name+' information imported. Press floating Save to update GitHub.');
   }catch(err){say('Invalid student JSON: '+err.message)}
 });
 q('masterFile').addEventListener('change',async e=>{
@@ -1088,7 +1104,7 @@ q('masterFile').addEventListener('change',async e=>{
     confirmModal('Import master JSON',`This will update or add: ${names||'no profiles'}\nProfiles not in the file remain unchanged.`, 'Import',async()=>{
       capture();
       for(const x of list){store.profiles[x.id]={name:x.name||x.id,data:x.data,savedData:copy(x.data),dirty:true}};
-      persist();if(list.length)show(list[0].id);
+      persist();if(list.length)show(list[0].id,true);
       if(ready()){
         try{
           for(const x of list){const p=store.profiles[x.id];await putUnique('students',x.id,{id:x.id,name:p.name,data:p.data},'Import '+p.name);p.savedData=copy(p.data);p.dirty=false}
@@ -1103,6 +1119,7 @@ function openDelete(){
   capture();
   const profiles=real();
   if(!profiles.length){say('There are no saved profiles to delete.');return}
+  document.getElementById('pickDialog')?.remove();
   const d=document.createElement('dialog');d.id='pickDialog';
   d.innerHTML=`<h3>Select profiles to delete</h3><label><input type="checkbox" data-all> <strong>Select all</strong></label><div data-list></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button type="button" class="ghost" data-no>Cancel</button><button type="button" class="primary" data-ok disabled>Delete</button></div>`;
   const list=d.querySelector('[data-list]');
@@ -1132,6 +1149,7 @@ function openDelete(){
     d.close();
     try{
       if(!cfg.token)throw new Error('Enter a GitHub token in Settings');
+      capture();
       for(const id of ids){
         await deleteStudentFiles(id);
         delete store.profiles[id];
@@ -1140,8 +1158,10 @@ function openDelete(){
         store.profiles[DRAFT]={name:'New student',data:blank(''),savedData:null,dirty:false};
       }
       store.current=Object.keys(store.profiles)[0];
+
+      show(store.current,true);
       await putMaster();
-      persist();show(store.current);say(ids.length===1?'1 profile deleted.':ids.length+' profiles deleted.');
+      say(ids.length===1?'1 profile deleted.':ids.length+' profiles deleted.');
     }catch(err){say('Delete failed: '+err.message)}
   };
   document.body.append(d);d.showModal();
