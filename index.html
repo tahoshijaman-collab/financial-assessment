@@ -768,7 +768,7 @@ updateBDTInputHints();
       try{
         const r=await load();
         if(manualEdits!==before)break;
-        auto=true; input.value=r.rate.toFixed(4);
+        auto=true; input.value=r.rate.toFixed(4); window.__autoRate=input.value;
         input.dispatchEvent(new Event('input',{bubbles:true})); auto=false;
         status.textContent=name+' · 1 CAD = ৳'+r.rate.toFixed(4)+' · rate date '+r.date;
         btn.disabled=false; return;
@@ -821,9 +821,13 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 <div><label>Repository name<input data-c="repo"></label></div>
 <div><label>Branch<input data-c="branch"></label></div>
 <div><label>Token (Contents: read and write)<input data-c="token" type="password" autocomplete="off"></label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-remember style="width:auto">Remember token on this device</label></div>
-</div><button type="button" class="primary" data-a="savecfg" style="margin-top:10px">Save settings</button> <button type="button" class="secondary" data-check style="margin-top:10px">Check connection</button><div data-checkout role="status" style="margin-top:8px;font-weight:700"></div></div>
+</div><button type="button" class="primary" data-a="savecfg" style="margin-top:10px">Save settings</button> <button type="button" class="secondary" data-check style="margin-top:10px">Check connection</button> <button type="button" class="secondary" data-load style="margin-top:10px">Load from GitHub</button><div data-checkout role="status" style="margin-top:8px;font-weight:700"></div></div>
 <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="help" data-k="msg" aria-live="polite"></span><button type="button" class="secondary" data-a="retry" data-k="retry" hidden>Retry</button></div>`;
 document.querySelector('main').prepend(bar);
+bar.querySelector('[data-load]').addEventListener('click',()=>{
+  if(!cfg.token){say('Enter your token and press Save settings first.');return}
+  confirmModal('Load from GitHub?','Students saved on GitHub will replace their copies on this device. Unsaved changes to them will be lost.','Load',()=>{say('Loading…');loadNewest(true)});
+});
 bar.querySelector('[data-check]').addEventListener('click',async e=>{
   const btn=e.currentTarget,out=bar.querySelector('[data-checkout]'),v=k=>bar.querySelector(`[data-c="${k}"]`).value.trim();
   const owner=v('owner'),repo=v('repo'),branch=v('branch'),token=v('token');
@@ -874,6 +878,8 @@ function capture(){
   const p=cur();if(!p)return false;
   const d=collectAssessment();
   if(sig(p.data)===sig(d))return false;
+  const core=x=>{const c=copy(x);c.savedAt=0;delete c.fields.sponsorAvailable;delete c.fields.unmatured;if(d.fields.fx===window.__autoRate)delete c.fields.fx;(c.sponsorData||[]).forEach(sp=>sp.accounts.forEach(a=>{if(a.start){delete a.age;delete a.unit}}));return JSON.stringify(c)};
+  if(core(p.data)===core(d)){p.data=d;persist();return false}
   p.data=d;p.dirty=true;
   const name=(d.fields.studentName||'').trim();if(name)p.name=name;
   persist();paint();return true;
@@ -965,7 +971,8 @@ async function saveSelected(id,withMaster=true){
 }
 function ready(){return cfg.owner&&cfg.repo&&cfg.token}
 
-async function loadNewest(){
+async function loadNewest(force){
+  let skipped=0;
   q('retry').hidden=true;
   if(!cfg.owner||!cfg.repo)return;
   try{
@@ -982,7 +989,7 @@ async function loadNewest(){
         if(!item||!item.id||!item.data||!item.data.fields)continue;
         masterIds.add(item.id);
         const old=store.profiles[item.id];
-        if(old&&old.dirty)continue;
+        if(old&&old.dirty&&!force){skipped++;continue}
         const name=item.name||item.data.fields.studentName||item.id;
         store.profiles[item.id]={name,data:copy(item.data),savedData:copy(item.data),dirty:false};
         loaded++;
@@ -1017,13 +1024,14 @@ async function loadNewest(){
       const j=JSON.parse(dec(file.content));const data=j.data&&j.data.fields?j.data:(j.fields?j:null);
       if(!data||!data.fields)continue;
       const old=store.profiles[id];
-      if(old&&old.dirty)continue;
+      if(old&&old.dirty&&!force){skipped++;continue}
       const name=j.name||data.fields.studentName||id;
       store.profiles[id]={name,data:copy(data),savedData:copy(data),dirty:false};
       loaded++;
     }
     if(store.current===DRAFT&&real().length){show(real()[0][0])}
-    persist();paint();say(loaded+' student profile(s) loaded.');
+    else if(newest.has(store.current)&&!cur().dirty){applyAssessment(copy(cur().data));cur().data=collectAssessment()}
+    persist();paint();say(loaded+' student profile(s) loaded.'+(skipped?' '+skipped+' skipped because this device has unsaved changes: use "Load from GitHub" to replace them.':''));
   }catch(e){
     say('Load failed: '+e.message);
     q('retry').hidden=false;
@@ -1168,7 +1176,8 @@ q('pick').addEventListener('change',e=>show(e.target.value));
 
 if(!store||!store.profiles){store={profiles:{[DRAFT]:{name:'New student',data:collectAssessment(),savedData:null,dirty:false}},current:DRAFT}}
 else if(!store.profiles[store.current])store.current=Object.keys(store.profiles)[0];
-show(store.current);
+// At start-up the form is still empty: fill it from storage, and never capture it first
+applyAssessment(copy(cur().data));cur().data=collectAssessment();persist();paint();
 setInterval(()=>capture(),500);
 addEventListener('beforeunload',e=>{
   capture();
