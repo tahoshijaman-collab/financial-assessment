@@ -821,9 +821,29 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 <div><label>Repository name<input data-c="repo"></label></div>
 <div><label>Branch<input data-c="branch"></label></div>
 <div><label>Token (Contents: read and write)<input data-c="token" type="password" autocomplete="off"></label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-remember style="width:auto">Remember token on this device</label></div>
-</div><button type="button" class="primary" data-a="savecfg" style="margin-top:10px">Save settings</button></div>
+</div><button type="button" class="primary" data-a="savecfg" style="margin-top:10px">Save settings</button> <button type="button" class="secondary" data-check style="margin-top:10px">Check connection</button><div data-checkout role="status" style="margin-top:8px;font-weight:700"></div></div>
 <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="help" data-k="msg" aria-live="polite"></span><button type="button" class="secondary" data-a="retry" data-k="retry" hidden>Retry</button></div>`;
 document.querySelector('main').prepend(bar);
+bar.querySelector('[data-check]').addEventListener('click',async e=>{
+  const btn=e.currentTarget,out=bar.querySelector('[data-checkout]'),v=k=>bar.querySelector(`[data-c="${k}"]`).value.trim();
+  const owner=v('owner'),repo=v('repo'),branch=v('branch'),token=v('token');
+  const show=(t,ok)=>{out.textContent=t;out.style.color=ok===undefined?'':ok?'#14764f':'#b4233a'};
+  if(!owner||!repo||!branch||!token)return show('❌ Not connected: fill in username, repository, branch and token.',false);
+  const base=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`;
+  const call=(path,body)=>fetch(base+path,{method:body?'POST':'GET',cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token},body:body&&JSON.stringify(body)});
+  btn.disabled=true;show('Checking…');
+  try{
+    let r=await call('');
+    if(!r.ok)return show('❌ Not connected: '+(r.status===401?'the token is wrong or expired.':r.status===404?'repository not found, or the token has no access to it.':'GitHub error '+r.status+'.'),false);
+    r=await call('/branches/'+encodeURIComponent(branch));
+    if(!r.ok)return show('❌ Branch "'+branch+'" could not be opened (error '+r.status+').',false);
+    // Uploads a tiny unused blob: tests write access without making a commit or changing files
+    r=await call('/git/blobs',{content:'connection test',encoding:'utf-8'});
+    if(!r.ok)return show('❌ Can read, but cannot save (error '+r.status+'). Give the token "Contents: read and write".',false);
+    show('✅ Connected to '+owner+'/'+repo+' ('+branch+'). Reading and saving are allowed.',true);
+  }catch(err){show('❌ Could not reach GitHub. Check your internet connection.',false)}
+  finally{btn.disabled=false}
+});
 const q=k=>bar.querySelector(`[data-k="${k}"]`);
 function say(t){if(q('msg'))q('msg').textContent=t}
 function persist(){write(STORE,store)}
