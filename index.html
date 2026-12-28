@@ -698,6 +698,7 @@ function calculate(){
  const each=tuition.map((q,i)=>`Year ${i+1}: ${money(q)}`).join('  |  ');$('tuitionBDTBreakdown').textContent=each;$('customTuitionBDTBreakdown').textContent=each;$('customTuitionBDTBreakdown').hidden=$('tuitionMode').value!=='custom';
  $('readiness').textContent=short<.005?'Study costs are covered by the listed funding.':`Study costs not covered by the listed funding: ${money(short)}.`;
  window.__R={...M,sponsorMaturedFunds:B0(acct.matured),sponsorFundsUnderSixMonths:B0(acct.pending),sponsorSavings:B0(acct.savings),totalGrossIncome:B0(G)};
+ updateBDTInputHints(document);
 }
 $('sponsorCount').addEventListener('change',()=>{renderSponsorPanels();calculate()});
 renderSponsorPanels();
