@@ -427,32 +427,20 @@ body.blocked :is(#arrivalTable,#savResult,#totalLiquid,#section08>div,#section10
       </style>
     </div>
     <div class="card span-12" id="sectionWork">
-<h2>09 · বছরে সম্ভাব্য কাজের আয়</h2>
+      <h2>09 · Part-time কাজের আয়</h2>
       <p class="sub">একটি সাধারণ বার্ষিক ধারণা, কোনো নির্দিষ্ট বছরের নয়। এই আয় অন্য কোনো সেকশনের কাভারেজ, ঘাটতি বা proof of funds হিসাবে ধরা হয় না।</p>
-      <style>#sectionWork .fields{grid-template-columns:repeat(4,minmax(0,1fr))}#sectionWork h3{margin:24px 0 8px}#sectionWork tr.tot td{font-weight:700;background:#f4eedd}#sectionWork tbody td:first-child{white-space:nowrap}#sectionWork table{min-width:420px}@media print{#sectionWork table{min-width:0}#sectionWork tbody td:first-child{white-space:normal}#sectionWork{break-inside:auto!important}}#wkWarn{color:#b4233a}@media(max-width:800px){#sectionWork .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
-      <h3>A · সাধারণ part-time আয় (পরিকল্পিত)</h3>
+      <style>#sectionWork .fields{grid-template-columns:repeat(4,minmax(0,1fr))}#sectionWork tr.tot td{font-weight:700;background:#f4eedd}#sectionWork tbody td:first-child{white-space:nowrap}#sectionWork table{min-width:420px}@media print{#sectionWork table{min-width:0}#sectionWork tbody td:first-child{white-space:normal}#sectionWork{break-inside:auto!important}}#wkWarn{color:#b4233a}@media(max-width:800px){#sectionWork .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
       <div class="fields">
         <div><label for="wkProv">প্রদেশ</label><select id="wkProv"><option value="MB">ম্যানিটোবা</option><option value="ON">অন্টারিও</option><option value="BC">ব্রিটিশ কলাম্বিয়া</option><option value="AB">আলবার্টা</option><option value="SK">সাসকাচোয়ান</option><option value="QC">কুইবেক</option><option value="NS">নোভা স্কোশিয়া</option><option value="NB">নিউ ব্রান্সউইক</option><option value="NL">নিউফাউন্ডল্যান্ড</option><option value="PE">প্রিন্স এডওয়ার্ড আইল্যান্ড</option></select></div>
         <div><label for="wkWage">ঘণ্টায় মজুরি (CAD)</label><input title="Editable planning estimate" id="wkWage" type="number" min="0" step="any" value="16.40"></div>
-        <div><label for="wkDays">সপ্তাহে কাজের দিন</label><input id="wkDays" type="number" min="0" step="any" max="7" value="5"></div>
-        <div><label for="wkPerMonth">মাসে কাজের সপ্তাহ</label><input id="wkPerMonth" type="number" min="0" step="any" max="4.34" value="4.33"></div>
-        <div><label for="wkCD">ক্লাস: দিনে ঘণ্টা</label><input id="wkCD" type="number" min="0" step="any" max="24" value="4"></div>
+        <div><label for="wkCD">ক্লাস: দিনে ঘণ্টা</label><input id="wkCD" type="number" min="0" step="any" max="24" value="3"></div>
         <div><label for="wkCM">ক্লাস: কত মাস</label><input id="wkCM" type="number" min="0" step="any" max="12" value="7"></div>
         <div><label for="wkHD">হলিডে: দিনে ঘণ্টা</label><input id="wkHD" type="number" min="0" step="any" max="24" value="8"></div>
         <div><label for="wkHM">হলিডে: কত মাস</label><input id="wkHM" type="number" min="0" step="any" max="12" value="5"></div>
       </div>
       <p class="help" id="wkWarn" role="alert"></p>
-      <div style="overflow-x:auto"><table><thead><tr><th>হিসাবের ধাপ</th><th class="num">ক্লাসের সময়</th><th class="num">হলিডে</th><th class="num">পুরো বছর</th></tr></thead><tbody id="wkA"></tbody></table></div>
-      <h3>B · অতিরিক্ত বৈধ আয়</h3>
-      <p class="sub">ক্লাসের সময় অতিরিক্ত on-campus আয় শুধু যোগ্যতা, অনুমতি ও বাস্তবে চাকরি থাকলে ধরুন। পড়ার সাথে দিনে ৮ ঘণ্টা কাজ কঠিন; সব চাকরি বা কাজের ঘণ্টা নিশ্চিত নয়।</p>
-      <div class="fields">
-        <div><label for="wkXC">ক্লাস: অতিরিক্ত on-campus ঘণ্টা / দিন</label><input id="wkXC" type="number" min="0" step="any" max="16" value="4"></div>
-        <div><label for="wkXH">হলিডে: দিনে মোট ঘণ্টা (A সহ)</label><input id="wkXH" type="number" min="0" step="any" max="16" value="10"></div>
-      </div>
-      <div style="overflow-x:auto;margin-top:12px"><table><thead><tr><th>হিসাবের ধাপ</th><th class="num">ক্লাসের সময়</th><th class="num">হলিডে</th><th class="num">পুরো বছর</th></tr></thead><tbody id="wkB"></tbody></table></div>
-      <h3>A + B · বছরের মোট সম্ভাবনা</h3>
-      <div style="overflow-x:auto"><table><thead><tr><th>আয়</th><th class="num">বছরে আয় (CAD)</th><th class="num">বছরে আয় (BDT)</th></tr></thead><tbody id="wkT"></tbody></table></div>
-      <p class="help">সব অঙ্ক gross আয়; tax ও অন্যান্য deduction ধরা হয়নি। প্রদেশভিত্তিক মজুরি সংযুক্ত ফাইলের editable planning estimate, যাচাই করা বর্তমান minimum wage নয়। ২৪ ঘণ্টা/সপ্তাহ regular-term off-campus cap-টি এই মডেলের assumption; কাজের যোগ্যতা, permit conditions ও scheduled breaks যাচাই করুন।</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>হিসাব</th><th class="num">ক্লাসের সময়</th><th class="num">হলিডে</th><th class="num">পুরো বছর</th></tr></thead><tbody id="wkA"></tbody></table></div>
+      <p class="help">হিসাবে প্রতি মাসে ৩০ কর্মদিবস ধরা হয়েছে। সব আয় gross (tax ও অন্যান্য deduction-এর আগে); প্রদেশভিত্তিক ঘণ্টায় মজুরি একটি editable planning estimate, যাচাই করা বর্তমান minimum wage নয়। কাজের যোগ্যতা, permit conditions ও scheduled breaks যাচাই করুন।</p>
     </div>
     <div id="reportActions" class="actions">
       <button class="primary" onclick="openPrint()">Print / Save as PDF</button>
@@ -662,37 +650,42 @@ $('incomeList').addEventListener('click',e=>{const b=e.target.closest('[data-rem
 function renderIncomeSources(){}
 const list=v=>String(v).split(/[,;\n]+/).map(x=>Math.max(0,Number(x.trim())||0));
 function workResult(){
- const n=num,days=n('wkDays'),limit=days?24/days:0,cd=Math.min(n('wkCD'),limit),hd=n('wkHD'),cm=n('wkCM'),hm=n('wkHM');
- function part(day,months){const week=day*days,weeks=months*n('wkPerMonth');return {day,week,weeks,months,hours:week*weeks,gross:week*weeks*n('wkWage')}}
- const c=part(cd,cm),h=part(hd,hm),xc=part(n('wkXC'),cm),xh=part(Math.max(0,n('wkXH')-hd),hm);
- const valid=cm+hm<=12&&days<=7&&Number.isInteger(days)&&n('wkPerMonth')<=4.34&&n('wkCD')<=24&&cd+n('wkXC')<=24&&Math.max(hd,n('wkXH'))<=24&&n('wkXH')>=hd&&['wkWage','wkDays','wkPerMonth','wkCD','wkCM','wkHD','wkHM','wkXC','wkXH'].every(k=>$(k).value!==''&&Number.isFinite(Number($(k).value))&&Number($(k).value)>=0);
- return {valid,c,h,xc,xh,a:valid?c.gross+h.gross:null,b:valid?xc.gross+xh.gross:null,capped:n('wkCD')>limit}
+ const keys=['wkWage','wkCD','wkCM','wkHD','wkHM'];
+ const raw=keys.map(k=>$(k).value.trim());
+ const [wage,cd,cm,hd,hm]=raw.map(Number);
+ const valid=raw.every((v,i)=>v!==''&&Number.isFinite(Number(v))&&Number(v)>=0)&&cd<=24&&hd<=24&&cm+hm<=12;
+ if(!valid)return {valid:false,c:null,h:null,a:null,b:null,overLimit:false};
+ function part(day,months){
+   const hoursPerMonth=day*30,totalHours=hoursPerMonth*months;
+   const monthlyIncome=hoursPerMonth*wage,totalIncome=totalHours*wage;
+   return {day,months,hoursPerMonth,totalHours,monthlyIncome,totalIncome};
+ }
+ const c=part(cd,cm),h=part(hd,hm);
+ return {valid:true,c,h,a:c.totalIncome+h.totalIncome,b:0,overLimit:cd*7>24};
 }
-const workDefaults={wkProv:"MB",wkWage:"16.40",wkDays:"5",wkPerMonth:"4.33",wkCD:"4",wkCM:"7",wkHD:"8",wkHM:"5",wkXC:"4",wkXH:"10"};
+const workDefaults={wkProv:"MB",wkWage:"16.40",wkCD:"3",wkCM:"7",wkHD:"8",wkHM:"5"};
 const workWages={MB:16.40,ON:17.95,BC:18.25,AB:15,SK:15.70,QC:16.60,NS:17,NB:15.90,NL:16.35,PE:17.30};
-function drawWork({valid,c,h,xc,xh,a,b,capped}){
-const g=$,n=num;
-const cad=v=>'CAD '+Math.round(v).toLocaleString('en-CA'),tk=v=>'৳'+Math.round(v).toLocaleString('en-IN'),d1=v=>(+v.toFixed(1)).toLocaleString('en-CA');
-function table(id,c,h){
-  const gross=c.gross+h.gross,wage=n('wkWage');
-  const row=(l,f,year,cls='')=>`<tr class="${cls}"><td>${l}</td><td class="num">${f(c)}</td><td class="num">${f(h)}</td><td class="num">${year}</td></tr>`;
-  g(id).innerHTML=[
-    row('দিনে ঘণ্টা',p=>d1(p.day),'—'),
-    row('দিনে আয়',p=>cad(p.day*wage),'—'),
-    row('সপ্তাহে ঘণ্টা',p=>d1(p.week),'—'),
-    row('সপ্তাহে আয়',p=>cad(p.week*wage),'—'),
-    row('কত মাস',p=>d1(p.months),d1(c.months+h.months)),
-    row('মোট সপ্তাহ',p=>d1(p.weeks),d1(c.weeks+h.weeks)),
-    row('মোট ঘণ্টা',p=>d1(p.hours),d1(c.hours+h.hours)),
-    row('মাসে আয়',p=>cad(p.months?p.gross/p.months:0),cad(gross/12)+' (গড়)'),
-    row('মোট আয়',p=>cad(p.gross),cad(gross),'tot'),
-  ].join('');
-}
-
- g('wkWarn').textContent=!valid?'দিন, ঘণ্টা ও মাস যাচাই করুন। মোট মাস ১২-এর বেশি নয়; B-এর হলিডে মোট ঘণ্টা A-এর চেয়ে কম নয়।':capped?'পরিকল্পিত regular-term সীমা অনুযায়ী ২৪ ঘণ্টা/সপ্তাহে হিসাব করা হয়েছে।':'সম্ভাব্য gross income; কাজ, মজুরি, যোগ্যতা ও ছুটির শর্ত নিশ্চিত নয়।';
- if(!valid){for(let k of ['wkA','wkB','wkT'])g(k).replaceChildren();return}
- table('wkA',c,h);table('wkB',xc,xh);
- g('wkT').innerHTML=[['A',a],['B',b],['মোট',a+b]].map(([l,x])=>'<tr><td>'+l+'</td><td>'+cad(x)+'</td><td>'+tk(x*fxRate())+'</td></tr>').join('')
+function drawWork({valid,c,h,a,overLimit}){
+ const warn=$('wkWarn'),body=$('wkA');
+ if(!valid){
+   warn.textContent='ত্রুটি: সব অঙ্ক পূরণ করুন; ঋণাত্মক মান গ্রহণযোগ্য নয়। দিনে সর্বোচ্চ ২৪ ঘণ্টা এবং ক্লাস ও হলিডে মিলিয়ে সর্বোচ্চ ১২ মাস হতে হবে।';
+   body.replaceChildren();
+   return;
+ }
+ warn.textContent=overLimit?'সতর্কতা: ক্লাসের সময়ের পরিকল্পিত কাজ ২৪ ঘণ্টা/সপ্তাহের off-campus সীমা অতিক্রম করছে। হিসাবের ঘণ্টা কমানো হয়নি; অনুমোদিত কাজের শর্ত যাচাই করুন।':'';
+ const cad=v=>'CAD '+v.toLocaleString('en-CA',{maximumFractionDigits:2}),tk=v=>'৳'+Math.round(v).toLocaleString('en-IN'),fmt=v=>v.toLocaleString('en-CA',{maximumFractionDigits:2});
+ const months=c.months+h.months,totalHours=c.totalHours+h.totalHours,fx=fxRate();
+ const mean=v=>months?v/months:0;
+ const row=(label,f,year,cls='')=>`<tr class="${cls}"><td>${label}</td><td class="num">${f(c)}</td><td class="num">${f(h)}</td><td class="num">${year}</td></tr>`;
+ body.innerHTML=[
+   row('দিনে ঘণ্টা',p=>fmt(p.day),'—'),
+   row('মাসে ঘণ্টা (×৩০)',p=>fmt(p.hoursPerMonth),fmt(mean(totalHours))+' (গড়)'),
+   row('মাসে আয়',p=>cad(p.monthlyIncome),cad(mean(a))+' (গড়)'),
+   row('কত মাস',p=>fmt(p.months),fmt(months)),
+   row('মোট ঘণ্টা',p=>fmt(p.totalHours),fmt(totalHours)),
+   row('মোট আয় (CAD)',p=>cad(p.totalIncome),cad(a),'tot'),
+   row('মোট আয় (BDT)',p=>tk(p.totalIncome*fx),tk(a*fx),'tot')
+ ].join('');
 }
 
 function calculate(){
