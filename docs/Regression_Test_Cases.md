@@ -1,8 +1,8 @@
 # Regression Test Cases — repeatable release acceptance
 
-Target: `index_final_html5.html`, SHA-256 `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26`.
+Target: `index.html`, SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`.
 
-This is an **automation-ready/manual test specification**, not a new execution log. All cases below initially have status NOT RUN for the next patch. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
+This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 158 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
 
 ## Environment and test procedure
 
@@ -10,7 +10,7 @@ This is an **automation-ready/manual test specification**, not a new execution l
 - Baseline first, candidate second; same fixture/clock/origin/settings. Save raw `window.__calculation`, `window.__tuition`, `window.__R` and `collectAssessment()`, ignoring only nondeterministic timestamps/account IDs when justified. In browser tools, input genuine typing/change events; trigger dynamic rendering; wait for persistence. Compare raw numeric values to ≤0.01 BDT/CAD tolerance and exact strings/statuses when meaningful; monetary display can round.
 - Test viewports 320, 360, 390, 430, 760, 1024, 1280 and 1440 px, mobile portrait and landscape where practical. Test at browser zoom and keyboard-only. Browser console must contain no attributable runtime exceptions; table overflow must be contained rather than whole-document overflow.
 - Evidence: exact hash, browser/OS, viewport, theme, fixture, date, steps, expected/actual, PASS/FAIL/NOT RUN, screenshot or artifact when safe. Count each executed case once. No personal information in screenshots.
-- Source static checks: preserve 208 static IDs/order and nine script boundaries on nonstructural changes, no duplicate IDs, valid anchors, HTML5 standards mode, no edited vendor block; for new approved IDs, document additions. On CSS-only patches compare script blocks byte-identically; check layout without modifying state/model.
+- Source static checks: preserve 208 original app IDs/order plus 3 identified head nodes and ten script boundaries on nonstructural changes, no duplicate IDs, valid anchors, HTML5 standards mode, no edited vendor block; for new approved IDs, document additions. On CSS-only patches compare script blocks byte-identically; check layout without modifying state/model.
 
 ## Fixture A — synthetic deterministic 4-year assessment
 
@@ -126,7 +126,7 @@ The oracle is independently derived from the implemented formulas; all numeric e
 | S-08 | Mock manual save, trusted edit auto-save, same-second collision, load conflict | Student snapshot paths unique, master on manual save, local dirty data protected on non-forced load; deliberate forced-load confirmation |
 | S-09 | Mock delete/cancel/multiple profiles and partial error | Only selected profiles affected; no undesired remote deletes; error after partial operations documented |
 | S-10 | Remember token off/on and off + save settings; search exports | Token not in exported profile JSON; local storage only when opted in; use fake token only |
-| S-11 | Browser storage disabled/full, different origin, local vs remote mismatch | Do not claim sync; note silent storage failures as blocker; recover using safe backup |
+| S-11 | Browser storage disabled/full, different origin, local vs remote mismatch | Do not claim sync; show persistent local storage warning and no false success; preserve unreadable original bytes; recover using safe backup |
 | S-12 | Checklist item status change, same profile reload/import, duplicate | Status retained for correct profile/keys; duplicate cleared; PDFs and CSV reflect relevant state |
 
 ## Real export acceptance (critical)
@@ -152,3 +152,9 @@ Record generation, browser download initiation, OS file presence/nonzero size, s
 | [ID] | [SHA] | [environment] | [observed result / artifact] | PASS / FAIL / NOT RUN |
 
 Critical release blockers: wrong target/shortfall, current vs projected misstatement, state loss or cross-profile leak, data corruption, false save/export claim, inaccessible primary workflow, or unintended dependency change. Resolve or obtain informed explicit exception. Separately record physical mobile/Safari, actual download confirmation and authorized live GitHub round-trip as open until done.
+
+## UX release supplemental automated cases
+- Help: open the correct help text with click/touch, Esc/close restores focus, direct BDT amount label and amount-in-words continue refreshing. No extra profile fields.
+- Motion: no animation with reduced-motion; display-only state unchanged across theme and mobile viewport. Help/notices hidden in print.
+- Save: local-only explicit; remote complete / partial master failure / remote failed distinct; quota failure visible and corrupt local storage never overwritten.
+- Export: generate and save actual PDFs, CSV, JSON; parse and compare to baseline; simulate Blob URL failure, confirm truthful error. Print selector and Chromium print PDF separate from ordinary OS print.

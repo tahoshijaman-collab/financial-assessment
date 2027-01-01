@@ -1,6 +1,6 @@
 # AI Editing Protocol — controlled, minimal changes
 
-Applies to `index_final_html5.html`, baseline SHA-256 `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
+Applies to `index.html`, baseline SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
 
 ## 1. Before coding
 
@@ -60,7 +60,9 @@ Docs updated:
 Remaining limitations / follow-up:
 ```
 
-## 6. Future features not yet authorized
+## 6. Current UX boundary and future features
 
-Animation: implement restrained, optional CSS transitions only after agreement; respect reduced motion and print. Do not animate raw financial numbers or replace shared inputs.
-Popup notes: prefer nonblocking contextual help, keyboard/touch focus management, explicit close, persistent inline mandatory warnings. Student-specific private notes require an approved data model, access/retention policy and explicit decision about JSON/GitHub/PDF sharing; private notes must not appear in student-facing PDFs by default.
+Animation: the approved UX-01 implementation is screen-only CSS with 150–180 ms motion, reduced-motion and print guards. Do not animate raw financial numbers or replace shared inputs.
+Popup notes: approved read-only field guidance uses a native accessible dialog, keyboard/touch focus return, explicit close and existing inline mandatory warnings. Do not move native labels into wrappers because amount-in-words depends on direct labels. Student-specific private notes require an approved data model, access/retention policy and explicit decision about JSON/GitHub/PDF sharing; private notes must not appear in student-facing PDFs by default.
+
+Current operational UX: Save can retain a local profile when GitHub is not configured; UI must explicitly distinguish local/remote and partial remote master failure. JSON/CSV/PDF notifications report generation/download request, never assume user OS saved. Preserve unreadable storage before recovery.

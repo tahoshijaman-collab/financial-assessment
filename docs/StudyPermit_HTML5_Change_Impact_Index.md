@@ -1,10 +1,10 @@
 # StudyPermit HTML5 — Change Impact Index
 
-Source: index_final_html5.html
-SHA-256: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
+Source: index.html
+SHA-256: 3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1
 Companion: StudyPermit_HTML5_Code_Architecture_Index.md — current exact DOM IDs, lines and functions.
 
-This supersedes the trial index. I-01–I-44 retain original logical issue meanings; user-reported Problems #01–07 are a different sequence. Before another patch verify fingerprint and locate exact anchor, not historical lines.
+This supersedes the trial index. I-01–I-44 retain original logical issue meanings; I-45–I-52 extend the router; user-reported Problems #01–07 are a different sequence. Before another patch verify fingerprint and locate exact anchor, not historical lines.
 
 ## Approved changes
 
@@ -69,16 +69,18 @@ EDIT only the owning code when the issue requires it. INSPECT/VERIFY related zon
 | I-43 | Calculator keyboard/mouse/date | UTIL-01 openCalculator/evaluateExpression, scoped keydown | Main form unaffected |
 | I-44 | Visual styling | Relevant CSS, DISPLAY-01 | Screen/print/mobile; no formula edit |
 | I-45 | Device theme preference | THEME-01 setAppTheme; study_permit_display_theme_v1 | Student data unaffected; PDF standard |
-
-| I-46 | HTML5 structure/style location | Document doctype, meta, head styles | Preserve real source DOM, all 9 scripts, CSS cascade and print; no full financial-engine rewrite |
-| I-47 | Proposed future note popup or animation (not implemented) | Design/HTML5 UI layer, separate from calculate and data/export | Scoped animation, reduced-motion, focus/keyboard/tap, private counselor notes and explicit export scope |
+| I-46 | HTML5 structure/style location | Document doctype, meta, head styles | Preserve real source DOM, all 10 scripts (including UI-only JS00), CSS cascade and print; no full financial-engine rewrite |
+| I-47 | Micro-animation and read-only contextual help | UX-01 / CSS-22 / JS00; data-help-for | Reduced-motion, print, keyboard, touch, direct labels and raw state. Private counselor notes remain out of scope. |
 | I-48 | Neutral highlight color does not follow the selected theme | THEME-02 / CSS-21 `#theme-highlight-tokens`; edit tokens for the selected palette | Tuition and generated total rows, arrival/work tables, neutral overview/income states, report KPI, readonly inputs; compare all themes, preserve red/amber/green semantics, raw values and print/PDF |
 | I-49 | Replace the third display palette | THEME-01 / CSS-20 (graphite); THEME-02 highlight tokens; dropdown and setAppTheme | Legacy device theme migration, unchanged Ivory and Sage, screen vs print and model/export invariance |
+| I-50 | Save and export status | NOTICE-01 JS00 / JS01 CSV / JS03 JSON & floatingSave / JS06 print / JS09 PDF | Confirm downloaded file opens, do not claim OS save solely from click; remote and local distinguished. |
+| I-51 | Local storage read/write failure | STORE-02 JS03 read/write/persist and saveSelected | Preserve corrupt raw storage, visible warning, JSON backup, no false local success. |
+| I-52 | Remote save or load partial failure | JS03 saveSelected/putMaster/loadNewest / NOTICE-01 | Mock authorized API; preserve local data; student vs master partial failure. |
 
 ## HTML5/theme revision
 - Existing HTML already had HTML5 doctype and native modern form elements. Retained DOCTYPE, lang, charset, viewport and semantics; moved all eight body stylesheet blocks into head, preserving original 19-block cascade. Added 20th screen-only palette style and theme-color metadata.
 - Settings / Display theme / Graphite & Copper replaces the former Slate Blue & Coral entry. Approved colors #303841, #52606D, #EBD9CE, #F8F5F2, #B77952. Copper is an accent and totals use copper tint. Legacy glacier preference automatically migrates to graphite; existing device setting key, private assessment fields and generated PDF design unchanged.
-- No new animations or user notes implemented without approval. Suggested later: 120–180 ms restrained transitions, reduced-motion/media-print fallback, contextual nonblocking information using details/popover, a dedicated student-specific counselor notes dialog, persistence and opt-in report/JSON sharing.
+- Micro animations and read-only field help implemented in the current UX release after approval. Private counselor notes are still not implemented. Suggested later: 120–180 ms restrained transitions, reduced-motion/media-print fallback, contextual nonblocking information using details/popover, a dedicated student-specific counselor notes dialog, persistence and opt-in report/JSON sharing.
 
 ## Neutral highlight correction (2027-01-01)
 
@@ -108,3 +110,6 @@ Provide exact final HTML plus both MD files, issue and expected input/output. Ve
 
 See StudyPermit_HTML5_Verification.md for test results.
 
+
+## UX release: 2027-01-01.r1
+Screen-only motion/help/notifications, actual local persistence error handling and remote partial-save messages. Current repository code synchronized to Graphite & Copper baseline then minimally patched. Do not change the model or storage schema to edit UX. See verification for exact tested hash and limitations.

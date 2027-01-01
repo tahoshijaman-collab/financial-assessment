@@ -1,6 +1,6 @@
 # Changelog and version history
 
-Current application: `index_final_html5.html`, Graphite & Copper revision, Library version 2. Documentation package date: 2027-01-01. Source revision labels in this document are descriptive maintenance labels, not new application versions or Git commit hashes.
+Current application: `index.html`, Graphite & Copper + UX reliability, release 2027-01-01.r1. Current SHA-256: `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`. Documentation package date: 2027-01-01. Source revision labels in this document are descriptive maintenance labels, not new application versions or Git commit hashes.
 
 ## Source lineage (verified fingerprints from audit)
 
@@ -9,7 +9,7 @@ Current application: `index_final_html5.html`, Graphite & Copper revision, Libra
 | Prior final (historical) | `2AE6B8317BB14334F9DE9E0C3E216572A52533828C0B9476E763F4C2DCC774A1` | Earlier final incorporating seven approved issues |
 | HTML5 / Slate Blue & Coral (historical) | `61C12013065C66EF053BF3C5D787E3F06896E032492B45531DCB23C0C06C2A7C` | Existing standards-mode HTML5 retained; styles consolidated, third palette added |
 | Neutral highlights (historical) | `6FB998B398D5C25AB13197051151BC0F385D358F0C472C2AE0DD257A9B6DDF45` | Screen-only theme-specific neutral highlights; preserve semantic statuses |
-| **Current — Graphite & Copper** | `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26` | Third palette replaced, graphite migration, retained functionality; 774,682 bytes / 2,731 physical lines |
+| Graphite & Copper (prior approved baseline) | `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26` | Third palette replaced, graphite migration, retained functionality; 774,682 bytes / 2,731 physical lines |
 
 ### Seven earlier approved corrections (retained)
 
@@ -35,6 +35,10 @@ Four localized edit points: CSS-20 theme, CSS-21 neutral row, dropdown option an
 ### 2027-01-01 — Documentation-only package
 
 Added six documents: README, AI Editing Protocol, Business Rules, Regression Test Cases, Changelog, Data Management and Security. Preserved three existing current architecture/impact/verification Markdown documents byte-identically. No change to HTML or application repository; current SHA-256 unchanged. Existing audit retains historical title, and current revision appears in final entry. This release records static cross-check and file integrity; not a new app test execution.
+
+### 2027-01-01.r1 — UX and reliability release
+
+SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1` (792,357 bytes, 2,842 lines). Synchronized repository HTML from approved Graphite & Copper source, preserving business logic. Added CSS-22 / JS00 help and motion, save/export notifications, explicit local storage failure handling and partial GitHub save state; direct label/BDT word refresh protected. 158 automated assertions passed, zero failed with actual PDF/CSV/JSON files saved and parsed. Prior baseline PDF rendered pixels/text and CSV bytes equal. Remote student-data operations mocked, physical phones/Safari open. No student data uploaded. All current indexes regenerated; test runner/evidence included.
 
 ## Maintenance version policy (recommended)
 

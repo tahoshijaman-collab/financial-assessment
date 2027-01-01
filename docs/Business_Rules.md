@@ -1,6 +1,6 @@
 # Business Rules — current implemented planning model
 
-Source: `index_final_html5.html` · SHA-256 `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26`.
+Source: `index.html` · SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`.
 
 This document describes the current code and approved planning intent, **not official Canadian immigration rules, bank terms, Bangladesh tax law, wage rates or a guarantee of funding/visa outcome**. Defaults and estimates must be independently verified before real use. Do not change them without explicit approval. All internal monetary computations retain unrounded values unless the implemented formula explicitly rounds; formatting is presentation. BDT per CAD is the FX convention.
 
@@ -75,6 +75,6 @@ Owner: `workResult()`, `drawWork()`, `workDefaults`.
 - Use valid numeric BDT/CAD rate and metadata (manual, live, saved or fallback). Fallback 86.991 is historical estimate with explicit provenance, not a confirmed live rate. UI should show actual effective rate; failed update must not silently claim live.
 - Student-specific checklist/document status persists with profile. Reports/checklist/instructions consume current consistent figures/statuses. CSV includes profile fields, summary, product timing, allocation/income. PDF uses standardized layout independent of screen theme, with checklist, instructions and combined modes; browser print separately controlled.
 - Three current themes: Classic Ivory, Sage & Teal, Graphite & Copper. Screen highlight colors respectively `#F4EEDD`, `#D4E9DB`, `#EBD9CE`; good/warning/error remain semantically distinct. Device theme is not student data. Legacy glacier migrates to graphite.
-- Mobile optimized dashboard/accordion uses shared form DOM, not new calculation model. Calculator keyboard and mouse operations must be modal-scoped and not change main form. Future animations/notes not implemented.
+- Mobile optimized dashboard/accordion uses shared form DOM, not new calculation model. Calculator keyboard and mouse operations must be modal-scoped and not change main form. Short screen-only animations, read-only contextual field guidance and save/export notifications implemented. No private counselor-note storage or export fields added. All financial rules unchanged.
 
 See [impact index](StudyPermit_HTML5_Change_Impact_Index.md) for ownership routes and [regression specification](Regression_Test_Cases.md) for invariants.

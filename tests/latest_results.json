@@ -1,0 +1,798 @@
+{
+  "app_sha256": "3ead152309645c3e9c8417267e3fa134f8a9360e09c53313c0934164bdab3ed1",
+  "total": 158,
+  "pass": 158,
+  "fail": 0,
+  "checks": [
+    {
+      "case": "Fixture totalT",
+      "result": "PASS",
+      "detail": {
+        "actual": 107000,
+        "expected": 107000
+      }
+    },
+    {
+      "case": "Fixture totalCost",
+      "result": "PASS",
+      "detail": {
+        "actual": 200792,
+        "expected": 200792
+      }
+    },
+    {
+      "case": "Fixture targetCAD",
+      "result": "PASS",
+      "detail": {
+        "actual": 99896,
+        "expected": 99896
+      }
+    },
+    {
+      "case": "Fixture target",
+      "result": "PASS",
+      "detail": {
+        "actual": 8690052.936,
+        "expected": 8690052.936
+      }
+    },
+    {
+      "case": "Fixture ownForTarget",
+      "result": "PASS",
+      "detail": {
+        "actual": 2700000,
+        "expected": 2700000
+      }
+    },
+    {
+      "case": "Fixture currentInvestor",
+      "result": "PASS",
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "case": "Fixture investorForTarget",
+      "result": "PASS",
+      "detail": {
+        "actual": 5000000,
+        "expected": 5000000
+      }
+    },
+    {
+      "case": "Fixture investorListed",
+      "result": "PASS",
+      "detail": {
+        "actual": 5000000,
+        "expected": 5000000
+      }
+    },
+    {
+      "case": "Fixture targetGap",
+      "result": "PASS",
+      "detail": {
+        "actual": 990052.9360000007,
+        "expected": 990052.936
+      }
+    },
+    {
+      "case": "Fixture currentGap",
+      "result": "PASS",
+      "detail": {
+        "actual": 5990052.936000001,
+        "expected": 5990052.936
+      }
+    },
+    {
+      "case": "Fixture currentDeposit",
+      "result": "PASS",
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "case": "Fixture own",
+      "result": "PASS",
+      "detail": {
+        "actual": 1830090,
+        "expected": 1830090
+      }
+    },
+    {
+      "case": "Fixture tuition array",
+      "result": "PASS"
+    },
+    {
+      "case": "Class/cutoff/visa opening dates",
+      "result": "PASS"
+    },
+    {
+      "case": "Raw model, rendered data and serialized assessment identical to verified baseline",
+      "result": "PASS"
+    },
+    {
+      "case": "Savings only: FDR hidden and disabled",
+      "result": "PASS"
+    },
+    {
+      "case": "FDR only: Savings hidden and disabled",
+      "result": "PASS"
+    },
+    {
+      "case": "Auto Both fills gap and retains Savings share",
+      "result": "PASS"
+    },
+    {
+      "case": "Method A independent target",
+      "result": "PASS"
+    },
+    {
+      "case": "Paid reduces target once",
+      "result": "PASS"
+    },
+    {
+      "case": "PaidBefore own balance once",
+      "result": "PASS"
+    },
+    {
+      "case": "Unsigned investor excluded",
+      "result": "PASS"
+    },
+    {
+      "case": "Receipt per product independently counted",
+      "result": "PASS"
+    },
+    {
+      "case": "Student work does not change sponsor target or need",
+      "result": "PASS"
+    },
+    {
+      "case": "Invalid FX uses explicit fallback",
+      "result": "PASS"
+    },
+    {
+      "case": "320 ivory: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "320 ivory: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "320 ivory: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "320 ivory: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "320 sage: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "320 sage: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "320 sage: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "320 sage: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "320 graphite: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "320 graphite: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "320 graphite: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "320 graphite: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "390 ivory: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "390 ivory: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "390 ivory: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "390 ivory: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "390 sage: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "390 sage: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "390 sage: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "390 sage: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "390 graphite: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "390 graphite: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "390 graphite: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "390 graphite: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "760 ivory: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "760 ivory: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "760 ivory: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "760 ivory: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "760 sage: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "760 sage: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "760 sage: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "760 sage: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "760 graphite: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "760 graphite: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "760 graphite: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "760 graphite: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 ivory: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 ivory: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 ivory: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 ivory: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 sage: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 sage: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 sage: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 sage: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 graphite: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 graphite: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 graphite: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1024 graphite: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 ivory: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 ivory: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 ivory: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 ivory: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 sage: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 sage: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 sage: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 sage: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 graphite: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 graphite: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 graphite: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1280 graphite: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 ivory: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 ivory: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 ivory: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 ivory: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 sage: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 sage: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 sage: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 sage: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 graphite: preference",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 graphite: no page overflow",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 graphite: raw model unchanged",
+      "result": "PASS"
+    },
+    {
+      "case": "1440 graphite: themed neutral highlight",
+      "result": "PASS"
+    },
+    {
+      "case": "Contextual help buttons present",
+      "result": "PASS"
+    },
+    {
+      "case": "BDT amount-in-words hint still updates beside help-enabled field",
+      "result": "PASS"
+    },
+    {
+      "case": "Help dialogue shows FDR basis text",
+      "result": "PASS"
+    },
+    {
+      "case": "Esc closes help and restores focus",
+      "result": "PASS"
+    },
+    {
+      "case": "Help does not change financial values or profile schema",
+      "result": "PASS"
+    },
+    {
+      "case": "Calculator keyboard result",
+      "result": "PASS"
+    },
+    {
+      "case": "Calculator closes with Escape",
+      "result": "PASS"
+    },
+    {
+      "case": "Reduced-motion disables animation",
+      "result": "PASS"
+    },
+    {
+      "case": "Mobile 03B help opens",
+      "result": "PASS"
+    },
+    {
+      "case": "Mobile help closes",
+      "result": "PASS"
+    },
+    {
+      "case": "Mobile keeps FDR and Savings values",
+      "result": "PASS"
+    },
+    {
+      "case": "Desktop restores form after mobile navigation",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download checklist.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 41567,
+        "filename": "Canada_Checklist_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "PDF checklist opens with student + pages",
+      "result": "PASS",
+      "detail": {
+        "pages": 2
+      }
+    },
+    {
+      "case": "PDF checklist A4 pages",
+      "result": "PASS"
+    },
+    {
+      "case": "PDF notification truthful",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download baseline-checklist.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 41567,
+        "filename": "Canada_Checklist_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "PDF checklist unchanged text and rendered pixels vs baseline",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download guide.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 42620,
+        "filename": "Canada_Instructions_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "PDF guide opens with student + pages",
+      "result": "PASS",
+      "detail": {
+        "pages": 3
+      }
+    },
+    {
+      "case": "PDF guide A4 pages",
+      "result": "PASS"
+    },
+    {
+      "case": "PDF notification truthful",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download baseline-guide.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 42620,
+        "filename": "Canada_Instructions_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "PDF guide unchanged text and rendered pixels vs baseline",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download both.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 81403,
+        "filename": "Canada_Full_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "PDF both opens with student + pages",
+      "result": "PASS",
+      "detail": {
+        "pages": 5
+      }
+    },
+    {
+      "case": "PDF both A4 pages",
+      "result": "PASS"
+    },
+    {
+      "case": "PDF notification truthful",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download baseline-both.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 81403,
+        "filename": "Canada_Full_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "PDF both unchanged text and rendered pixels vs baseline",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download assessment.csv",
+      "result": "PASS",
+      "detail": {
+        "size": 10357,
+        "filename": "study-permit-financial-assessment.csv"
+      }
+    },
+    {
+      "case": "CSV parses and contains fixture/product records",
+      "result": "PASS"
+    },
+    {
+      "case": "CSV notification truthful",
+      "result": "PASS"
+    },
+    {
+      "case": "CSV generation failure notification",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download baseline.csv",
+      "result": "PASS",
+      "detail": {
+        "size": 10357,
+        "filename": "study-permit-financial-assessment.csv"
+      }
+    },
+    {
+      "case": "CSV bytes identical to baseline",
+      "result": "PASS"
+    },
+    {
+      "case": "Help and notifications hidden in print",
+      "result": "PASS"
+    },
+    {
+      "case": "Browser print selector calls print and cleans print state",
+      "result": "PASS"
+    },
+    {
+      "case": "Chromium browser-print PDF opens with student data",
+      "result": "PASS",
+      "detail": {
+        "pages": 19
+      }
+    },
+    {
+      "case": "Local save explicitly distinguished from GitHub",
+      "result": "PASS"
+    },
+    {
+      "case": "Saved local synthetic profile fields",
+      "result": "PASS"
+    },
+    {
+      "case": "Local profile survives same-origin reload",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download student.json",
+      "result": "PASS",
+      "detail": {
+        "size": 3044,
+        "filename": "Test Subject_2026-12-28_12-00-00.json"
+      }
+    },
+    {
+      "case": "Actual download master.json",
+      "result": "PASS",
+      "detail": {
+        "size": 3618,
+        "filename": "master_students_2026-12-28_12-00-00.json"
+      }
+    },
+    {
+      "case": "Single JSON roundtrip schema",
+      "result": "PASS"
+    },
+    {
+      "case": "Master JSON complete and excludes token",
+      "result": "PASS"
+    },
+    {
+      "case": "Master restore recreates named profile and amount",
+      "result": "PASS"
+    },
+    {
+      "case": "Restored profile persists reload",
+      "result": "PASS"
+    },
+    {
+      "case": "Duplicate profile has distinct name and preserved tuition",
+      "result": "PASS"
+    },
+    {
+      "case": "Original profile isolated after duplicate edited",
+      "result": "PASS"
+    },
+    {
+      "case": "Single import picker cancel leaves selected profile",
+      "result": "PASS"
+    },
+    {
+      "case": "Single JSON import restores intended profile only",
+      "result": "PASS"
+    },
+    {
+      "case": "Quota failure visible and local save not falsely confirmed",
+      "result": "PASS"
+    },
+    {
+      "case": "Corrupt storage warning and original bytes preserved",
+      "result": "PASS"
+    },
+    {
+      "case": "Mock GitHub student + master snapshots confirmed",
+      "result": "PASS"
+    },
+    {
+      "case": "Mock snapshots contain no token",
+      "result": "PASS"
+    },
+    {
+      "case": "Mock forced load restored saved value",
+      "result": "PASS"
+    },
+    {
+      "case": "Partial remote save honest about master failure",
+      "result": "PASS"
+    },
+    {
+      "case": "Mock remote failure visible",
+      "result": "PASS"
+    },
+    {
+      "case": "Mock auto-save after idle with trusted edit",
+      "result": "PASS"
+    },
+    {
+      "case": "No JavaScript runtime exceptions",
+      "result": "PASS",
+      "detail": []
+    }
+  ],
+  "exports": [
+    {
+      "file": "checklist.pdf",
+      "bytes": 41567,
+      "sha256": "6c35d816d57de793c900c6e45a3f3394b18118571f382df134df516d0b8bd88a"
+    },
+    {
+      "file": "baseline-checklist.pdf",
+      "bytes": 41567,
+      "sha256": "eadc669f55b1f90518f318f80074064571bbd512e00f5f340dab0dcba906838d"
+    },
+    {
+      "file": "guide.pdf",
+      "bytes": 42620,
+      "sha256": "2941375d59e6f631e0752bf4b5f4bfd58fbae4c6531a665f3fa9c02636188908"
+    },
+    {
+      "file": "baseline-guide.pdf",
+      "bytes": 42620,
+      "sha256": "e5d92833b3e84739eec364f32cb9c1ef0ee889ae2f6fac0429e45fe81eaef648"
+    },
+    {
+      "file": "both.pdf",
+      "bytes": 81403,
+      "sha256": "6aba6296a1ff8dc8ac85baa57e9d255c50ade675018323dad71d3c40667721cd"
+    },
+    {
+      "file": "baseline-both.pdf",
+      "bytes": 81403,
+      "sha256": "fad3f303d8c9f6aab2555d2610642a637811716966ab3bf5b2e7c6f48b459f5f"
+    },
+    {
+      "file": "assessment.csv",
+      "bytes": 10357,
+      "sha256": "94ff714e29a30b509a53745e40f1a7e2849088d958f3147f03325c3036ad979f"
+    },
+    {
+      "file": "baseline.csv",
+      "bytes": 10357,
+      "sha256": "94ff714e29a30b509a53745e40f1a7e2849088d958f3147f03325c3036ad979f"
+    },
+    {
+      "file": "student.json",
+      "bytes": 3044,
+      "sha256": "3cdc41341b14bbd9f1a6adeb0a65048803f00e86b293876ac39f7a38e69afdc0"
+    },
+    {
+      "file": "master.json",
+      "bytes": 3618,
+      "sha256": "80b716d7dca91a05a6d04331caf7c7a83c572f9f7708530b7ab0cf8b98c8832c"
+    }
+  ],
+  "limitations": [
+    "Playwright Chromium desktop and responsive viewport emulation; physical Android/iPhone/Safari not tested.",
+    "GitHub student data API mock only; no live student-profile writes.",
+    "Browser downloads saved and parsed in isolated test workspace; user\u2019s own OS/browser policies not tested."
+  ]
+}

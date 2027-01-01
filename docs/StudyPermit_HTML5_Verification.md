@@ -1,11 +1,12 @@
-# StudyPermit HTML5 / Slate Blue & Coral — Verification
+# StudyPermit HTML5 — Verification and historical evidence
 
-Current source: index_final_html5.html. SHA-256: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
+Current source: index.html. SHA-256: 3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1
+Prior approved Graphite & Copper source: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
 Prior neutral-highlight revision: 6FB998B398D5C25AB13197051151BC0F385D358F0C472C2AE0DD257A9B6DDF45
 Previous HTML5 revision (historical evidence below): 61C12013065C66EF053BF3C5D787E3F06896E032492B45531DCB23C0C06C2A7C
 Previous final: 2AE6B8317BB14334F9DE9E0C3E216572A52533828C0B9476E763F4C2DCC774A1 (unchanged).
 
-## Changes
+## Historical HTML5 and Slate Blue & Coral changes
 
 The existing file already declared HTML5 and used HTML5 form and dialog elements. This revision is a targeted standards-oriented cleanup, not a rewrite. All eight body stylesheet blocks moved to head, all 19 original styles preserved in exact order; one additional screen-only theme stylesheet. Existing document lang, charset, viewport and doctype retained; added theme-color. Only JS03 changes (display-theme dropdown and device persistence). All 208 static IDs preserved in the same order. HTML5 standards mode CSS1Compat verified; full formal W3C validation not claimed.
 
@@ -179,7 +180,7 @@ Identical fixture and frozen date; actual generated blob bytes inspected, PDF te
 | 63 | Mobile restored after desktop resize | PASS |
 | 64 | No JavaScript runtime errors | PASS |
 
-## Future design recommendation (not implemented)
+## Historical design recommendations (before UX release)
 
 - Animation: CSS transitions 120–180 ms for interaction, drawers and accordion reveal; respect reduced-motion; disable when printing. Do not animate calculated figures or rebuild form nodes. Use status messages for save/export, no blocking informational popup or auto-dismiss errors.
 - Pop-up notes: contextual opt-in tips at fields and section-level counselor notes dialog; keyboard/touch and focus return; status labels, timestamp and profile/section association. Keep financial warning and mandatory info visible inline. Private counselor notes not included in student PDF by default. Agree persistence/sharing policy before storing notes in profile/JSON/GitHub.
@@ -195,3 +196,21 @@ Identical fixture and frozen date; actual generated blob bytes inspected, PDF te
 - Graphite & Copper replaces Slate Blue & Coral using approved colors #303841, #52606D, #EBD9CE, #F8F5F2, #B77952. Four exact patch points: CSS-20, third-theme token row in CSS-21, theme dropdown option and setAppTheme. Reversing all four reconstructs the preceding file byte-for-byte; physical source lines unchanged. Legacy glacier device setting migrates to graphite; no user assessment state or calculation logic changes.
 - The exact current SHA-256 was previously tested on the prior environment: 86 desktop/mobile palette, legacy migration, raw calculation/state and print invariance checks passed (1280px and 390px); 79 functional regression checks passed immediately before final targeted mobile icon/label CSS refinement. PDF checklist, instructions and combined outputs and CSV generated and emitted download events. OS save was canceled by that test browser. New environment restored the verified input and reproduced the identical SHA-256. An additional local Playwright run could not start because Chromium executable was missing; no claim of a fresh successful browser run in the new environment.
 - Repaired 334 historical line-range endpoints and removed three misleading CSS string fragments from the architecture index; all UI anchors and nine script boundary ranges validated against current source.
+
+## Current release — 2027-01-01.r1: Micro Animations, Contextual Help, Save/Export and storage reliability
+
+- Exact current SHA-256: `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1` (792,357 bytes, 2,842 source lines). Source synchronized from the verified Graphite & Copper baseline. The prior repository HTML differed from it in the third palette, retained all computation source.
+- Scoped UX-01 CSS-22 / JS00 adds short screen-only transitions, 24 read-only field-help buttons, focus return, reduced-motion and print guards, operation notifications. Preserves direct label structure after detecting and fixing an amount-in-words display regression. JS03 local read/write/persist failures become visible; unreadable profile storage is not overwritten; local vs remote save and partial master failure distinguish outcomes. JSON, CSV and PDF notification says **download requested**, never assumes OS file success.
+- All calculation code, raw data and persisted assessment schema unchanged. Automated comparison of complete live raw model, report data and serialized assessment vs prior verified baseline passed. The six viewport widths (320, 390, 760, 1024, 1280, 1440) × three themes passed state, palette and overflow checks.
+- Browser: Chromium 158.0.8127.0 / Playwright on isolated Linux test environment, frozen synthetic fixture 2026-12-28. Executed **158 passed, 0 failed** assertions; see [test results](../tests/latest_results.json) and [runner](../tests/regression.py). Checks include product branches, target/deposit, FX, receipt/agreement, calculator, mobile, keyboard/focus/reduced motion, actual file downloads and parsed outputs, local reload/duplicate/switch and JSON restore; quota denial + corrupt storage protection, mock GitHub remote save/load/failure.
+
+| Actual downloaded output | Bytes | Status |
+|---|---:|---|
+| checklist.pdf | 41,567 | Saved and parsed |
+| guide.pdf | 42,620 | Saved and parsed |
+| both.pdf | 81,403 | Saved and parsed |
+| assessment.csv | 10,357 | Saved and parsed |
+| student.json | 3,044 | Saved and parsed |
+| master.json | 3,618 | Saved and parsed |
+
+PDF checklist/guide/both open successfully (2/3/5 A4 pages for this synthetic fixture); extracted text and rendered page pixels exactly equal the preceding baseline. CSV bytes exactly match. JSON single/master parse and restore. Chromium browser-print PDF and print selector tested separately. Actual user-device browser/OS download, physical Android/iPhone/Safari, and real GitHub student snapshots were not tested; mock API used only (no student-profile writes). This verification is distinct from the prior canceled-download environment. No claim of full W3C validation.

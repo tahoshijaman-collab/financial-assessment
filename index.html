@@ -465,48 +465,48 @@ main{padding-bottom:96px!important}
 @media print{.mobile-table-hint,.ac-collapse,.theme-setting{display:none!important}.investment-panel{break-inside:auto}}
 </style>
 <style>
-/* Slate Blue & Coral: exact reference palette; contrast-safe semantic accents.
-   Slate #495867 | Blue #577399 | Glacier #BDD5EA | Porcelain #F7F7FF | Coral #FE5F55.
+/* Graphite & Copper: approved executive palette; contrast-safe semantic accents.
+   Graphite #303841 | Steel #52606D | Copper Tint #EBD9CE | Porcelain #F8F5F2 | Copper #B77952.
    Screen-only: preserve original printed document and branded PDF. */
 @media screen{
- html[data-app-theme=glacier]{
-  --palette-slate:#495867;
-  --palette-blue:#577399;
-  --palette-ice:#BDD5EA;
-  --palette-white:#F7F7FF;
-  --palette-coral:#FE5F55;
-  --navy:var(--palette-slate);--blue:var(--palette-blue);--teal:var(--palette-blue);
-  --ink:#263643;--muted:#495867;--line:#BDD5EA;--bg:var(--palette-white);--white:#fff
+ html[data-app-theme=graphite]{
+  --palette-graphite:#303841;
+  --palette-steel:#52606D;
+  --palette-tint:#EBD9CE;
+  --palette-porcelain:#F8F5F2;
+  --palette-copper:#B77952;
+  --navy:var(--palette-graphite);--blue:var(--palette-steel);--teal:var(--palette-steel);
+  --ink:#293039;--muted:#303841;--line:#EBD9CE;--bg:var(--palette-porcelain);--white:#fff
  }
- html[data-app-theme=glacier],html[data-app-theme=glacier] body,html[data-app-theme=glacier] header{background:var(--palette-white)!important;color:#263643}
- html[data-app-theme=glacier] header{border-color:var(--palette-ice)!important}
- html[data-app-theme=glacier] header p,html[data-app-theme=glacier] header .eyebrow{color:var(--palette-slate)!important}
- html[data-app-theme=glacier] h1,html[data-app-theme=glacier] .card h2,html[data-app-theme=glacier] th,html[data-app-theme=glacier] .investment-panel h4,html[data-app-theme=glacier] .timing-row strong{color:var(--palette-slate);border-color:var(--palette-ice)}
- html[data-app-theme=glacier] .card{background:#fff!important;border-color:var(--palette-ice)!important;box-shadow:0 2px 10px #4958670b}
- html[data-app-theme=glacier] :is(.metric,.sponsor-panel,.sponsor-tax-card,.subcard,th,.acct-tiles>div){background:#e7f0f7!important;border-color:var(--palette-ice)!important}
- html[data-app-theme=glacier] :is(th,td,.account-row,.summaryline,.timing-row){border-color:#d7e4ef!important}
- html[data-app-theme=glacier] :is(input,select,textarea){background:#fff!important;border-color:var(--palette-ice)!important;color:#263643}
- html[data-app-theme=glacier] :is(input,select,textarea):focus{border-color:var(--palette-blue)!important;box-shadow:0 0 0 3px #57739930!important}
- html[data-app-theme=glacier] :is(.primary,.sidebar,#mTop,#mDrawer[open],#mHome .m-target,#mHome .m-next,body.m-accordion .ac-head[aria-expanded=true]){background:var(--palette-slate)!important;color:#fff!important;border-color:var(--palette-blue)!important}
- html[data-app-theme=glacier] .sidebar{border-right:2px solid var(--palette-coral)!important}
- html[data-app-theme=glacier] :is(.sidebar,.sidebar a,.sidebar .brand-name,.sidebar small,.sidebar .side-bottom,.sidebar .side-bottom strong,.sidebar div,.sidebar span){color:var(--palette-white)!important}
- html[data-app-theme=glacier] :is(.secondary,.ghost,#mHome .m-card,body.m-accordion .ac-head,body.m-accordion .ac-subhead){background:#e7f0f7!important;color:var(--palette-slate)!important;border-color:var(--palette-ice)!important}
- html[data-app-theme=glacier] body.m-accordion .ac-head[aria-expanded=true]{background:var(--palette-slate)!important;color:#fff!important;border-color:var(--palette-blue)!important}
- html[data-app-theme=glacier] body.m-accordion .ac-subhead[aria-expanded=true]{background:var(--palette-ice)!important;color:#263643!important}
- html[data-app-theme=glacier] :is(#mHome .m-cardicon,#mTop .m-icon.m-save,.sidebar .nav-icon,.sidebar .brand-mark,.side-nav a.active .nav-icon){background:var(--palette-ice)!important;color:var(--palette-slate)!important;border-color:var(--palette-ice)!important}
- html[data-app-theme=glacier] :is(.sidebar .side-bottom,.side-nav a.active,.side-nav a:hover,#mDrawer nav button[aria-current=page]){background:var(--palette-blue)!important;border-color:var(--palette-ice)!important;color:#fff!important}
- html[data-app-theme=glacier] .side-nav a.active{border-left:3px solid var(--palette-coral)!important}
- html[data-app-theme=glacier] :is(.callout,.notice){background:#e7f0f7!important;border-color:var(--palette-ice)!important;color:var(--palette-slate)!important}
- html[data-app-theme=glacier] .metric:before{background:var(--palette-coral)!important}
- html[data-app-theme=glacier] :is(.amount-words,.metric .v .amount-words){color:var(--palette-slate)!important}
- html[data-app-theme=glacier] :is(#mTop .m-title span,#mTop .m-state,#mDrawer .m-drawerhead span,#mHome .m-target span){color:var(--palette-white)!important}
- html[data-app-theme=glacier] #mHome{color:var(--palette-slate)!important}
- html[data-app-theme=glacier] #mTop{border-bottom:2px solid var(--palette-coral)!important}
- html[data-app-theme=glacier] :is(#calculatorDialog,#pickDialog){background:var(--palette-white)!important;border-color:var(--palette-ice)!important;color:var(--palette-slate)!important}
- html[data-app-theme=glacier] :is(.calc-grid button,.calc-result){background:#e7f0f7!important;color:var(--palette-slate)!important;border-color:var(--palette-ice)!important}
- html[data-app-theme=glacier] .calc-grid .primary{background:var(--palette-slate)!important;color:#fff!important}
- html[data-app-theme=glacier] :is(button,a,summary):focus-visible{outline:3px solid var(--palette-blue)!important;outline-offset:2px}
- html[data-app-theme=glacier] .theme-setting select{border-left:3px solid var(--palette-coral)!important}
+ html[data-app-theme=graphite],html[data-app-theme=graphite] body,html[data-app-theme=graphite] header{background:var(--palette-porcelain)!important;color:#293039}
+ html[data-app-theme=graphite] header{border-color:var(--palette-tint)!important}
+ html[data-app-theme=graphite] header p,html[data-app-theme=graphite] header .eyebrow{color:var(--palette-graphite)!important}
+ html[data-app-theme=graphite] h1,html[data-app-theme=graphite] .card h2,html[data-app-theme=graphite] th,html[data-app-theme=graphite] .investment-panel h4,html[data-app-theme=graphite] .timing-row strong{color:var(--palette-graphite);border-color:var(--palette-tint)}
+ html[data-app-theme=graphite] .card{background:#fff!important;border-color:var(--palette-tint)!important;box-shadow:0 2px 10px #3038410b}
+ html[data-app-theme=graphite] :is(.metric,.sponsor-panel,.sponsor-tax-card,.subcard,th,.acct-tiles>div){background:#F1E8E1!important;border-color:var(--palette-tint)!important}
+ html[data-app-theme=graphite] :is(th,td,.account-row,.summaryline,.timing-row){border-color:#E3D3C7!important}
+ html[data-app-theme=graphite] :is(input,select,textarea){background:#fff!important;border-color:var(--palette-tint)!important;color:#293039}
+ html[data-app-theme=graphite] :is(input,select,textarea):focus{border-color:var(--palette-steel)!important;box-shadow:0 0 0 3px #52606D30!important}
+ html[data-app-theme=graphite] :is(.primary,.sidebar,#mTop,#mDrawer[open],#mHome .m-target,#mHome .m-next,body.m-accordion .ac-head[aria-expanded=true]){background:var(--palette-graphite)!important;color:#fff!important;border-color:var(--palette-steel)!important}
+ html[data-app-theme=graphite] .sidebar{border-right:2px solid var(--palette-copper)!important}
+ html[data-app-theme=graphite] :is(.sidebar,.sidebar a,.sidebar .brand-name,.sidebar small,.sidebar .side-bottom,.sidebar .side-bottom strong,.sidebar div,.sidebar span){color:var(--palette-porcelain)!important}
+ html[data-app-theme=graphite] :is(.secondary,.ghost,#mHome .m-card,body.m-accordion .ac-head,body.m-accordion .ac-subhead){background:#F1E8E1!important;color:var(--palette-graphite)!important;border-color:var(--palette-tint)!important}
+ html[data-app-theme=graphite] body.m-accordion .ac-head[aria-expanded=true]{background:var(--palette-graphite)!important;color:#fff!important;border-color:var(--palette-steel)!important}
+ html[data-app-theme=graphite] body.m-accordion .ac-subhead[aria-expanded=true]{background:var(--palette-tint)!important;color:#293039!important}
+ html[data-app-theme=graphite] :is(#mHome .m-cardicon,#mTop .m-icon.m-save,.sidebar .nav-icon,.sidebar .brand-mark,.side-nav a.active .nav-icon){background:var(--palette-tint)!important;color:var(--palette-graphite)!important;border-color:var(--palette-tint)!important}
+ html[data-app-theme=graphite] :is(.sidebar .side-bottom,.side-nav a.active,.side-nav a:hover,#mDrawer nav button[aria-current=page]){background:var(--palette-steel)!important;border-color:var(--palette-tint)!important;color:#fff!important}
+ html[data-app-theme=graphite] .side-nav a.active{border-left:3px solid var(--palette-copper)!important}
+ html[data-app-theme=graphite] :is(.callout,.notice){background:#F1E8E1!important;border-color:var(--palette-tint)!important;color:var(--palette-graphite)!important}
+ html[data-app-theme=graphite] .metric:before{background:var(--palette-copper)!important}
+ html[data-app-theme=graphite] :is(.amount-words,.metric .v .amount-words){color:var(--palette-graphite)!important}
+ html[data-app-theme=graphite] :is(#mTop .m-title span,#mTop .m-state,#mDrawer .m-drawerhead span,#mHome .m-target span){color:var(--palette-porcelain)!important}
+ html[data-app-theme=graphite] #mHome{color:var(--palette-graphite)!important}
+ html[data-app-theme=graphite] #mTop{border-bottom:2px solid var(--palette-copper)!important} html[data-app-theme=graphite] :is(#mTop .m-icon:not(.m-save),#mDrawer .m-close){color:var(--palette-tint)!important;border-color:#EBD9CE55!important} html[data-app-theme=graphite] :is(label,.metric .k,.metric .note){color:var(--palette-steel)!important}
+ html[data-app-theme=graphite] :is(#calculatorDialog,#pickDialog){background:var(--palette-porcelain)!important;border-color:var(--palette-tint)!important;color:var(--palette-graphite)!important}
+ html[data-app-theme=graphite] :is(.calc-grid button,.calc-result){background:#F1E8E1!important;color:var(--palette-graphite)!important;border-color:var(--palette-tint)!important}
+ html[data-app-theme=graphite] .calc-grid .primary{background:var(--palette-graphite)!important;color:#fff!important}
+ html[data-app-theme=graphite] :is(button,a,summary):focus-visible{outline:3px solid var(--palette-steel)!important;outline-offset:2px}
+ html[data-app-theme=graphite] .theme-setting select{border-left:3px solid var(--palette-copper)!important}
 }
 </style>
 <style id="theme-highlight-tokens">
@@ -514,7 +514,7 @@ main{padding-bottom:96px!important}
 @media screen {
   html {--highlight-surface:#f4eedd;--highlight-ink:#1f2f4a;--highlight-secondary:#5c5342;--highlight-border:#b9a46f;--highlight-muted:#f4efe1;--highlight-active:#1f2f4a}
   html[data-app-theme=sage] {--highlight-surface:#d4e9db;--highlight-ink:#204f45;--highlight-secondary:#3d6157;--highlight-border:#84ad96;--highlight-muted:#e5f0e8;--highlight-active:#245b52}
-  html[data-app-theme=glacier] {--highlight-surface:#d5e5f3;--highlight-ink:#394c62;--highlight-secondary:#475e73;--highlight-border:#91aecb;--highlight-muted:#e7f0f7;--highlight-active:#495867}
+  html[data-app-theme=graphite] {--highlight-surface:#EBD9CE;--highlight-ink:#4B3428;--highlight-secondary:#675146;--highlight-border:#C8A78F;--highlight-muted:#F1E8E1;--highlight-active:#303841}
   /* JS04 generates the two ivory inline total styles: scope the override to those neutral rows. */
   html :is(tr[style*="background:#f4eedd"],tr[style*="background: #f4eedd"],tr[style*="background: rgb(244, 238, 221)"]) {background:var(--highlight-surface)!important;color:var(--highlight-ink)!important}
   html :is(tr[style*="background:#f4eedd"],tr[style*="background: #f4eedd"],tr[style*="background: rgb(244, 238, 221)"])>td,
@@ -533,6 +533,114 @@ main{padding-bottom:96px!important}
   html[data-app-theme] .calc-head h3 {color:var(--highlight-ink)!important}
 }
 </style>
+<style id="assessment-ux-styles">
+/* UX-01 — screen-only micro-interactions, help, and operation notices. */
+@media screen {
+  label.ux-context-label{display:inline-block;vertical-align:middle;width:calc(100% - 32px);min-width:0;margin-bottom:3px}
+  button.ux-info{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;min-width:26px;min-height:26px;padding:0!important;border:1px solid var(--highlight-border,#b9a46f)!important;border-radius:50%;background:var(--highlight-muted,#f4efe1)!important;color:var(--highlight-ink,#1f2f4a)!important;font-size:13px;font-weight:800;line-height:1;cursor:pointer}
+  button.ux-info{margin:0 0 3px 5px;vertical-align:middle}
+  button.ux-info:focus-visible,#uxHelpDialog button:focus-visible,.ux-notice button:focus-visible{outline:2px solid var(--highlight-active,#1f2f4a);outline-offset:3px}
+  #uxHelpDialog{width:min(440px,calc(100vw - 28px));max-height:85vh;overflow:auto;border:1px solid var(--highlight-border,#b9a46f);border-radius:14px;padding:18px;background:var(--highlight-muted,#f4efe1);color:var(--highlight-ink,#1f2f4a);box-shadow:0 14px 40px #0003}
+  #uxHelpDialog::backdrop{background:#14203373}
+  #uxHelpDialog h3{margin:0 0 10px;font-size:16px;color:inherit}
+  #uxHelpDialog p{margin:0 0 15px;font-size:14px;line-height:1.6;color:inherit;white-space:pre-line}
+  #uxHelpDialog button{min-height:40px}
+  #uxNotices{position:fixed;right:16px;top:16px;z-index:10000;width:min(380px,calc(100vw - 32px));display:grid;gap:7px;pointer-events:none}
+  .ux-notice{pointer-events:auto;display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;gap:9px;padding:12px;border:1px solid var(--highlight-border,#b9a46f);border-left:4px solid #577399;border-radius:11px;background:var(--highlight-muted,#f4efe1);color:var(--highlight-ink,#1f2f4a);box-shadow:0 5px 20px #0002;overflow-wrap:anywhere}
+  .ux-notice[data-kind=success]{background:#e8f5ed;color:#194c34;border-color:#78a98b;border-left-color:#287346}
+  .ux-notice[data-kind=error]{background:#fcebec;color:#792c2c;border-color:#d8a1a1;border-left-color:#b4233a}
+  .ux-notice[data-kind=warning]{background:#ffefcf;color:#6b4709;border-color:#d2a758;border-left-color:#a16207}
+  .ux-notice-icon{font-size:18px;font-weight:800;line-height:1.25;text-align:center}
+  .ux-notice strong{display:block;font-size:13px;line-height:1.3}
+  .ux-notice p{margin:4px 0 0;font-size:12px;line-height:1.4;color:inherit}
+  .ux-notice button{width:28px;height:28px;min-height:28px;padding:0;border:1px solid currentColor;background:transparent!important;color:inherit!important;border-radius:7px;line-height:1}
+  html.ux-ready :is(body,header,.sidebar,main .card,main input,main select,main button,.m-card,.m-icon){transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+  html.ux-ready :is(main button,#floatingSave button,#floatingCalc,.m-card,.m-icon):active{transform:scale(.985)}
+  html.ux-ready :is(#savingsSupportPanel,#fdrSupportPanel):not([hidden]),html.ux-ready body.m-accordion main .card:not(.m-off){animation:ux-reveal 150ms ease-out}
+  html.ux-ready :is(#calculatorDialog,#pickDialog,#uxHelpDialog)[open]{animation:ux-dialog 160ms ease-out}
+  .ux-notice{animation:ux-dialog 160ms ease-out}
+  .ux-result-pulse{animation:ux-result 180ms ease-out}
+  @keyframes ux-reveal{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ux-dialog{from{opacity:.25;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ux-result{from{outline:2px solid var(--highlight-border,#b9a46f);outline-offset:1px}to{outline:2px solid transparent;outline-offset:1px}}
+  @media(max-width:760px){#uxNotices{right:10px;top:calc(76px + env(safe-area-inset-top));width:min(370px,calc(100vw - 20px))}button.ux-info{width:32px;height:32px;min-width:32px;min-height:32px}label.ux-context-label{width:calc(100% - 38px)}}
+}
+@media(prefers-reduced-motion:reduce){html.ux-ready :is(body,header,.sidebar,main .card,main input,main select,main button,.m-card,.m-icon,#floatingSave button,#floatingCalc,#mDrawer),html.ux-ready :is(#savingsSupportPanel,#fdrSupportPanel,#calculatorDialog,#pickDialog,#uxHelpDialog),.ux-notice,.ux-result-pulse{animation:none!important;transition:none!important;transform:none!important}}
+@media print{#uxNotices,#uxHelpDialog,button.ux-info{display:none!important}label.ux-context-label{display:block!important;width:auto!important}}
+</style>
+<script id="assessment-ux-script">
+/* UX-01 · presentation only. No assessment fields or persisted schema added. */
+(()=>{
+  const notices=new Map();
+  function clear(key){const previous=notices.get(key);if(previous){clearTimeout(previous.timer);previous.node.remove();notices.delete(key)}}
+  function notify(key,title,message,kind='info',sticky=false,dismissible=true){
+    clear(key);
+    let host=document.getElementById('uxNotices');
+    if(!host){host=document.createElement('div');host.id='uxNotices';host.setAttribute('aria-label','Application notifications');document.body.append(host)}
+    const item=document.createElement('div');item.className='ux-notice';item.dataset.kind=kind;item.dataset.notice=key;item.setAttribute('role',kind==='error'||kind==='warning'?'alert':'status');
+    const icon=document.createElement('span');icon.className='ux-notice-icon';icon.setAttribute('aria-hidden','true');icon.textContent=({success:'✓',error:'!',warning:'!',info:'i'})[kind]||'i';
+    const content=document.createElement('div'),heading=document.createElement('strong'),body=document.createElement('p');heading.textContent=title;body.textContent=message;content.append(heading,body);item.append(icon,content);
+    if(dismissible){const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss '+title);close.addEventListener('click',()=>clear(key));item.append(close)}
+    host.append(item);
+    const keep=sticky||kind==='error'||kind==='warning';
+    notices.set(key,{node:item,timer:keep?0:setTimeout(()=>clear(key),5500)});
+  }
+  function download(blob,filename,label,kind='success'){
+    let url='',a=null;
+    try{url=URL.createObjectURL(blob);a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();notify('export',label+' generated',filename+' · Download requested. Check your browser Downloads.',kind);setTimeout(()=>URL.revokeObjectURL(url),60000);return true}
+    catch(e){if(url)URL.revokeObjectURL(url);notify('export','Export failed',String(e.message||e),'error');return false}
+    finally{a?.remove()}
+  }
+  window.assessmentUI={notify,clear,download};
+  const help={
+    fundingMethod:['Required funds method','Method A: full-program tuition + one year of living costs. Method B: up to two years of tuition + two years of living costs. These are internal planning targets, not official immigration thresholds. Only a confirmed paid tuition deposit reduces the target.'],
+    intake:['Intake and preparation','Use the planned class start. The model derives preparation dates and checks fund holding and contractual maturity separately.'],
+    classStart:['Exact class start','Enter the actual intended start date when known. This date drives funding availability and preparation timing.'],
+    investorStructure:['Investor product selection','Select FDR only, Savings only, or Both. The active product panels have their own amounts, start dates, terms and availability. Hidden product fields are excluded.'],
+    loanMode:['Funding amount method','Auto fills the target gap. If Both is selected, enter the savings share; the remaining gap is assigned to FDR. Manual allows you to enter the active product amounts independently.'],
+    savAmount:['Savings funding','Enter the Savings product amount in BDT. Its margin and duty are separate from FDR charges.'],
+    savMonths:['Savings tenure','Enter the Savings contract term. The 180-day holding check is separate from contractual maturity.'],
+    fdrAmount:['FDR funding','Enter the FDR product principal in manual mode. In auto mode this is calculated from the target gap and the chosen Savings share.'],
+    fdrMonths:['FDR tenure','Enter the FDR contract term in months. Contractual maturity and the 180-day holding check are independent.'],
+    fdrMarginPct:['FDR margin','This is the deposit margin on the FDR funding amount. Confirm the bank’s terms before relying on the estimate.'],
+    fdrChargePct:['FDR service charge','This charge is calculated on the FDR portion only; it reduces the margin deposit available for refund.'],
+    fdrProfitBasis:['FDR profit basis','Gross margin uses the full margin as the profit base. Net margin uses the amount after service charge. Select the bank-confirmed basis.'],
+    fdrProfitPct:['FDR expected profit','Annual planning estimate, prorated over the entered term and adjusted for tax. Confirm actual bank terms.'],
+    fdrTaxPct:['FDR tax assumption','Tax percentage on the estimated FDR profit. This is an editable planning assumption, not a verified tax rate.'],
+    investorAccess:['FDR access by intake','Unconfirmed: conditional projection only, not current cash. Confirmed accessible: available by intake if other conditions are met. Locked: available only after the contractual term ends. Current availability also requires actual receipt.'],
+    savAccess:['Savings access by intake','Unconfirmed: conditional projection only, not current cash. Confirmed accessible: available by intake if other conditions are met. Locked: available only after the contractual term ends. Current availability also requires actual receipt.'],
+    fx:['Exchange rate','BDT per CAD. Verify the effective rate and its source/date. A fallback is a planning estimate, not a live quote. You can enter a confirmed rate manually.'],
+    depositSource:['Tuition deposit funding source','Select the actual planned source. The source controls allocation/reserves; the deposit status controls whether the target is reduced.'],
+    depositStatus:['Tuition deposit status','Planned or unconfirmed: not deducted from the current target. Actually paid: deducted once. If the listed balance is before payment, the relevant reserve is applied once to avoid double counting.'],
+    arrivalReserveBDT:['Other arrival cost reserve','Enter only other unpaid costs reserved from the listed sponsor balance. Do not repeat tuition deposit or already-reserved amounts.'],
+    taxOverride:['Estimated household tax','An entered nonnegative override replaces the built-in planning estimate. Confirm the actual applicable tax separately.'],
+    wkWage:['Estimated hourly wage','Editable work-income planning estimate. Student earnings are shown separately and do not reduce the sponsor’s required funding.'],
+    wkCD:['Class-period working hours','Planning hours per day. The app warns if the estimate exceeds its class-period weekly limit; it does not guarantee work authorization.'],
+    wkHD:['Holiday-period working hours','Planning estimate only. Actual eligibility depends on permit conditions and applicable rules.']
+  };
+  function openHelp(title,message,trigger){
+    let dialog=document.getElementById('uxHelpDialog');
+    if(!dialog){
+      dialog=document.createElement('dialog');dialog.id='uxHelpDialog';dialog.setAttribute('aria-labelledby','uxHelpTitle');dialog.setAttribute('aria-describedby','uxHelpText');
+      const h=document.createElement('h3');h.id='uxHelpTitle';const p=document.createElement('p');p.id='uxHelpText';const close=document.createElement('button');close.type='button';close.className='primary';close.textContent='Close';close.addEventListener('click',()=>dialog.close());dialog.append(h,p,close);document.body.append(dialog);
+      dialog.addEventListener('close',()=>{dialog._trigger?.focus({preventScroll:true})});
+      dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+    }
+    dialog.querySelector('h3').textContent=title;dialog.querySelector('p').textContent=message;dialog._trigger=trigger;if(!dialog.open)dialog.showModal();
+  }
+  function init(){
+    document.documentElement.classList.add('ux-ready');
+    for(const [id,[title,message]] of Object.entries(help)){
+      const field=document.getElementById(id),label=document.querySelector('label[for="'+id+'"]');if(!field||!label||label.classList.contains('ux-context-label'))continue;
+      label.classList.add('ux-context-label');
+      const button=document.createElement('button');button.type='button';button.className='ux-info';button.textContent='i';button.dataset.helpFor=id;button.setAttribute('aria-label','Help: '+title);button.setAttribute('aria-haspopup','dialog');button.addEventListener('click',()=>openHelp(title,message,button));label.after(button);
+    }
+    const overview=document.getElementById('overviewSummary');
+    if(overview){let previous=overview.textContent,timer;new MutationObserver(()=>{const current=overview.textContent;if(current===previous)return;previous=current;overview.classList.remove('ux-result-pulse');void overview.offsetWidth;overview.classList.add('ux-result-pulse');clearTimeout(timer);timer=setTimeout(()=>overview.classList.remove('ux-result-pulse'),200)}).observe(overview,{childList:true,subtree:true,characterData:true})}
+  }
+  document.addEventListener('DOMContentLoaded',init,{once:true});
+})();
+</script>
 </head>
 <body>
 <aside class="sidebar" aria-label="Main navigation">
@@ -1238,7 +1346,7 @@ $('csvBtn').addEventListener('click',()=>{
  rows.push(...Object.entries(window.__R));const fp=window.__calculation?.fundingParts||[];if(fp.length){rows.push(['Investor product','Amount BDT','Start','Tenure months','Contract maturity','Holding maturity','Held days','Holding days remaining','Contract days remaining','Access setting','Currently available BDT','Projected available BDT','Qualifying BDT','Margin BDT','Charge or duty BDT','Upfront BDT','Net FDR deposit BDT','Estimated profit BDT','Estimated maturity BDT'],...fp.map(x=>[x.kind,x.amount,x.opening,x.months,x.contractMaturity,x.holdingMaturity,x.elapsedDays??'',x.holdingRemaining??'',x.contractDaysRemaining??'',x.access,x.currentAvailable,x.eligibleProjected,x.qualifyingAtCutoff,x.margin,x.charge,x.upfront,x.netFdrDeposit,x.expectedProfit,x.expectedMaturityValue]));}if(typeof window.buildReportData==='function'){const r=window.buildReportData();rows.push(['Document','Applicability','Status'],...r.docs.map(d=>[d.name,d.applicability,d.status]));}
  document.querySelectorAll('#incomeRows tr,#allocationRows tr').forEach(tr=>rows.push([...tr.children].map(c=>c.textContent)));
  const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='study-permit-financial-assessment.csv';a.click();
+ assessmentUI.download(new Blob([csv],{type:'text/csv'}),'study-permit-financial-assessment.csv','CSV');
 });
 syncTuitionMode();
 const didRestore=restoreAssessmentLocal();
@@ -1312,11 +1420,13 @@ updateBDTInputHints();
 </script>
 <script>
 (function(){
-// GitHub profile storage: the token stays only in memory and is never exported or persisted.
+// GitHub profile storage: tokens remain in memory unless Remember is explicitly enabled; never exported.
 const CONFIG={owner:'',repo:'',branch:'main'};
 const STORE='study_permit_students_trial_v1';
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
-const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){ }};
+let storeReadBlocked=false;const storageError=(message)=>assessmentUI.notify('storage','Local storage unavailable',message,'error',true,false);
+const validStore=v=>v&&typeof v==='object'&&v.profiles&&typeof v.profiles==='object'&&!Array.isArray(v.profiles)&&Object.keys(v.profiles).length>0&&Object.values(v.profiles).every(p=>p&&typeof p==='object'&&p.data&&p.data.fields&&typeof p.data.fields==='object');
+const read=(k,d)=>{try{const raw=localStorage.getItem(k);if(raw===null)return d;const parsed=JSON.parse(raw);if(k===STORE&&!validStore(parsed))throw new Error('Invalid stored profile collection');return parsed??d}catch(e){if(k===STORE){storeReadBlocked=true;storageError('Existing browser data could not be read. It has not been overwritten. Export any new work as JSON and recover the original data before clearing browser storage.')}else assessmentUI.notify('settings','Remembered settings unavailable','The remembered token could not be read. Re-enter it in Settings if needed.','warning',true);return d}};
+const write=(k,v)=>{if(k===STORE&&storeReadBlocked)return false;try{localStorage.setItem(k,JSON.stringify(v));if(k===STORE)assessmentUI.clear('storage');return true}catch(e){if(k===STORE)storageError('Changes are still in memory but could not be saved on this device. Export JSON now; check available browser storage and retry Save.');else assessmentUI.notify('settings','Settings not remembered','The browser could not store the token. It is usable in this tab only.','error');return false}};
 const copy=o=>JSON.parse(JSON.stringify(o));
 const DRAFT='new-student-draft';
 const TOKEN_KEY='study_permit_trial_token';
@@ -1335,7 +1445,7 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 
 </div>
 <div data-k="cfgbox" hidden style="margin-top:14px">
-<h2>Settings &amp; important actions</h2><div class="theme-setting"><label>Display theme<select data-app-theme aria-label="Display theme"><option value="ivory">Classic Ivory</option><option value="sage">Sage &amp; Teal</option><option value="glacier">Slate Blue &amp; Coral</option></select></label><p class="help">Applies to this device; PDF design and student data do not change.</p></div>
+<h2>Settings &amp; important actions</h2><div class="theme-setting"><label>Display theme<select data-app-theme aria-label="Display theme"><option value="ivory">Classic Ivory</option><option value="sage">Sage &amp; Teal</option><option value="graphite">Graphite &amp; Copper</option></select></label><p class="help">Applies to this device; PDF design and student data do not change.</p></div>
 <p class="sub">Manage student JSON files and connect this assessment to GitHub.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 16px">
 <button type="button" class="secondary" data-a="export">Export JSON</button>
@@ -1354,11 +1464,11 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 <div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span class="help" data-k="msg" aria-live="polite"></span><button type="button" class="secondary" data-a="retry" data-k="retry" hidden>Retry</button></div>`;
 document.querySelector('main').prepend(bar);
 const themeSelect=bar.querySelector('[data-app-theme]');
-function setAppTheme(value){const v=['ivory','sage','glacier'].includes(value)?value:'ivory';document.documentElement.dataset.appTheme=v;themeSelect.value=v;document.querySelector('meta[name=theme-color]')?.setAttribute('content',({ivory:'#1F2F4A',sage:'#245B52',glacier:'#495867'})[v]);try{localStorage.setItem('study_permit_display_theme_v1',v)}catch{}}
+function setAppTheme(value){const preferred=value==='glacier'?'graphite':value;const v=['ivory','sage','graphite'].includes(preferred)?preferred:'ivory';document.documentElement.dataset.appTheme=v;themeSelect.value=v;document.querySelector('meta[name=theme-color]')?.setAttribute('content',({ivory:'#1F2F4A',sage:'#245B52',graphite:'#303841'})[v]);try{localStorage.setItem('study_permit_display_theme_v1',v)}catch{}}
 let selectedTheme='ivory';try{selectedTheme=localStorage.getItem('study_permit_display_theme_v1')||'ivory'}catch{}setAppTheme(selectedTheme);themeSelect.addEventListener('change',()=>setAppTheme(themeSelect.value));
 bar.querySelector('[data-load]').addEventListener('click',()=>{
-  if(!cfg.token){say('Enter your token and press Save settings first.');return}
-  confirmModal('Load from GitHub?','Students saved on GitHub will replace their copies on this device. Unsaved changes to them will be lost.','Load',()=>{say('Loading…');loadNewest(true)});
+  if(!ready()){say('Enter repository settings and token first.');assessmentUI.notify('remote','GitHub not connected','Enter repository, branch and token in Settings.','warning');return}
+  confirmModal('Load from GitHub?','Students saved on GitHub will replace their copies on this device. Unsaved changes to them will be lost.','Load',()=>{say('Loading…');assessmentUI.notify('remote','Loading from GitHub','Retrieving authorized student snapshots…');loadNewest(true)});
 });
 bar.querySelector('[data-check]').addEventListener('click',async e=>{
   const btn=e.currentTarget,out=bar.querySelector('[data-checkout]'),v=k=>bar.querySelector(`[data-c="${k}"]`).value.trim();
@@ -1382,7 +1492,7 @@ bar.querySelector('[data-check]').addEventListener('click',async e=>{
 });
 const q=k=>bar.querySelector(`[data-k="${k}"]`);
 function say(t){if(q('msg'))q('msg').textContent=t}
-function persist(){write(STORE,store)}
+function persist(){return write(STORE,store)}
 
 function blank(name){
   const d=copy(collectAssessment());
@@ -1449,8 +1559,8 @@ function confirmModal(title,text,okText,done){
 function download(name,obj){
   const stamp=new Date();const ts=stamp.getFullYear()+'-'+String(stamp.getMonth()+1).padStart(2,'0')+'-'+String(stamp.getDate()).padStart(2,'0')+'_'+String(stamp.getHours()).padStart(2,'0')+'-'+String(stamp.getMinutes()).padStart(2,'0')+'-'+String(stamp.getSeconds()).padStart(2,'0');
   const safe=name.replace(/[\\/:*?"<>|]+/g,'_');
-  const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=document.createElement('a');
-  a.href=url;a.download=safe+'_'+ts+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  try{return assessmentUI.download(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),safe+'_'+ts+'.json','JSON')}catch(e){assessmentUI.notify('export','JSON export failed',e.message,'error');return false}
+  
 }
 const enc=s=>btoa(Array.from(new TextEncoder().encode(s),b=>String.fromCharCode(b)).join(''));
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
@@ -1498,12 +1608,12 @@ function ensureProfile(){
 }
 async function saveSelected(id,withMaster=true){
   capture();const p=store.profiles[id];if(!p||id===DRAFT)throw new Error('Select or add a student first');
-  if(!cfg.token)throw new Error('Enter a GitHub token in Settings');
+  if(!ready())throw new Error('Enter repository settings and GitHub token in Settings');
   const snap=copy(p.data);
   await putUnique('students',id,{id,name:p.name,data:snap},'Save '+p.name);
   p.savedData=snap;p.dirty=sig(p.data)!==sig(snap);
-  if(withMaster)await putMaster();
-  persist();paint();
+  if(withMaster){try{await putMaster()}catch(e){persist();paint();throw new Error('Student snapshot saved, but master snapshot failed: '+e.message)}}
+  const localOk=persist();paint();return {localOk};
 }
 function ready(){return cfg.owner&&cfg.repo&&cfg.token}
 
@@ -1515,7 +1625,7 @@ async function loadNewest(force){
     const root=await api('students');
     if(!root){
       const master=await api('master.json');
-      if(!master||!master.content){say('No saved students yet. The folder is created on the first Save.');return}
+      if(!master||!master.content){say('No saved students yet. The folder is created on the first Save.');if(force)assessmentUI.notify('remote','No remote student profiles','No saved student snapshots were found.','info');return}
       const snapshot=JSON.parse(dec(master.content));
       if(snapshot.format!=='StudyPermitMaster'||!Array.isArray(snapshot.students)){throw new Error('Invalid master.json')}
 
@@ -1535,7 +1645,7 @@ async function loadNewest(force){
       }
       if(store.current===DRAFT&&real().length)show(real()[0][0]);
       else if(!store.profiles[store.current])store.current=Object.keys(store.profiles)[0];
-      persist();paint();say(loaded+' student profile(s) loaded from master.json.');
+      const localOk=persist();paint();say(loaded+' student profile(s) loaded from master.json.');if(force)assessmentUI.notify('remote','GitHub load complete',loaded+' profile(s) loaded.'+(localOk?'':' Local persistence failed; export JSON to protect this session.'),localOk?'success':'warning');
       return;
     }
     const entries=Array.isArray(root)?root:[];
@@ -1567,9 +1677,9 @@ async function loadNewest(force){
     }
     if(store.current===DRAFT&&real().length){show(real()[0][0])}
     else if(newest.has(store.current)&&!cur().dirty){applyAssessment(copy(cur().data));cur().data=collectAssessment()}
-    persist();paint();say(loaded+' student profile(s) loaded.'+(skipped?' '+skipped+' skipped because this device has unsaved changes: use "Load from GitHub" to replace them.':''));
+    const localOk=persist();paint();say(loaded+' student profile(s) loaded.'+(skipped?' '+skipped+' skipped because this device has unsaved changes: use "Load from GitHub" to replace them.':''));if(force)assessmentUI.notify('remote','GitHub load complete',loaded+' profile(s) loaded.'+(localOk?'':' Local persistence failed; export JSON to protect this session.'),localOk?'success':'warning');
   }catch(e){
-    say('Load failed: '+e.message);
+    say('Load failed: '+e.message);assessmentUI.notify('remote','GitHub load failed',e.message,'error');
     q('retry').hidden=false;
   }
 }
@@ -1598,8 +1708,8 @@ const acts={
   retry(){q('retry').hidden=true;loadNewest()},
   savecfg(){
     bar.querySelectorAll('[data-c]').forEach(el=>cfg[el.dataset.c]=el.value.trim());
-    if(bar.querySelector('[data-remember]').checked)write(TOKEN_KEY,cfg.token);else{try{localStorage.removeItem(TOKEN_KEY)}catch(e){}}
-    q('cfgbox').hidden=true;say('Settings saved for this tab. Token is stored on this device only if Remember is ticked; it is never exported.');
+    let tokenOk=true;if(bar.querySelector('[data-remember]').checked)tokenOk=write(TOKEN_KEY,cfg.token);else{try{localStorage.removeItem(TOKEN_KEY)}catch(e){tokenOk=false;assessmentUI.notify('settings','Token preference not saved','Browser storage could not be changed. Check this device before leaving it unattended.','error')}}
+    q('cfgbox').hidden=true;say(tokenOk?'Settings saved for this tab. Token is stored on this device only if Remember is ticked; it is never exported.':'Settings updated for this tab; token preference was not saved.');if(tokenOk)assessmentUI.notify('settings','Settings updated','Repository settings apply to this tab.','success');
   }
 };
 function pickStudentImport(){
@@ -1755,18 +1865,19 @@ setInterval(async()=>{
   if(pending.delete(DRAFT)){ensureProfile();if(store.current!==DRAFT)pending.add(store.current)}
   const ids=[...pending].filter(id=>store.profiles[id]&&store.profiles[id].dirty);pending.clear();
   for(const id of ids){
-    try{await queued(id,false);note('Auto-saved: '+store.profiles[id].name)}
-    catch(e){note('Auto-save failed: '+e.message)}
+    try{const result=await queued(id,false);note('Auto-saved: '+store.profiles[id].name);if(!result.localOk)assessmentUI.notify('save','GitHub auto-save complete','Remote snapshot saved; local persistence failed. Export JSON as a backup.','warning');else assessmentUI.notify('save','GitHub auto-save complete','Student snapshot and local browser copy saved.','success')}
+    catch(e){note('Auto-save failed: '+e.message);assessmentUI.notify('save','GitHub auto-save failed',e.message,'error')}
   }
 },1000);
 floating.querySelector('button').addEventListener('click',()=>{
   capture();ensureProfile();
-  if(!real().length){note('Student name likhun, tarpor Save chapun.');return}optionModal('Save which student?',real().map(([id,p])=>({label:p.name+(p.dirty?' •':''),value:id,checked:id===store.current})),'Save',async(id)=>{
+  if(!real().length){note('Student name likhun, tarpor Save chapun.');assessmentUI.notify('save','Student name required','Enter a student name before saving.','warning');return}optionModal('Save which student?',real().map(([id,p])=>({label:p.name+(p.dirty?' •':''),value:id,checked:id===store.current})),'Save',async(id)=>{
     try{
       show(id);
-      await queued(id,true);
-      floating.querySelector('[data-k=saveMsg]').textContent='Saved successfully.';
-    }catch(e){floating.querySelector('[data-k=saveMsg]').textContent='Save failed: '+e.message}
+      if(!ready()){const localOk=persist();note(localOk?'Saved on this device; GitHub not connected.':'Local save failed; GitHub not connected.');assessmentUI.notify('save',localOk?'Saved on this device':'Save failed',localOk?'Local browser copy saved. GitHub is not connected.':'Browser storage failed; export JSON now.',localOk?'success':'error');return}
+      assessmentUI.notify('save','Saving assessment','Writing authorized GitHub student and master snapshots…','info',true);const result=await queued(id,true);
+      note(result.localOk?'Saved successfully.':'GitHub saved; local storage failed.');assessmentUI.notify('save','GitHub save complete',result.localOk?'Student and master snapshots saved; local copy updated.':'Remote snapshots saved, but the browser copy could not be saved.',result.localOk?'success':'warning');
+    }catch(e){note('Save failed: '+e.message);assessmentUI.notify('save','GitHub save incomplete',e.message+' Export JSON to retain a backup.','error')}
   });
 });
 loadNewest();
@@ -1924,7 +2035,7 @@ function openPrint(){
     let n=document.getElementById('printName');
     if(!n){n=document.createElement('p');n.id='printName';document.querySelector('header').append(n)}
     n.textContent='Student: '+(document.getElementById('studentName').value.trim()||document.querySelector('.brand-name').textContent);
-    window.print();
+    assessmentUI.notify('export','Print requested','Use the browser print dialog to print or save a PDF. Check the saved file afterwards.');window.print();
   });
 }
 addEventListener('afterprint',()=>document.querySelectorAll('.print-skip').forEach(c=>c.classList.remove('print-skip')));
@@ -2721,7 +2832,7 @@ function makePdf(mode){
 }
 window.makeStudentPdf=makePdf;
 let lastPdfUrl='';
-$('reportExportButtons').addEventListener('click',e=>{const mode=e.target.dataset.reportPdf;if(!mode)return;try{calculate();const{doc,file}=makePdf(mode),status=$('reportExportStatus');if(lastPdfUrl)URL.revokeObjectURL(lastPdfUrl);lastPdfUrl=URL.createObjectURL(doc.output('blob'));status.replaceChildren(document.createTextNode('PDF generated: '+file+' · '));const save=document.createElement('a');save.href=lastPdfUrl;save.download=file;save.textContent='Download again';const open=document.createElement('a');open.href=lastPdfUrl;open.target='_blank';open.rel='noopener';open.textContent='Open PDF';status.append(save,document.createTextNode(' · '),open);save.click()}catch(err){$('reportExportStatus').textContent='Export failed: '+err.message}});
+$('reportExportButtons').addEventListener('click',e=>{const mode=e.target.dataset.reportPdf;if(!mode)return;try{calculate();const{doc,file}=makePdf(mode),status=$('reportExportStatus');if(lastPdfUrl)URL.revokeObjectURL(lastPdfUrl);lastPdfUrl=URL.createObjectURL(doc.output('blob'));status.replaceChildren(document.createTextNode('PDF generated: '+file+' · '));const save=document.createElement('a');save.href=lastPdfUrl;save.download=file;save.textContent='Download again';const open=document.createElement('a');open.href=lastPdfUrl;open.target='_blank';open.rel='noopener';open.textContent='Open PDF';status.append(save,document.createTextNode(' · '),open);save.click();assessmentUI.notify('export','PDF generated',file+' · Download requested. Check Downloads, or use Download again / Open PDF.','success')}catch(err){$('reportExportStatus').textContent='Export failed: '+err.message;assessmentUI.notify('export','PDF export failed',err.message,'error')}});
 screen();
 })();
 </script>

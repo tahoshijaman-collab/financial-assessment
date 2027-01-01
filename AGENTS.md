@@ -5,8 +5,8 @@
 These repository-wide rules apply to AI agents and human maintainers. The user owns decisions about features, business rules, and deployment. Do not implement during an issue-collection or advice-only phase. Obtain clarification for unclear or conflicting requested behavior; keep unrelated features unchanged.
 
 - The repository application entry point is `index.html`. It is intentionally a single-file HTML5 app, with desktop and mobile using the same model and form data.
-- The nine-document package describes the previously approved Graphite & Copper `index_final_html5.html`, SHA-256 `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26` (774,682 bytes). The repository's existing `index.html` had a different Git blob at the initial documentation import. See [README.md](README.md). These documents are a reference baseline, not proof that the checked-out source matches.
-- At the start of each change, compute the actual source SHA-256, inspect Git status/version, check the README compatibility note and match the requested issue against real DOM/function anchors. When the source differs, re-anchor and verify; do not trust historical line coordinates or silently replace the HTML. Ask for approval before reconciling distinct releases or altering financial assumptions.
+- The current repository source and documentation are synchronized: `index.html`, SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1` (792,357 bytes). Before any subsequent patch, verify the checkout hash. Historical Graphite & Copper source: `5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26`. Do not rely on historical line numbers.
+- At the start of each change, compute the actual source SHA-256, inspect Git status/version, check the README source fingerprint and match the requested issue against real DOM/function anchors. When the source differs, re-anchor and verify; do not trust historical line coordinates or silently replace the HTML. Ask for approval before reconciling distinct releases or altering financial assumptions.
 
 ## Required reading by task
 
@@ -31,7 +31,7 @@ Read [README.md](README.md), [AI Editing Protocol](docs/AI_Editing_Protocol.md),
 ## Verification and release gates
 
 - Compare source diff and prove protected areas are unchanged. Cross-check raw numbers against independent fixture calculations and existing cross-section totals.
-- Run relevant regression and unaffected-feature smoke tests: desktop/mobile, theme variants, keyboard calculator, profile add/duplicate/switch/reload, valid/invalid inputs and applicable exports. Use isolated test data and mocks.
+- Run the executable [regression suite](tests/regression.py) with synthetic fixtures (see [test instructions](tests/README.md)) and relevant additional smoke tests: desktop/mobile, theme variants, keyboard calculator, profile add/duplicate/switch/reload, valid/invalid inputs and applicable exports. Use isolated test data and mocks.
 - Test real download/file creation, opening/parse and content/visual integrity for PDF checklist/instructions/combined, CSV and JSON single/master; separate browser print. A download click, valid blob or a local state update alone is not evidence of successful OS save or remote sync.
 - Record actual results, environment, exact source hash and evidence; distinguish PASS, FAIL and NOT RUN. Report blockers and limitations honestly. Historical tests are not new executions. Avoid regression claims without tests.
 - Update the affected architecture and impact indexes, business rules (only when approved), regression spec, changelog and verification; refresh current fingerprints and line anchors for the corresponding version. Preserve prior release/audit history with its old hash.
