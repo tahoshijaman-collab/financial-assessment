@@ -1,0 +1,197 @@
+# StudyPermit HTML5 / Slate Blue & Coral — Verification
+
+Current source: index_final_html5.html. SHA-256: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
+Prior neutral-highlight revision: 6FB998B398D5C25AB13197051151BC0F385D358F0C472C2AE0DD257A9B6DDF45
+Previous HTML5 revision (historical evidence below): 61C12013065C66EF053BF3C5D787E3F06896E032492B45531DCB23C0C06C2A7C
+Previous final: 2AE6B8317BB14334F9DE9E0C3E216572A52533828C0B9476E763F4C2DCC774A1 (unchanged).
+
+## Changes
+
+The existing file already declared HTML5 and used HTML5 form and dialog elements. This revision is a targeted standards-oriented cleanup, not a rewrite. All eight body stylesheet blocks moved to head, all 19 original styles preserved in exact order; one additional screen-only theme stylesheet. Existing document lang, charset, viewport and doctype retained; added theme-color. Only JS03 changes (display-theme dropdown and device persistence). All 208 static IDs preserved in the same order. HTML5 standards mode CSS1Compat verified; full formal W3C validation not claimed.
+
+Slate Blue & Coral uses user palette #495867, #577399, #BDD5EA, #F7F7FF, #FE5F55 with light surfaces and contrast-safe text; coral primarily accent. Theme device preference preserved on reload; no student schema changes. Prior Ivory and Sage modes retained.
+
+## Regression
+
+143 passed, 0 failed. Targeted 79; mobile/retained result regression 64. No JavaScript page exceptions, no whole-page mobile overflow across tested 320–760px. Raw and formatted calculation data unchanged during theme switch. All seven earlier corrections still tested.
+
+## Exact export comparison (prior final vs new Slate theme)
+
+| Export | Pages | Text identical | Render pixels identical | Download event | OS save |
+|---|---:|---|---|---|---|
+| checklist | 4 | true | true | true | Blocked/canceled by test browser |
+| guide | 3 | true | true | true | Blocked/canceled by test browser |
+| both | 7 | true | true | true | Blocked/canceled by test browser |
+| CSV | — | Byte-identical true | — | true | Blocked/canceled by test browser |
+
+Identical fixture and frozen date; actual generated blob bytes inspected, PDF text and page render pixel comparison passed at scale 1. File generation and browser download initiation worked; the OS save limitation is still present in the automation environment. Real GitHub, physical phone/Safari and full conformance validation not performed.
+
+## Targeted checks
+
+| # | Check | Result |
+|---:|---|---|
+| 1 | New draft default own source | PASS |
+| 2 | New draft deposit planned | PASS |
+| 3 | Both receipt controls default false | PASS |
+| 4 | Manual Both total BDT | PASS |
+| 5 | Both amounts separated | PASS |
+| 6 | Own planned deposit target unchanged | PASS |
+| 7 | Target raw BDT | PASS |
+| 8 | Projected own target no unpaid deduction | PASS |
+| 9 | Current funds exclude future investor | PASS |
+| 10 | Projection includes signed product funds | PASS |
+| 11 | FDR margin | PASS |
+| 12 | FDR service charge | PASS |
+| 13 | FDR net refundable | PASS |
+| 14 | FDR profit after tax | PASS |
+| 15 | FDR maturity value | PASS |
+| 16 | Savings 13% 9-month margin | PASS |
+| 17 | Savings excise duty x2 | PASS |
+| 18 | Savings upfront | PASS |
+| 19 | 180-day maturity | PASS |
+| 20 | Elapsed holding days | PASS |
+| 21 | Remaining holding days | PASS |
+| 22 | Contract maturity | PASS |
+| 23 | Contract remaining days | PASS |
+| 24 | Separate product panels visible | PASS |
+| 25 | Both amount fields editable | PASS |
+| 26 | Combined amount read-only | PASS |
+| 27 | Manual FDR change recomputes total | PASS |
+| 28 | Savings only hides FDR panel | PASS |
+| 29 | FDR inactive inputs disabled | PASS |
+| 30 | Savings only amount | PASS |
+| 31 | Savings only projection ignores hidden FDR fields | PASS |
+| 32 | Savings only products | PASS |
+| 33 | No FDR warnings in Savings only | PASS |
+| 34 | FDR only hides Savings | PASS |
+| 35 | FDR only ignores stale savings | PASS |
+| 36 | FDR only products | PASS |
+| 37 | Savings fields disabled | PASS |
+| 38 | Auto B total ceil gap | PASS |
+| 39 | Auto split savings + residual FDR | PASS |
+| 40 | Auto FDR amount read-only, Savings editable | PASS |
+| 41 | Auto savings capped at total | PASS |
+| 42 | Auto cap no second counting | PASS |
+| 43 | Cap warning shown | PASS |
+| 44 | Savings below valid limit excluded | PASS |
+| 45 | Locked savings after intake excluded; FDR unaffected | PASS |
+| 46 | Savings 180-day threshold after cutoff | PASS |
+| 47 | Future start holding elapsed zero | PASS |
+| 48 | Only FDR received currently | PASS |
+| 49 | Unknown access excludes current FDR, includes savings | PASS |
+| 50 | Signed funding agreement still required | PASS |
+| 51 | Explicit historical paid deposit target compatibility | PASS |
+| 52 | Existing pre-payment balance adjusted once | PASS |
+| 53 | Legacy FDR principal migrated | PASS |
+| 54 | Legacy both split migrated | PASS |
+| 55 | Legacy access migrated independently | PASS |
+| 56 | Profile round-trip new product fields | PASS |
+| 57 | Legacy repayment fields absent from active saved schema | PASS |
+| 58 | Raw calculation excludes repayment | PASS |
+| 59 | Screen and checklist exclude repayment wording | PASS |
+| 60 | Income summary excludes repayment wording | PASS |
+| 61 | Keyboard parentheses, decimal and multiplication | PASS |
+| 62 | Keyboard divide subtract equals | PASS |
+| 63 | Backspace keyboard | PASS |
+| 64 | Delete clear | PASS |
+| 65 | Escape closes calculator | PASS |
+| 66 | Mouse still works | PASS |
+| 67 | Sage theme applied | PASS |
+| 68 | Sage survives reload | PASS |
+| 69 | New palette theme applied | PASS |
+| 70 | Palette meta browser chrome | PASS |
+| 71 | Palette Slate variable | PASS |
+| 72 | Palette Coral variable | PASS |
+| 73 | Palette theme survives reload | PASS |
+| 74 | Document in HTML5 standards mode | PASS |
+| 75 | All stylesheets located in head | PASS |
+| 76 | Ivory restored | PASS |
+| 77 | Both product panels remain reachable on mobile | PASS |
+| 78 | Both mobile no page overflow | PASS |
+| 79 | No runtime exceptions | PASS |
+
+## Mobile/regression checks
+
+| # | Check | Result |
+|---:|---|---|
+| 1 | Retained raw academic/funding/arrival calculations equal baseline | PASS |
+| 2 | Retained formatted calculations equal baseline | PASS |
+| 3 | All unmodified assessment field identities retained | PASS |
+| 4 | Unchanged student/sponsor document rules and status preserved | PASS |
+| 5 | Dashboard visible and profile toolbar accessible | PASS |
+| 6 | Dashboard target synchronized after programmatic load | PASS |
+| 7 | Dashboard student opens correct accordion | PASS |
+| 8 | One open primary panel (student) | PASS |
+| 9 | Dashboard fund opens correct accordion | PASS |
+| 10 | One open primary panel (fund) | PASS |
+| 11 | Dashboard cost opens correct accordion | PASS |
+| 12 | One open primary panel (cost) | PASS |
+| 13 | Dashboard allocation opens correct accordion | PASS |
+| 14 | One open primary panel (allocation) | PASS |
+| 15 | Dashboard income opens correct accordion | PASS |
+| 16 | One open primary panel (income) | PASS |
+| 17 | Dashboard result opens correct accordion | PASS |
+| 18 | One open primary panel (result) | PASS |
+| 19 | Dashboard work opens correct accordion | PASS |
+| 20 | One open primary panel (work) | PASS |
+| 21 | Dashboard report opens correct accordion | PASS |
+| 22 | One open primary panel (report) | PASS |
+| 23 | Dashboard actions opens correct accordion | PASS |
+| 24 | One open primary panel (actions) | PASS |
+| 25 | All 11 accordion headers available | PASS |
+| 26 | Target visible after direct accordion navigation | PASS |
+| 27 | Tuition edit retains identical recalculation | PASS |
+| 28 | Tuition value retained across collapse | PASS |
+| 29 | 03A sponsor inputs only | PASS |
+| 30 | Add sponsor account works | PASS |
+| 31 | Remove sponsor account works | PASS |
+| 32 | 03B investor inputs only | PASS |
+| 33 | 03C availability only | PASS |
+| 34 | Nested panel reopens and holds inputs | PASS |
+| 35 | Dynamic income controls visible | PASS |
+| 36 | Student wage calculation updates | PASS |
+| 37 | Report controls display | PASS |
+| 38 | Document status remains after toggling | PASS |
+| 39 | checklist PDF generated, valid A4 pages | PASS |
+| 40 | guide PDF generated, valid A4 pages | PASS |
+| 41 | both PDF generated, valid A4 pages | PASS |
+| 42 | CSV button visually reachable | PASS |
+| 43 | CSV includes calculated targets and verified docs | PASS |
+| 44 | Print picker opens from action accordion | PASS |
+| 45 | Print invoked from mobile | PASS |
+| 46 | All print cards available despite collapsed mobile UI | PASS |
+| 47 | Utility calculator modal opens | PASS |
+| 48 | Calculator Escape closes | PASS |
+| 49 | Drawer opens | PASS |
+| 50 | Settings JSON controls visible | PASS |
+| 51 | Dashboard restores from settings | PASS |
+| 52 | Add/duplicate student works | PASS |
+| 53 | Duplicated profile loads input field | PASS |
+| 54 | Save student picker opens | PASS |
+| 55 | Unconfigured remote save gives explicit warning | PASS |
+| 56 | Local draft retained (no configured real GitHub) | PASS |
+| 57 | Local student selection survived reload | PASS |
+| 58 | Direct investor hash opens 03B nested panel | PASS |
+| 59 | Direct report hash opens report | PASS |
+| 60 | No whole-page horizontal overflow at 320–760px | PASS |
+| 61 | Desktop restores all 10 source cards | PASS |
+| 62 | Desktop hides all accordion buttons | PASS |
+| 63 | Mobile restored after desktop resize | PASS |
+| 64 | No JavaScript runtime errors | PASS |
+
+## Future design recommendation (not implemented)
+
+- Animation: CSS transitions 120–180 ms for interaction, drawers and accordion reveal; respect reduced-motion; disable when printing. Do not animate calculated figures or rebuild form nodes. Use status messages for save/export, no blocking informational popup or auto-dismiss errors.
+- Pop-up notes: contextual opt-in tips at fields and section-level counselor notes dialog; keyboard/touch and focus return; status labels, timestamp and profile/section association. Keep financial warning and mandatory info visible inline. Private counselor notes not included in student PDF by default. Agree persistence/sharing policy before storing notes in profile/JSON/GitHub.
+
+## Neutral highlight correction — 2027-01-01
+
+- Prior neutral-highlight fingerprint above. Added CSS-21 (THEME-02), screen only; removal of that block reconstructs the prior file byte-for-byte. All scripts and other styles untouched.
+- All three palettes checked at 1280px and 390px: tuition, dynamic totals, arrival subtotals/totals, work totals, report KPI, current warning and status colors, printed computed styles and raw calculation/state equality. 77 checks passed. 79 targeted functional regression checks passed, no page exceptions.
+- Verified generated PDF bytes (checklist 68,413; instructions 46,140; combined 111,770), CSV 14,098 bytes. All four raised download events; test browser OS save canceled as in the prior audit. Direct physical browser download still requires confirmation.
+
+## Third-theme replacement — 2027-01-01
+
+- Graphite & Copper replaces Slate Blue & Coral using approved colors #303841, #52606D, #EBD9CE, #F8F5F2, #B77952. Four exact patch points: CSS-20, third-theme token row in CSS-21, theme dropdown option and setAppTheme. Reversing all four reconstructs the preceding file byte-for-byte; physical source lines unchanged. Legacy glacier device setting migrates to graphite; no user assessment state or calculation logic changes.
+- The exact current SHA-256 was previously tested on the prior environment: 86 desktop/mobile palette, legacy migration, raw calculation/state and print invariance checks passed (1280px and 390px); 79 functional regression checks passed immediately before final targeted mobile icon/label CSS refinement. PDF checklist, instructions and combined outputs and CSV generated and emitted download events. OS save was canceled by that test browser. New environment restored the verified input and reproduced the identical SHA-256. An additional local Playwright run could not start because Chromium executable was missing; no claim of a fresh successful browser run in the new environment.
+- Repaired 334 historical line-range endpoints and removed three misleading CSS string fragments from the architecture index; all UI anchors and nine script boundary ranges validated against current source.
