@@ -1,6 +1,6 @@
 # Changelog and version history
 
-Current application: `index.html`, Graphite & Copper + UX reliability, release 2027-01-01.r1. Current SHA-256: `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`. Documentation package date: 2027-01-01. Source revision labels in this document are descriptive maintenance labels, not new application versions or Git commit hashes.
+Current application: `index.html`, mandatory own-funded tuition and costs, release 2027-01-01.r2. Current SHA-256: `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`. Documentation package date: 2027-01-01. Source revision labels in this document are descriptive maintenance labels, not new application versions or Git commit hashes.
 
 ## Source lineage (verified fingerprints from audit)
 
@@ -39,6 +39,10 @@ Added six documents: README, AI Editing Protocol, Business Rules, Regression Tes
 ### 2027-01-01.r1 — UX and reliability release
 
 SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1` (792,357 bytes, 2,842 lines). Synchronized repository HTML from approved Graphite & Copper source, preserving business logic. Added CSS-22 / JS00 help and motion, save/export notifications, explicit local storage failure handling and partial GitHub save state; direct label/BDT word refresh protected. 158 automated assertions passed, zero failed with actual PDF/CSV/JSON files saved and parsed. Prior baseline PDF rendered pixels/text and CSV bytes equal. Remote student-data operations mocked, physical phones/Safari open. No student data uploaded. All current indexes regenerated; test runner/evidence included.
+
+### 2027-01-01.r2 — Mandatory own-funded tuition and costs
+
+SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082` (801,651 bytes; 2,892 lines). User-approved own-only tuition/deposit/other-cost policy, auto cost reserve, paid timing, own extra-gap outputs, living-only eligible investor spending, bounded automatic proof sizing, legacy-review migration, synchronized report/CSV/PDF and indexes. Unrelated rates, repayment exclusion, themes, calculator and storage/export mechanisms maintained. 198 automated checks passed and zero failed. No real student data transmitted; remote operations mocked. Prior r1 commit retained in history.
 
 ## Maintenance version policy (recommended)
 

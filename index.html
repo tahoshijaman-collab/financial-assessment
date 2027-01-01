@@ -597,7 +597,7 @@ main{padding-bottom:96px!important}
     intake:['Intake and preparation','Use the planned class start. The model derives preparation dates and checks fund holding and contractual maturity separately.'],
     classStart:['Exact class start','Enter the actual intended start date when known. This date drives funding availability and preparation timing.'],
     investorStructure:['Investor product selection','Select FDR only, Savings only, or Both. The active product panels have their own amounts, start dates, terms and availability. Hidden product fields are excluded.'],
-    loanMode:['Funding amount method','Auto fills the target gap. If Both is selected, enter the savings share; the remaining gap is assigned to FDR. Manual allows you to enter the active product amounts independently.'],
+    loanMode:['Funding amount method','Auto fills the proof-of-funds target gap after remaining own non-tuition costs, including estimated bank upfront payments. If Both is selected, enter the savings share; the remaining gap is assigned to FDR. Manual allows you to enter the active product amounts independently.'],
     savAmount:['Savings funding','Enter the Savings product amount in BDT. Its margin and duty are separate from FDR charges.'],
     savMonths:['Savings tenure','Enter the Savings contract term. The 180-day holding check is separate from contractual maturity.'],
     fdrAmount:['FDR funding','Enter the FDR product principal in manual mode. In auto mode this is calculated from the target gap and the chosen Savings share.'],
@@ -610,9 +610,11 @@ main{padding-bottom:96px!important}
     investorAccess:['FDR access by intake','Unconfirmed: conditional projection only, not current cash. Confirmed accessible: available by intake if other conditions are met. Locked: available only after the contractual term ends. Current availability also requires actual receipt.'],
     savAccess:['Savings access by intake','Unconfirmed: conditional projection only, not current cash. Confirmed accessible: available by intake if other conditions are met. Locked: available only after the contractual term ends. Current availability also requires actual receipt.'],
     fx:['Exchange rate','BDT per CAD. Verify the effective rate and its source/date. A fallback is a planning estimate, not a live quote. You can enter a confirmed rate manually.'],
-    depositSource:['Tuition deposit funding source','Select the actual planned source. The source controls allocation/reserves; the deposit status controls whether the target is reduced.'],
+    depositSource:['Own funds only','All tuition, tuition deposit and arrival/bank costs must be paid from the sponsor’s own funds. Investor support is not allocated to those costs.'],
     depositStatus:['Tuition deposit status','Planned or unconfirmed: not deducted from the current target. Actually paid: deducted once. If the listed balance is before payment, the relevant reserve is applied once to avoid double counting.'],
-    arrivalReserveBDT:['Other arrival cost reserve','Enter only other unpaid costs reserved from the listed sponsor balance. Do not repeat tuition deposit or already-reserved amounts.'],
+    arrivalReserveBDT:['Automatic own-fund reserve','Calculated from all entered non-tuition arrival costs and bank upfront payments, less amounts already paid and reflected in the listed own balance. Do not enter tuition deposit again.'],
+    arrivalAlreadyPaidBDT:['Already paid and reflected','Enter only non-tuition costs included in the calculated total that were actually paid from own funds and are already deducted from the listed balance. Leave zero if the balance is before payment.'],
+    otherExtraCostBDT:['Additional unlisted costs','Enter only other known arrival or bank expenses not already included in the listed fee fields or bank product calculations. Do not repeat tuition or bank margin.'],
     taxOverride:['Estimated household tax','An entered nonnegative override replaces the built-in planning estimate. Confirm the actual applicable tax separately.'],
     wkWage:['Estimated hourly wage','Editable work-income planning estimate. Student earnings are shown separately and do not reduce the sponsor’s required funding.'],
     wkCD:['Class-period working hours','Planning hours per day. The app warns if the estimate exceeds its class-period weekly limit; it does not guarantee work authorization.'],
@@ -709,7 +711,7 @@ main{padding-bottom:96px!important}
       <div class="summaryline"><span>Listed savings target shortfall</span><strong id="savingsGapBDT">৳23,00,000</strong></div>
       <div class="summaryline"><span>Savings share of sponsor’s own listed funds</span><strong id="savingsShare">0%</strong></div>
             <div id="sectionBank" style="margin-top:28px;scroll-margin-top:18px">
-<h3>03B · Investor funding &amp; bank support</h3><p class="sub">Borrowed study funding, kept separate from the sponsor's own funds. This is a pre-application plan; confirm genuine source and availability before relying on it.</p>
+<h3>03B · Investor funding &amp; bank support</h3><p class="sub">Borrowed study funding, kept separate from own funds. Proof-of-funds sizing is separate from spending: eligible investor support is allocated to living only. Own funds pay all tuition and bank/arrival costs.</p>
 <div class="fields investor-common"><div><label for="investorStructure">Investor money goes into</label><select id="investorStructure"><option value="fdr">FDR only</option><option value="savings">Savings account only (Pubali Bank)</option><option value="both">Both FDR and Savings</option></select></div>
 <div><label for="loanMode">Amount method</label><select id="loanMode"><option value="auto">Auto: required funding target gap</option><option value="manual">Enter each product amount manually</option></select></div>
 <div><label for="bankLoanAmount">Total investor funding (BDT)</label><input id="bankLoanAmount" type="number" min="0" value="0" readonly><p class="help" id="investorSplitHelp"></p></div></div>
@@ -745,7 +747,7 @@ main{padding-bottom:96px!important}
 <div class="summaryline"><span>Total investor funding (listed / planned)</span><strong id="bankPrincipalDisplay">-</strong></div>
 <div class="summaryline" id="savChargeSummary"><span>Savings margin + excise duty</span><strong id="savChargeLine">-</strong></div>
 <div class="summaryline"><span>Total bank charge (FDR + Savings)</span><strong id="bankChargeTotal">-</strong></div>
-<div class="summaryline"><span>Total upfront bank payment (FDR margin + savings charges)</span><strong id="investorUpfront">-</strong></div>
+<div class="summaryline"><span>Total upfront bank payment (FDR payment + savings charges)</span><strong id="investorUpfront">-</strong></div>
 <div class="summaryline" id="fdrRefundSummary"><span>Estimated refundable FDR net deposit, subject to terms</span><strong id="investorRefundable">-</strong></div>
 <div class="summaryline"><span>Status</span><strong id="investorStatus">-</strong></div>
 <div class="warnbox" role="status"></div><p class="help">Bank terms are estimates; verify the written bank terms. The 180-day planning holding period and contractual term are independent. Current funds require genuine receipt and accessibility.</p>
@@ -757,8 +759,8 @@ main{padding-bottom:96px!important}
         <div class="summaryline"><span>Projected sponsor funds for required target</span><strong id="ownFundsDisplay">—</strong></div>
         <div class="summaryline"><span>Eligible investor support for required target</span><strong id="supportDisplay">—</strong></div>
         <div class="summaryline"><span>Projected shortfall against current required target</span><strong id="fundingGapDisplay">—</strong></div>
-        <div class="summaryline"><span>Current reported funds after actual adjustments</span><strong id="currentFundsDisplay">—</strong></div>
-        <div class="summaryline"><span>Current six-month funds after actual adjustments</span><strong id="currentMaturedDisplay">—</strong></div>
+        <div class="summaryline"><span>Current reported funds after reserves</span><strong id="currentFundsDisplay">—</strong></div>
+        <div class="summaryline"><span>Current six-month funds after reserves</span><strong id="currentMaturedDisplay">—</strong></div>
         <div class="summaryline"><span>Current gap against selected funding target (including unpaid deposit)</span><strong id="currentGapDisplay">—</strong></div>
         <div class="summaryline"><span>Current gap using only six-month funds</span><strong id="currentMaturedGapDisplay">—</strong></div>
       </div>
@@ -767,13 +769,15 @@ main{padding-bottom:96px!important}
     </div>
     <div class="card span-12" id="section05">
       <h2>04 · Bangladesh থেকে Canada পৌঁছানো পর্যন্ত খরচ</h2><div class="blockmsg">Support-এর শুরুর তারিখ ও মেয়াদ (মাস) না দিলে এই হিসাব দেখাবে না। Section 03B পূরণ করুন।</div>
-      <p class="sub">শুধু নিচের খরচগুলো হিসাব হবে। CAD-এ দেওয়া ফিগারের পাশে BDT সমমূল্যও দেখানো হবে। ফাঁকা রাখা ইনপুটগুলো প্রয়োজন অনুযায়ী পূরণ করুন।</p>
+      <p class="sub">Sponsor’s own funds must pay all tuition (including deposit) and every arrival/bank cost. The reserve is automatic; only already-paid costs reflected in the listed balance are excluded.</p>
       <div class="fields">
         <div><label for="fx">Exchange rate · BDT per CAD</label><input id="fx" type="number" min="0.01" step="0.0001" value="86.9910" aria-describedby="fxEffective fxUpdateStatus"><input type="hidden" id="fxOrigin" value="fallback"><input type="hidden" id="fxRateDate" value=""><input type="hidden" id="fxProvider" value=""><div class="help" id="fxEffective" aria-live="polite" style="font-weight:700"></div><div class="help" id="fxUpdateStatus" aria-live="polite"></div></div>
         <div><label for="applicationFee">Application fee (CAD)</label><input id="applicationFee" type="number" min="0" step="1" value="" placeholder="Enter amount"><div class="help" id="applicationFeeBDT">BDT equivalent: ৳0</div></div>
-        <div><label for="depositSource">Deposit কোথা থেকে দেওয়া</label><select id="depositSource"><option value="own">নিজের টাকা</option><option value="support">Investor / Pubali support</option></select></div>
-        <div><label for="depositStatus">Deposit status / sponsor balance timing</label><select id="depositStatus"><option value="unknown">Unconfirmed — conservative plan</option><option value="paid">Paid; balance after payment / separate source</option><option value="paidBefore">Paid; listed balance BEFORE payment</option><option value="plannedOwn" selected>Planned / not yet paid; sponsor’s own listed balance</option><option value="plannedSeparate">Unpaid; separate money confirmed</option></select></div><div><label for="tuitionPaid">Tuition deposit (CAD)</label><input id="tuitionPaid" type="number" min="0" step="1" value="" placeholder="Enter deposit"><div class="help" id="tuitionPaidBDT">BDT equivalent: ৳0</div></div>
-        <div><label for="arrivalReserveBDT">Other unpaid arrival / bank costs reserved from sponsor balance (BDT)</label><input id="arrivalReserveBDT" type="number" min="0" value="0"><div class="help">Exclude tuition deposit; do not reserve costs already deducted or separately funded.</div></div><div><label><input id="arrivalBudgetConfirmed" type="checkbox" style="width:auto"> Other arrival costs separately funded or reserved above</label></div><div><label><input id="feeAssumptionsConfirmed" type="checkbox" style="width:auto"> Fees and arrival-cost estimates verified</label></div><div><label for="refusalFee">Refusal-এ কর্তন (CAD)</label><input id="refusalFee" type="number" min="0" value="500"></div>
+        <div><label for="depositSource">Deposit কোথা থেকে দেওয়া</label><select id="depositSource" disabled><option value="own">Sponsor’s own funds only</option></select></div>
+        <div><label for="depositStatus">Deposit status / sponsor balance timing</label><select id="depositStatus"><option value="unknown">Unconfirmed — conservative plan</option><option value="paid">Paid from own funds; listed balance AFTER payment</option><option value="paidBefore">Paid; listed balance BEFORE payment</option><option value="plannedOwn" selected>Planned / not yet paid; sponsor’s own listed balance</option></select></div><div><label for="tuitionPaid">Tuition deposit (CAD)</label><input id="tuitionPaid" type="number" min="0" step="1" value="" placeholder="Enter deposit"><div class="help" id="tuitionPaidBDT">BDT equivalent: ৳0</div></div>
+        <div><label for="otherExtraCostBDT">Other unlisted arrival / bank costs (BDT)</label><input id="otherExtraCostBDT" type="number" min="0" value="0"><div class="help">Only additional costs not already listed below; exclude tuition and calculated bank charges.</div></div>
+        <div><label for="arrivalAlreadyPaidBDT">Other costs already paid and deducted from listed own balance (BDT)</label><input id="arrivalAlreadyPaidBDT" type="number" min="0" value="0"><div class="help">Exclude tuition deposit. Leave zero if costs are unpaid or the listed balance is before payment.</div></div>
+        <div><label for="arrivalReserveBDT">Automatic remaining arrival / bank cost reserve (BDT)</label><input id="arrivalReserveBDT" type="number" min="0" value="0" readonly><div class="help">All listed non-tuition costs less already-paid amounts reflected in own balance.</div></div><input id="ownPolicyLegacy" type="hidden" value=""><div><label><input id="arrivalBudgetConfirmed" type="checkbox" style="width:auto"> Own balance and paid-cost figures reconciled</label></div><div><label><input id="feeAssumptionsConfirmed" type="checkbox" style="width:auto"> Fees and arrival-cost estimates verified</label></div><div><label for="refusalFee">Refusal-এ কর্তন (CAD)</label><input id="refusalFee" type="number" min="0" value="500"></div>
         <div><label for="permitFee">Visa fee (CAD)</label><input id="permitFee" type="number" min="0" step="1" value="150"><div class="help" id="permitFeeBDT">BDT equivalent: ৳0</div></div>
         <div><label for="biometrics">Biometrics fee (CAD)</label><input id="biometrics" type="number" min="0" step="1" value="85"><div class="help" id="biometricsBDT">BDT equivalent: ৳0</div></div>
         <div><label for="vfsBDT">VFS fee (BDT)</label><input id="vfsBDT" type="number" min="0" step="100" value="6500"></div>
@@ -791,12 +795,15 @@ main{padding-bottom:96px!important}
       <div class="summaryline"><span>Documentation cost</span><strong id="documentationSummary">৳0</strong></div>
       <div class="summaryline"><span>One-way plane fare</span><strong id="airfareTotal">৳1,00,000</strong></div>
       <div class="summaryline"><span>Bank service charge from FDR margin (not refundable)</span><strong id="chargeLine">—</strong></div><div class="summaryline"><span>FDR deposit after service charge (refundable)</span><strong id="netDepLine">—</strong></div><div class="summaryline"><span>All listed expenses before / up to arrival</span><strong id="departureTotalSummary">৳0</strong></div><div class="summaryline"><span>FDR থেকে মেয়াদ শেষে ফেরত (কম-বেশি হতে পারে, কতদিন টাকা রাখছেন তার উপর)</span><strong id="fdrReturnArrival">৳0</strong></div>
-      <div class="summaryline"><span>Outlay excluding net FDR margin (refund depends on terms)</span><strong id="nonRefund">—</strong></div><div class="callout">মোট = University application fee + Tuition deposit + Visa application fee + Biometrics + VFS fee + Medical examination + Documentation cost + One-way plane fare + Bank service charge + FDR deposit (মার্জিন থেকে চার্জ বাদে)। এই সেকশনে অন্য কোনো living cost বা backup খরচ যোগ করা হবে না।</div>
+      <div class="summaryline"><span>Outlay excluding net FDR margin (refund depends on terms)</span><strong id="nonRefund">—</strong></div><div class="callout">মোট = University application fee + Tuition deposit + Visa application fee + Biometrics + VFS fee + Medical examination + Documentation cost + One-way plane fare + Bank service charge + FDR deposit (মার্জিন থেকে চার্জ বাদে)। Other unlisted costs are included only when entered explicitly. Living costs remain in the study budget.</div>
     </div><div id="arrivalTable"></div>
+      <h3>Own-fund requirement &amp; additional money needed</h3>
+      <div id="ownFundingPlan" aria-live="polite"></div>
+      <p class="help">The upfront gap and full-program own-fund gap overlap; do not add them. Investor support cannot fill the own-funded tuition or expense gap. Figures before future income; verify payment dates.</p>
     </div>
 
     <div class="card span-12" id="section08">
-      <h2>05 · Year-by-year fund allocation</h2><div class="blockmsg">Support-এর শুরুর তারিখ ও মেয়াদ (মাস) না দিলে এই হিসাব দেখাবে না। Section 03B পূরণ করুন।</div><p class="sub">Projected study funding: remaining sponsor balance plus eligible agreed investor support. Each year pays tuition then living. Year 1 excludes paid or funded planned deposit. Future funds are conditional, not current cash. Status uses displayed CAD/BDT precision; negligible sub-dollar coverage is identified separately.</p>
+      <h2>05 · Year-by-year fund allocation</h2><div class="blockmsg">Support-এর শুরুর তারিখ ও মেয়াদ (মাস) না দিলে এই হিসাব দেখাবে না। Section 03B পূরণ করুন।</div><p class="sub">Projected study funding: own funds reserve arrival/bank costs and pay all tuition first, in academic-year order. Eligible investor support can cover living costs only, never tuition. Year 1 excludes paid or own-funded planned deposit. Future funds are conditional, not current cash.</p>
       <p class="help" id="allocationContext"></p><div style="overflow-x:auto">
       <table>
         <thead><tr><th>Year</th><th class="num">Tuition cost</th><th class="num">Tuition covered</th><th class="num">Living cost</th><th class="num">Living covered</th><th class="num">Shortfall</th><th class="num">Fund left</th><th>Status</th></tr></thead>
@@ -805,12 +812,14 @@ main{padding-bottom:96px!important}
     </div>
 
     <div class="card span-12" id="section10">
-      <h2>06 · Detailed funding shortfall</h2><div class="blockmsg">Support-এর শুরুর তারিখ ও মেয়াদ (মাস) না দিলে এই হিসাব দেখাবে না। Section 03B পূরণ করুন।</div><p class="sub">Shows remaining tuition and living costs after the sponsor’s own funds and investor support.</p>
+      <h2>06 · Detailed funding shortfall</h2><div class="blockmsg">Support-এর শুরুর তারিখ ও মেয়াদ (মাস) না দিলে এই হিসাব দেখাবে না। Section 03B পূরণ করুন।</div><p class="sub">Shows remaining tuition (own funds only) and living costs after eligible allocation. The extra own-fund requirement below includes arrival/bank reserves and must not be added to the academic gap again.</p>
       <div class="metrics">
         <div class="metric"><div class="k">Remaining tuition</div><div class="v" id="remainingTuition">CAD 0</div></div>
         <div class="metric"><div class="k">Remaining living costs</div><div class="v" id="remainingLiving">CAD 0</div></div>
         <div class="metric"><div class="k">Total funding shortfall</div><div class="v" id="shortfall">CAD 0</div></div>
-        <div class="metric"><div class="k">Investor funding applied</div><div class="v" id="otherFunds">CAD 0</div></div>
+        <div class="metric"><div class="k">Investor funding applied to living only</div><div class="v" id="otherFunds">CAD 0</div></div>
+        <div class="metric"><div class="k">Additional own funds needed for all tuition &amp; costs</div><div class="v" id="ownMandatoryGapDisplay">৳0</div></div>
+        <div class="metric"><div class="k">Total additional funding incl. uncovered expenses</div><div class="v" id="totalExtraFundingDisplay">৳0</div></div>
       </div>
       
     </div>
@@ -978,7 +987,7 @@ function applyAssessment(data){
  Object.entries(MERGE_DEFAULTS).forEach(([k,v])=>$(k).value=v);docStatus=data?.docStatus&&typeof data.docStatus==="object"&&!Array.isArray(data.docStatus)?JSON.parse(JSON.stringify(data.docStatus)):{};
  fxRevision++;window.__autoRate=undefined;
  $('fx').value=FX_FALLBACK.toFixed(4);fxMeta('fallback');$('fxUpdateStatus').textContent='';
- document.getElementById('investorStructure').value='fdr';document.getElementById('savAmount').value='';document.getElementById('savMonths').value='';document.getElementById('scholarshipMode').value='no';document.getElementById('scholarship').value='';Object.entries({depositSource:'own',depositStatus:'plannedOwn',arrivalReserveBDT:'0',investorAccess:'unknown',savAccess:'unknown',fdrAmount:'',fdrProfitBasis:'gross',invFdrStart:'',invSavStart:'',savingsTarget:'2300000',gender2:'Male',age2:'45',fdrMonths:'',incomeSponsor:'0'}).forEach(([k,v])=>$(k).value=v);$('agreement').checked=$('savReceived').checked=$('savTermsConfirmed').checked=$('investorReceived').checked=$('arrivalBudgetConfirmed').checked=$('fdrTermsConfirmed').checked=$('feeAssumptionsConfirmed').checked=$('taxAssumptionsConfirmed').checked=false;$('familyPeriod').value='1';['intake','uniDone','prepDone','visaDone'].forEach(id=>$(id).value='');$('sponsorCount').value=data&&data.fields&&data.fields.sponsorCount==='2'?'2':'1';
+ document.getElementById('investorStructure').value='fdr';document.getElementById('savAmount').value='';document.getElementById('savMonths').value='';document.getElementById('scholarshipMode').value='no';document.getElementById('scholarship').value='';Object.entries({depositSource:'own',depositStatus:'plannedOwn',arrivalReserveBDT:'0',arrivalAlreadyPaidBDT:'0',otherExtraCostBDT:'0',ownPolicyLegacy:'',investorAccess:'unknown',savAccess:'unknown',fdrAmount:'',fdrProfitBasis:'gross',invFdrStart:'',invSavStart:'',savingsTarget:'2300000',gender2:'Male',age2:'45',fdrMonths:'',incomeSponsor:'0'}).forEach(([k,v])=>$(k).value=v);$('agreement').checked=$('savReceived').checked=$('savTermsConfirmed').checked=$('investorReceived').checked=$('arrivalBudgetConfirmed').checked=$('fdrTermsConfirmed').checked=$('feeAssumptionsConfirmed').checked=$('taxAssumptionsConfirmed').checked=false;$('familyPeriod').value='1';['intake','uniDone','prepDone','visaDone'].forEach(id=>$(id).value='');$('sponsorCount').value=data&&data.fields&&data.fields.sponsorCount==='2'?'2':'1';
 
  if(!data||data.format!=='TausifStudyPermitAssessment'||!data.fields||typeof data.fields!=='object')throw new Error('This JSON file is not a valid Tausif assessment backup.');
  sponsorData=cleanSponsors(data.sponsorData);
@@ -993,6 +1002,17 @@ function applyAssessment(data){
  });
  // v1 legacy profiles: map original total and savings portion to explicit product amounts; preserve saved actual deposit.
  const legacy=data.fields;
+ // Preserve historical incompatible source/timing/reserve for review; never infer that investor-paid tuition was paid from own funds.
+ if(!Object.prototype.hasOwnProperty.call(legacy,'arrivalAlreadyPaidBDT')){
+   $('arrivalBudgetConfirmed').checked=false;
+   if(legacy.depositSource==='support'||legacy.depositStatus==='plannedSeparate'||Number(legacy.arrivalReserveBDT)>0){
+     $('ownPolicyLegacy').value=JSON.stringify({source:legacy.depositSource||'own',status:legacy.depositStatus||'unknown',manualReserve:Math.max(0,Number(legacy.arrivalReserveBDT)||0)});
+   }
+   if(legacy.depositSource==='support'&&['paid','paidBefore'].includes(legacy.depositStatus))$('depositStatus').value='unknown';
+   else if(legacy.depositStatus==='plannedSeparate')$('depositStatus').value='plannedOwn';
+ }
+ $('depositSource').value='own';
+ if(!$('depositStatus').value)$('depositStatus').value='plannedOwn';
  if(!Object.prototype.hasOwnProperty.call(legacy,'fdrAmount')){
    const p=Math.max(0,Number(legacy.bankLoanAmount)||0),kind=$('investorStructure').value;
    const sav=kind==='savings'?p:kind==='both'?Math.min(p,Math.max(0,Number(legacy.savAmount)||0)):0;
@@ -1098,6 +1118,23 @@ function drawWork({valid,c,h,a,overLimit}){
  ].join('');
 }
 
+// FN-OWN-01: all non-tuition costs and bank upfront payments are own-funded; no duplicated charge.
+function ownBankCosts(F,S,months){
+ const savBad=S>0&&(S<500000||S>10000000),savUsed=savBad?0:S;
+ const savMargin=Math.round(savUsed*0.13*months/12),dutyEach=savUsed<=400000?0:savUsed<=500000?150:savUsed<=1000000?500:savUsed<=5000000?3000:5000,savDuty=2*dutyEach;
+ const margin=F*num('fdrMarginPct')/100,charge=F*num('fdrChargePct')/100,netDep=Math.max(0,margin-charge);
+ return {savBad,savUsed,savMargin,dutyEach,savDuty,margin,charge,netDep,upfront:charge+netDep+savMargin+savDuty};
+}
+// Auto proof-of-funds amount includes own cost reserves. It never designates investor funds as paying those costs.
+// A monotone bounded iteration is stable for normal terms; invalid/discontinuous products use a conservative capped estimate and warning.
+function sizeInvestorForTarget(target,qualOwn,actualDeposit,fixedOther,paidOther,structure,requestedSavings,months){
+ const cap=Math.max(0,Math.ceil(target-1e-7));
+ const split=p=>({S:structure==='savings'?p:structure==='both'?Math.min(p,requestedSavings):0,F:structure==='savings'?0:structure==='both'?Math.max(0,p-requestedSavings):p});
+ const gap=p=>{const {F,S}=split(p),bank=ownBankCosts(F,S,months);return Math.max(0,Math.ceil(target-Math.max(0,qualOwn-actualDeposit-Math.max(0,fixedOther+bank.upfront-paidOther))-1e-7))};
+ let p=0;const seen=new Set();
+ for(let i=0;i<256;i++){const next=Math.min(cap,gap(p));if(next===p)return {amount:p,conservative:false};if(seen.has(next))break;seen.add(p);p=next}
+ return {amount:cap,conservative:true};
+}
 function calculate(){
  describeFx();
  parentRules();ensureAccountIds();syncAges();
@@ -1108,28 +1145,33 @@ function calculate(){
  $('scholarshipWrap').hidden=$('scholarshipMode').value!=='yes';
  const sum=a=>a.reduce((x,y)=>x+y,0),totalT=sum(tuition),totalCost=totalT+living*years;
  const acct=updateAccountSummary(),warns=[];
- const rawDep=num('tuitionPaid'),plannedDeposit=Math.min(rawDep,tuition[0]),depositStatus=$('depositStatus').value||'plannedOwn',ownSource=$('depositSource').value!=='support',paidConfirmed=['paid','paidBefore'].includes(depositStatus);
- // Current required funding: never deduct a merely planned deposit. Only actual payment changes the target.
+ const rawDep=num('tuitionPaid'),plannedDeposit=Math.min(rawDep,tuition[0]),depositStatus=$('depositStatus').value||'plannedOwn',paidConfirmed=['paid','paidBefore'].includes(depositStatus);
+ $('depositSource').value='own';
+ // Only actually paid tuition reduces the target. Unpaid deposit remains included in the target.
  const currentDeposit=paidConfirmed?plannedDeposit:0;
- const ownDepositReserve=ownSource&&['unknown','paidBefore','plannedOwn'].includes(depositStatus)?plannedDeposit*fx:0;
- const actualOwnDepositReserve=paidConfirmed?ownDepositReserve:0;
- const arrivalReserve=num('arrivalReserveBDT'),reserve=ownDepositReserve+arrivalReserve;
- // Allocation reserves the planned payment; target-basis balances only adjust actual paid deposits.
- const own=Math.max(0,acct.projected-reserve);
+ const ownDepositReserve=depositStatus==='paid'?0:plannedDeposit*fx,actualOwnDepositReserve=paidConfirmed?ownDepositReserve:0;
  const cut=fundingDates().cutoff,qualOwn=activeSponsors().flatMap(s=>s.accounts).reduce((t,a)=>t+(cut&&maturityDate(a)&&maturityDate(a)<=cut?Math.max(0,+a.amount||0):0),0);
- const ownForTarget=Math.max(0,qualOwn-arrivalReserve-actualOwnDepositReserve),
-       currentOwn=Math.max(0,acct.current-arrivalReserve-actualOwnDepositReserve),
-       currentMaturedOwn=Math.max(0,acct.matured-arrivalReserve-actualOwnDepositReserve);
- const ownPlanDeposit=ownSource?(paidConfirmed||depositStatus==='plannedSeparate'?plannedDeposit:Math.min(plannedDeposit,Math.max(0,acct.projected-arrivalReserve)/fx)):0;
- const method=$('fundingMethod').value==='A'?'A':'B',t2=method==='A'?totalT:tuition[0]+(tuition[1]||0),l2=method==='A'?living:2*living,targetCAD=Math.max(0,t2+l2-currentDeposit),target=targetCAD*fx,gap=Math.max(0,target-ownForTarget);
- const depSupport=ownSource?0:plannedDeposit*fx,paidDepSupport=paidConfirmed?depSupport:0;
- // Investor principal includes any already-paid investor-funded deposit. An unpaid deposit is already inside target.
- const auto=$('loanMode').value==='auto';
- const structure=$('investorStructure').value,hasSav=structure!=='fdr',hasFdr=structure!=='savings';
- const autoTotal=Math.ceil(gap+paidDepSupport-1e-7);
- const requestedSavings=num('savAmount');
+ const method=$('fundingMethod').value==='A'?'A':'B',t2=method==='A'?totalT:tuition[0]+(tuition[1]||0),l2=method==='A'?living:2*living,targetCAD=Math.max(0,t2+l2-currentDeposit),target=targetCAD*fx;
+ const fixedOther=(num('applicationFee')+num('permitFee')+num('biometrics'))*fx+num('vfsBDT')+num('medicalBDT')+num('documentationBDT')+num('airfareBDT')+num('otherExtraCostBDT'),rawPaidOther=num('arrivalAlreadyPaidBDT');
+ const auto=$('loanMode').value==='auto',structure=$('investorStructure').value,hasSav=structure!=='fdr',hasFdr=structure!=='savings',requestedSavings=num('savAmount'),months=num('savMonths');
+ const sizing=auto?sizeInvestorForTarget(target,qualOwn,actualOwnDepositReserve,fixedOther,rawPaidOther,structure,requestedSavings,months):{amount:0,conservative:false},autoTotal=sizing.amount;
  const S=hasSav?(auto?(structure==='savings'?autoTotal:Math.min(autoTotal,requestedSavings)):requestedSavings):0;
  const F=hasFdr?(auto?Math.max(0,autoTotal-S):num('fdrAmount')):0,P=F+S;
+ const {savBad,savUsed,savMargin,dutyEach,savDuty,margin,charge,netDep,upfront:bankUpfront}=ownBankCosts(F,S,months);
+ const otherCostTotal=fixedOther+bankUpfront,paidOther=Math.min(rawPaidOther,otherCostTotal),arrivalReserve=Math.max(0,otherCostTotal-paidOther),reserve=ownDepositReserve+arrivalReserve;
+ $('arrivalReserveBDT').value=String(arrivalReserve);
+ const own=Math.max(0,acct.projected-reserve),
+       ownForTarget=Math.max(0,qualOwn-arrivalReserve-actualOwnDepositReserve),
+       currentOwn=Math.max(0,acct.current-arrivalReserve-actualOwnDepositReserve),
+       currentMaturedOwn=Math.max(0,acct.matured-arrivalReserve-actualOwnDepositReserve);
+ const ownPlanDeposit=paidConfirmed?plannedDeposit:Math.min(plannedDeposit,Math.max(0,acct.projected-arrivalReserve)/fx);
+ // Current and projected upfront gaps are distinct from the total own-funded mandatory gap. The former overlaps the latter.
+ const ownUpfrontNeed=reserve,ownUpfrontGap=Math.max(0,reserve-acct.projected),ownUpfrontGapNow=Math.max(0,reserve-acct.current);
+ const ownMandatoryNeed=arrivalReserve+(totalT-currentDeposit)*fx+actualOwnDepositReserve,ownMandatoryGap=Math.max(0,ownMandatoryNeed-acct.projected);
+ const ownOtherGap=Math.max(0,arrivalReserve+actualOwnDepositReserve-acct.projected);
+ if(sizing.conservative)warns.push('Automatic proof-of-funds sizing used a conservative capped estimate: verify product terms or use manual mode.');
+ if(rawPaidOther>otherCostTotal)warns.push('Already-paid other costs exceed the estimated total; capped at that total. Reconcile the own balance.');
+ if($('ownPolicyLegacy').value&&!$('arrivalBudgetConfirmed').checked)warns.push('Older profile used a different cost/source rule. Review deposit status, actual payments and all expenses; the former manual reserve is not added again.');
  $('bankLoanAmount').value=String(P);$('bankLoanAmount').readOnly=true;
  $('savAmount').readOnly=auto&&structure==='savings';$('fdrAmount').readOnly=auto;
  if(auto&&structure==='savings')$('savAmount').value=String(S);
@@ -1141,31 +1183,29 @@ function calculate(){
  if(auto&&structure==='both'&&requestedSavings>autoTotal)warns.push('Savings allocation is capped at the automatic total; the effective amounts are shown below.');
  const accessHelp={unknown:'Unconfirmed: শুধু conditional projection; বর্তমান হাতে থাকা টাকা হিসেবে গণনা নয়।',byIntake:'Confirmed: intake-এর মধ্যে ব্যবহারযোগ্য বলে নিশ্চিত। বর্তমানে গণনা করতে receipt ও access evidence-ও প্রয়োজন।',termEnd:'Locked: চুক্তিভিত্তিক মেয়াদ শেষ হওয়ার আগে এই টাকা ব্যবহার করা যাবে না।'};
  $('savAccessHelp').textContent=accessHelp[$('savAccess').value]||accessHelp.unknown;$('fdrAccessHelp').textContent=accessHelp[$('investorAccess').value]||accessHelp.unknown;
- const savBad=S>0&&(S<500000||S>10000000),savUsed=savBad?0:S,months=+$('savMonths').value;
  const missing=[];if(F>0){if(!num('fdrMonths'))missing.push('FDR মেয়াদ');if(!$('invFdrStart').value)missing.push('FDR শুরুর তারিখ')}
  if(S>0){if(!months)missing.push('Savings মেয়াদ');if(!$('invSavStart').value)missing.push('Savings শুরুর তারিখ')}
  document.body.classList.toggle('blocked',false); // Exclude incomplete support; continue showing the financial assessment.
- const savMargin=Math.round(savUsed*0.13*months/12),dutyEach=savUsed<=400000?0:savUsed<=500000?150:savUsed<=1000000?500:savUsed<=5000000?3000:5000,savDuty=2*dutyEach;
 
  const onSheet=[10,15,20,30,40,50,60].includes(savUsed/100000);
  const tk=n=>'৳'+Math.round(n).toLocaleString('en-IN');
  $('savResult').innerHTML=structure==='fdr'?'':savBad?`<p class="callout">Pubali savings support not counted: ৳${S.toLocaleString('en-IN')} is outside ৳5 lakh to ৳1 crore. Change the amount, or use "Both" and keep the rest in FDR.</p>`:!savUsed?'<p class="help">Enter a savings amount (and check the investor amount) to see the Pubali calculation.</p>':
  `<h3>Pubali Bank savings support</h3><table><tbody><tr><td>Loan amount (incl. margin)</td><td class="num">${tk(savUsed)}</td></tr><tr><td>Margin: 13% × ${months}/12 (interest paid in advance, not refundable)</td><td class="num">${tk(savMargin)}</td></tr><tr><td>Excise duty: ${tk(dutyEach)} × 2 accounts</td><td class="num">${tk(savDuty)}</td></tr><tr><td><b>Total deposit to pay (margin + duty)</b></td><td class="num"><b>${tk(savMargin+savDuty)}</b></td></tr></tbody></table><p class="help">${onSheet?'Amount is one listed on the bank sheet.':'Formula estimate, confirm with bank.'}${structure==='both'?' FDR gets the remaining '+tk(F)+'.':''}</p>`;
- const margin=F*num('fdrMarginPct')/100,charge=F*num('fdrChargePct')/100,profit=($('fdrProfitBasis').value==='net'?Math.max(0,margin-charge):margin)*num('fdrProfitPct')/100*num('fdrMonths')/12*(1-Math.min(100,num('fdrTaxPct'))/100);
- const netDep=Math.max(0,margin-charge),maturity=netDep+profit,ok=$('agreement').checked;
+ const profit=($('fdrProfitBasis').value==='net'?Math.max(0,margin-charge):margin)*num('fdrProfitPct')/100*num('fdrMonths')/12*(1-Math.min(100,num('fdrTaxPct'))/100);
+ const maturity=netDep+profit,ok=$('agreement').checked;
  const plans=supportPlan(),valid=x=>x.kind==='fdr'||!savBad;
  const plannedGross=plans.reduce((t,x)=>t+(supportEligible(x,studyDate(),valid(x))?x.amount:0),0);
  const receivedGross=plans.reduce((t,x)=>t+(supportCurrent(x,valid(x))?x.amount:0),0);
- const deposit=ownSource?ownPlanDeposit:(paidConfirmed?plannedDeposit:Math.min(plannedDeposit,plannedGross/fx));
- const investor=Math.max(0,plannedGross-depSupport),
-       investorForTarget=Math.max(0,plans.reduce((t,x)=>t+(cut&&maturityDate(x)&&maturityDate(x)<=cut&&supportEligible(x,studyDate(),valid(x))?x.amount:0),0)-paidDepSupport),
-       currentInvestor=Math.max(0,receivedGross-paidDepSupport);
+ const deposit=ownPlanDeposit;
+ const investor=plannedGross,
+       investorForTarget=plans.reduce((t,x)=>t+(cut&&maturityDate(x)&&maturityDate(x)<=cut&&supportEligible(x,studyDate(),valid(x))?x.amount:0),0),
+       currentInvestor=receivedGross;
 
  const currentTarget=target;
  const fundingParts=plans.map(x=>{
    const opening=x.start&&Number.isFinite(+toDate(x.start))?toDate(x.start):null,now=todayUTC(),end=supportEnd(x),mature=maturityDate(x),elapsed=opening?Math.max(0,Math.floor((now-opening)/DAY)):null;
    const isF=x.kind==='fdr',allowed=valid(x),projected=supportEligible(x,studyDate(),allowed),current=supportCurrent(x,allowed);
-   return {...x,opening:x.start||'',holdingMaturity:dateISO(mature),contractMaturity:dateISO(end),elapsedDays:elapsed,holdingRemaining:elapsed===null?null:Math.max(0,180-elapsed),daysUntilOpening:opening?Math.max(0,Math.ceil((opening-now)/DAY)):null,contractDaysRemaining:end?Math.max(0,Math.ceil((end-now)/DAY)):null,eligibleProjected:projected?x.amount:0,currentAvailable:current?x.amount:0,qualifyingAtCutoff:cut&&mature&&mature<=cut&&projected?x.amount:0,margin:isF?margin:savMargin,charge:isF?charge:savDuty,upfront:isF?margin:savMargin+savDuty,netFdrDeposit:isF?netDep:0,expectedProfit:isF?profit:0,expectedMaturityValue:isF?maturity:0};
+   return {...x,opening:x.start||'',holdingMaturity:dateISO(mature),contractMaturity:dateISO(end),elapsedDays:elapsed,holdingRemaining:elapsed===null?null:Math.max(0,180-elapsed),daysUntilOpening:opening?Math.max(0,Math.ceil((opening-now)/DAY)):null,contractDaysRemaining:end?Math.max(0,Math.ceil((end-now)/DAY)):null,eligibleProjected:projected?x.amount:0,currentAvailable:current?x.amount:0,qualifyingAtCutoff:cut&&mature&&mature<=cut&&projected?x.amount:0,margin:isF?margin:savMargin,charge:isF?charge:savDuty,upfront:isF?Math.max(margin,charge):savMargin+savDuty,netFdrDeposit:isF?netDep:0,expectedProfit:isF?profit:0,expectedMaturityValue:isF?maturity:0};
  });
  const dateLabel=v=>v?dateText(toDate(v)):'Not set';
  for(const [id,kind,active] of [['savTiming','savings',hasSav],['fdrTiming','fdr',hasFdr]]){
@@ -1193,16 +1233,18 @@ function calculate(){
    const projected=x.start?(daysLeft(x,at)?daysLeft(x,at)+' days remaining':'6 months by date'):'Date missing';
    rows.push(`<tr><td>${x.name}</td>${cell(x.amount)}${cell(current)}${cell(mat)}<td>${badge(status,mat>0)}${end?'<div class="small">Term ends '+dateText(end)+'</div>':''}</td><td>${projected}</td></tr>`);
   }
-  const currentMaturedTotal=currentMaturedOwn+Math.max(0,currentMaturedInvestor-paidDepSupport);
-  $('liquidRows').innerHTML=rows.join('')+`<tr style="font-weight:700"><td>Study funds: planned allocation / current actual-adjusted funds</td>${cell(own+investor)}${cell(currentOwn+currentInvestor)}${cell(currentMaturedTotal)}<td>Current ${dateText(now)}</td><td>Plan ${dateText(at)}</td></tr>`;
+  const currentMaturedTotal=currentMaturedOwn+currentMaturedInvestor;
+  $('liquidRows').innerHTML=rows.join('')+`<tr style="font-weight:700"><td>Study funds: planned allocation / current reserve-adjusted funds</td>${cell(own+investor)}${cell(currentOwn+currentInvestor)}${cell(currentMaturedTotal)}<td>Current ${dateText(now)}</td><td>Plan ${dateText(at)}</td></tr>`;
   $('liquidNote').textContent='Current assessment: '+dateText(now)+'. Projected preparation: '+dateText(at)+'. Six-month holding is separate from contractual maturity. Study projection is conditional on funding access by intake.';
   set('currentMaturedDisplay',bdtMoney(currentMaturedTotal));
   set('currentMaturedGapDisplay',bdtMoney(Math.max(0,currentTarget-currentMaturedTotal)));
  }
  let o=own/fx,v=investor/fx,remT=0,remL=0,ownT=0,ownL=0,invUsed=0,totalInvT=0,first=0;const rows=[],need=[];
  const buckets=tuition.map((t,i)=>({t:Math.max(0,t-(i?0:deposit)),l:living,a:0,b:0,c:0,d:0,left:0}));
- const allocate=(i,k)=>{const y=buckets[i],a=Math.min(o,y[k]);o-=a;const c=Math.min(v,y[k]-a);v-=c;if(k==='t'){y.a=a;y.c=c}else{y.b=a;y.d=c}y.left=o+v};
- if(method==='A'){for(let i=0;i<years;i++)allocate(i,'t');for(let i=0;i<years;i++)allocate(i,'l')}else{for(let i=0;i<years;i++){allocate(i,'t');allocate(i,'l')}}
+ const allocate=(i,k)=>{const y=buckets[i],a=Math.min(o,y[k]);o-=a;const c=k==='t'?0:Math.min(v,y[k]-a);v-=c;if(k==='t'){y.a=a;y.c=0}else{y.b=a;y.d=c}y.left=o+v};
+ // Both methods share the approved spending rule. A/B still determine the independent proof-of-funds target.
+ for(let i=0;i<years;i++)allocate(i,'t');
+ for(let i=0;i<years;i++)allocate(i,'l');
  for(let i=0;i<years;i++){
   const {t,l,a,b,c,d,left}=buckets[i];ownT+=a;ownL+=b;invUsed+=c+d;totalInvT+=c;
   const tg=Math.max(0,t-a-c),lg=Math.max(0,l-b-d),g=tg+lg;need.push({t:tg,l:lg,net:g*fx});remT+=tg;remL+=lg;if(!i)first=a+b+c+d;
@@ -1210,9 +1252,9 @@ function calculate(){
  }
  const all=tuition.slice(0,years).reduce((x,y)=>x+y,0)-deposit+living*years;
  rows.push(`<tr><td>Total</td><td class="num">${money(all-living*years)}</td><td class="num">${money(ownT+totalInvT)}</td><td class="num">${money(living*years)}</td><td class="num">${money(ownL+invUsed-totalInvT)}</td><td class="num">${money(remT+remL)}</td><td class="num">${money(o+v)}</td><td></td></tr>`);
- const short=remT+remL,firstCost=tuition[0]-deposit+living;
- set('allocationContext',(method==='A'?'Method A reserves all tuition first, then living. ':'Method B allocates in academic-year order. ')+'Conditional projection by intake; excludes funds not available under selected terms. Deposit '+(paidConfirmed?'reported paid':'planned / unconfirmed; deducted only in funded allocation, not target')+'. Other costs reserve: '+bdtMoney(arrivalReserve)+'. '+(plannedGross&&plans.some(x=>x.access==='unknown')?'Investor access unconfirmed. ':''));
- set('incomeContext','Uses Section 06’s remaining tuition and living costs, from the same unrounded Section 05 year-by-year allocation. All income figures are BDT; monthly figures are annual averages. '+($('taxAssumptionsConfirmed').checked?'Tax assumptions marked verified.':'Tax assumptions unconfirmed; estimate only.')+' Academic-year totals do not prove payment-date cash availability.');
+ const short=remT+remL,firstCost=tuition[0]-deposit+living,totalExtraFunding=ownMandatoryGap+remL*fx;
+ set('allocationContext','Both target methods use own funds for all tuition first, then living; investor support covers living only. Conditional by intake. Deposit '+(paidConfirmed?'reported paid':'planned; deducted only to the extent own-funded in allocation, not the target')+'. Other costs reserve: '+bdtMoney(arrivalReserve)+'. '+(plannedGross&&plans.some(x=>x.access==='unknown')?'Investor access unconfirmed. ':''));
+ set('incomeContext','Uses Section 06’s remaining tuition and living costs, from the same unrounded Section 05 year-by-year allocation. All income figures are BDT; monthly figures are annual averages. '+($('taxAssumptionsConfirmed').checked?'Tax assumptions marked verified.':'Tax assumptions unconfirmed; estimate only.')+' Academic-year totals do not prove payment-date cash availability. Upfront own-cost gaps must be arranged separately and are not covered by this annual income projection.');
  const n2=sponsorCount(),per=[0,1].slice(0,n2).map(i=>{const g={salary:0,business:0,rent:0,interest:0};incomeItems.filter(x=>(x.s||0)===i).forEach(x=>g[x.k]+=incomeAnnual(x));return{g,free:$(i?'gender2':'gender').value==='Female'||num(i?'age2':'age')>=65?450000:400000}});
  const G=per.reduce((t,p)=>t+sum(Object.values(p.g)),0);document.querySelectorAll('.sp2').forEach(e=>e.hidden=n2<2);
  const taxOf=(m,free)=>estimateTax((m.salary-Math.min(m.salary/3,500000))+m.business+m.rent*.75+m.interest,free);
@@ -1236,8 +1278,8 @@ function calculate(){
    incomeMetric('Required net study savings (constant)',needYear)+incomeMetric('Required gross income for academic costs',required)+
    incomeMetric('Additional net study savings needed',netGap)+incomeMetric('Additional gross income needed',grossGap)+
    '</tbody></table></div><p class="help">Required net savings use the highest cumulative academic shortfall divided by the number of years elapsed, assuming each year’s saving can be used in that year and unused savings carry forward. Required gross income includes estimated tax and family costs, maintaining the entered income mix'+(G>0?'':' (salary assumed until income is entered)')+'. Monthly figures are annual averages, not a payment schedule. Rounded figures may differ by ৳1.</p>';
- const arrival=(num('applicationFee')+plannedDeposit+num('permitFee')+num('biometrics'))*fx+num('vfsBDT')+num('medicalBDT')+num('documentationBDT')+num('airfareBDT')+charge+savMargin+savDuty;
- const arrivalTotal=arrival+netDep, refusalTuitionRefund=Math.max(0,plannedDeposit-num('refusalFee'))*fx,
+ const arrival=fixedOther+plannedDeposit*fx+charge+savMargin+savDuty;
+ const arrivalTotal=otherCostTotal+plannedDeposit*fx, refusalTuitionRefund=Math.max(0,plannedDeposit-num('refusalFee'))*fx,
        refusalRefundTotal=refusalTuitionRefund+netDep;
  {const paid=plannedDeposit,net=netDep,back=refusalTuitionRefund;
  const tk=n=>'৳'+Math.round(n).toLocaleString('en-IN'),w=n=>`<div class="small">${bdtInWords(n)}</div>`,cad=n=>'$'+Math.round(n).toLocaleString('en-IN');
@@ -1245,10 +1287,13 @@ function calculate(){
  const cat=t=>`<tr class="cat"><td colspan="4">${t}</td></tr>`;
  const sum=(l,v,r,cls='sub')=>`<tr class="${cls}"><td colspan="2">${l}</td><td class="num">${tk(v)}${w(v)}</td><td class="num">${r===null?'—':tk(r)+w(r)}</td></tr>`;
  const inCad=id=>[num(id),num(id)*fx];
- const A=[['University application fee',...inCad('applicationFee')],['Visa application fee',...inCad('permitFee')],['Biometrics fee',...inCad('biometrics')],['VFS fee','',num('vfsBDT')],['Medical examination fee','',num('medicalBDT')],['Documentation cost','',num('documentationBDT')]];
+ const A=[['University application fee',...inCad('applicationFee')],['Visa application fee',...inCad('permitFee')],['Biometrics fee',...inCad('biometrics')],['VFS fee','',num('vfsBDT')],['Medical examination fee','',num('medicalBDT')],['Documentation cost','',num('documentationBDT')],['Other unlisted arrival / bank costs','',num('otherExtraCostBDT')]];
  const B=[['FDR service charge','',charge],['Savings margin (13% interest)','',savMargin],['Excise duty','',savDuty]];
  const total=a=>a.reduce((t,x)=>t+x[2],0),a=total(A),b=total(B),c=paid*fx+num('airfareBDT');
  $('arrivalTable').innerHTML=`<table><thead><tr><th>বিষয়</th><th class="num">CAD</th><th class="num">পৌঁছানো অবধি খরচ</th><th class="num">ভিসা না হলে সম্ভাব্য ফেরত (পরিকল্পনা)</th></tr></thead><tbody>${cat('ক. আবেদনের খরচ')}${A.map(x=>row(...x)).join('')}${sum('উপমোট',a,null)}${cat('খ. ব্যাংক চার্জ (FDR + Savings)')}${B.map(x=>row(...x)).join('')}${sum('উপমোট',b,null)}${cat('গ. Tuition ও যাতায়াত')}${row('Tuition deposit',paid,paid*fx,paid?tk(back)+(paidConfirmed?'':' (if deposit is paid)'):'—')}${row('One-way plane fare','',num('airfareBDT'),'লাগবে না')}${sum('উপমোট',c,back)}${cat('ঘ. ফেরতযোগ্য জমা')}${row('FDR deposit (charge বাদে)','',net,tk(net))}${sum('সর্বমোট',a+b+c+net,back+net,'tot')}</tbody></table><div class="summaryline"><span>Estimated expense if visa refused (after planned deposit payment, assumed refunds; no airfare)</span><strong>${tk(a+b+paid*fx-back)}</strong></div><p class="help">Refund amounts are hypothetical if planned payments are made; unpaid amounts are not refundable today. Confirm actual refund and bank terms. FDR net deposit assumed returned; profit excluded from refusal calculation.</p><p class="help">মেয়াদ শেষে আনুমানিক FDR ফেরত (terms যাচাই করুন): ${tk(maturity)} (কম-বেশি হতে পারে, কতদিন টাকা রাখছেন তার উপর)। FDR profit ওপরের ফেরতের অঙ্কে ধরা নেই।</p>`;}
+ // Mandatory own-fund plan: the upfront and full-program gaps overlap. Never add the proof-of-funds gap to them.
+ const ownRows=[['Own funds listed (all accounts)',acct.total],['Own funds currently reported (started accounts)',acct.current],['Own funds projected by intake',acct.projected],['All other arrival / bank costs (incl. upfront refundable FDR deposit)',otherCostTotal],['Already paid and reflected in listed balance',paidOther],['Remaining non-tuition reserve',arrivalReserve],['Tuition deposit reserve (unpaid / balance before payment)',ownDepositReserve],['Total upfront own funds required from listed balance',ownUpfrontNeed],['Additional own funds needed now for upfront costs',ownUpfrontGapNow],['Additional own funds needed by intake for upfront costs',ownUpfrontGap],['Full tuition and other costs still to cover from listed own balance',ownMandatoryNeed],['Additional own funds needed for full tuition and all costs',ownMandatoryGap]];
+ $('ownFundingPlan').innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>Own-fund budget</th><th class="num">BDT</th></tr></thead><tbody>'+ownRows.map(([label,value],i)=>'<tr'+([8,9,11].includes(i)?' class="tot" style="font-weight:700"':'')+'><td>'+label+'</td><td class="num">'+bdtMoney(value)+'</td></tr>').join('')+'</tbody></table></div>';
  // Summary only. Each number is from the same live calculations used by Sections 01–08.
  const titleYears=years+' years';
  const programInputReady=$('tuitionMode').value==='same'?$('annualTuition').value!=='':Array.from({length:years},(_,i)=>$('tuition'+(i+1)).value!=='').every(Boolean);
@@ -1270,7 +1315,10 @@ function calculate(){
  '<h3>Liquid funds &amp; coverage</h3>'+moneyTable(
  amountRow('Required liquid fund target now',targetCAD,'Only actually paid deposit is deducted')+
  amountRow('Sponsor’s own listed liquid funds',acct.total/fx,ownNote)+
- amountRow('Investor support (listed / planned)',P/fx,invNote))+
+ amountRow('Investor support (listed / planned)',P/fx,invNote)+
+ amountRow('Additional own funds for upfront costs by intake',ownUpfrontGap/fx,'Before future income; overlaps the full-program own-fund gap')+
+ amountRow('Additional own funds for full tuition and all costs',ownMandatoryGap/fx,'Own funds only; investor support cannot pay tuition or fees')+
+ amountRow('Total additional funding including remaining living',totalExtraFunding/fx,'Not additive with proof-of-funds shortfall'))+
  '<div class="overview-verdict '+coverageClass+'">'+years+'-year tuition &amp; living coverage: '+coverageText+'</div><p class="help">Projected academic costs after eligible liquid funds and net income; payment-date availability is not guaranteed.</p>'+
  '<h3>Sponsor income (gross, before tax)</h3><div class="overview-table"><table><thead><tr><th>Income</th><th class="num">Monthly average (BDT)</th><th class="num">Annual (BDT)</th></tr></thead><tbody>'+
  overviewIncomeRow('Required to cover remaining academic costs',required)+overviewIncomeRow('Actual entered income',G>0?G:null)+
@@ -1281,13 +1329,13 @@ function calculate(){
  '';
  const M={overviewProgramTuition:money(totalT),overviewLivingTotal:money(living*years),overviewFirstTuition:money(tuition[0]),overviewFirstLiving:money(living),overviewSponsorListed:B0(acct.total),overviewInvestorListed:B0(P),overviewAcademicCoverage:coverageText,overviewActualIncomeMonthly:G>0?B0(G/12):'Not entered',overviewActualIncomeAnnual:G>0?B0(G):'Not entered',overviewRequiredIncomeMonthly:required===null?'Not assessed':B0(required/12),overviewRequiredIncomeAnnual:required===null?'Not assessed':B0(required),overviewArrivalEstimate:B0(arrivalTotal),overviewPotentialRefund:B0(refusalRefundTotal),sponsorTargetTuitionCAD:money(t2),sponsorTargetLivingCAD:money(l2),sponsorTargetDepositCAD:money(currentDeposit),sponsorTargetTotalCAD:money(targetCAD),sponsorTargetTotalBDT:B0(target),sponsorTargetPlannedDepositCAD:money(paidConfirmed?0:plannedDeposit),supportDisplay:B0(investorForTarget),
  tuitionTotalCAD:money(totalT),tuitionTotalBDT:B0(totalT*fx),
- bankPrincipalDisplay:B0(P),fdrMargin:B0(margin),fdrCharges:B0(charge),savChargeLine:B0(savMargin+savDuty),bankChargeTotal:B0(charge+savMargin+savDuty),fdrNetDeposit:B0(netDep),fdrProfit:B0(profit),fdrReturn:B0(maturity),fdrReturnArrival:B0(maturity),fdrNetCost:B0(Math.abs(charge-profit))+(profit>charge?' benefit':' cost'),investorUpfront:B0(margin+savMargin+savDuty),investorRefundable:B0(netDep),
+ bankPrincipalDisplay:B0(P),fdrMargin:B0(margin),fdrCharges:B0(charge),savChargeLine:B0(savMargin+savDuty),bankChargeTotal:B0(charge+savMargin+savDuty),fdrNetDeposit:B0(netDep),fdrProfit:B0(profit),fdrReturn:B0(maturity),fdrReturnArrival:B0(maturity),fdrNetCost:B0(Math.abs(charge-profit))+(profit>charge?' benefit':' cost'),investorUpfront:B0(bankUpfront),investorRefundable:B0(netDep),
  investorStatus:charge>margin?'Warning: service charge is higher than the margin':savBad?'Savings part not counted: amount outside limits':!P?'No investor funding needed':plannedGross?'Eligible projected funding (conditional)':'Not counted in study projection (check dates, terms, agreements)',
  applicationFeeBDTTotal:B0(num('applicationFee')*fx),applicationFeeCADTotal:money(num('applicationFee')),tuitionDepositBDT:B0(plannedDeposit*fx),tuitionDepositCAD:money(plannedDeposit),departureTotalBDT:B0(arrival+Math.max(0,margin-charge)),departureTotalLakh:Math.round((arrival+Math.max(0,margin-charge))/1e5)+' lakh',departureTotalSummary:B0(arrival+Math.max(0,margin-charge)),visaFeeSummary:B0(num('permitFee')*fx),biometricsSummary:B0(num('biometrics')*fx),vfsSummary:B0(num('vfsBDT')),documentationSummary:B0(num('documentationBDT')),airfareTotal:B0(num('airfareBDT')),medicalSummary:B0(num('medicalBDT')),netDepLine:B0(Math.max(0,margin-charge)),chargeLine:B0(charge),nonRefund:B0(arrival),
  applicationFeeBDT:'= '+B0(num('applicationFee')*fx),tuitionPaidBDT:'= '+B0(num('tuitionPaid')*fx),permitFeeBDT:'= '+B0(num('permitFee')*fx),biometricsBDT:'= '+B0(num('biometrics')*fx),
  totalCost:money(totalCost),maturedNet:money(own/fx),firstCoverage:pct(firstCost?first/firstCost*100:0),firstCoverageNote:`${money(first)} of ${money(firstCost)} (sponsor + investor)`,fullCoverage:pct(totalCost?(totalCost-short)/totalCost*100:0),fullCoverageNote:'Projected: paid or funded planned deposit + eligible investor funds; excludes future income',
  ownFundsDisplay:B0(ownForTarget),targetFundsDisplay:B0(target),paidDepositDisplay:B0(currentDeposit*fx),fundingGapDisplay:B0(targetGap),currentFundsDisplay:B0(currentOwn+currentInvestor),currentGapDisplay:B0(currentGap),ownTuitionCovered:money(ownT),ownLivingCovered:money(ownL),ownFundsRemaining:money(o),
- remainingTuition:money(remT),remainingLiving:money(remL),shortfall:money(short),otherFunds:money(invUsed),
+ remainingTuition:money(remT),remainingLiving:money(remL),shortfall:money(short),otherFunds:money(invUsed),ownMandatoryGapDisplay:B0(ownMandatoryGap),totalExtraFundingDisplay:B0(totalExtraFunding),ownUpfrontGapNowBDT:B0(ownUpfrontGapNow),ownUpfrontGapBDT:B0(ownUpfrontGap),ownMandatoryNeedBDT:B0(ownMandatoryNeed),ownMandatoryGapBDT:B0(ownMandatoryGap),ownArrivalReserveBDT:B0(arrivalReserve),ownOtherCostTotalBDT:B0(otherCostTotal),ownOtherPaidBDT:B0(paidOther),ownDepositReserveBDT:B0(ownDepositReserve),
  requiredIncome:required===null?'Not assessed':B0(required),familyExpense:B0(family),estimatedTax:B0(tax),annualNetSaving:haveF&&G?signed(net):'Not assessed',worstShortfall:haveF&&G?B0(worst):'Not assessed'};
  for(const [k,q] of Object.entries(M))if($(k))set(k,q);
  $('allocationRows').innerHTML=rows.join('');
@@ -1299,7 +1347,8 @@ function calculate(){
  if(missing.length)warns.push('দেওয়া বাকি: '+missing.join(', '));
  if(P&&!ok)warns.push('Signed agreement tick নেই — investor projection থেকে বাদ।');
 
- if(P&&depSupport>F+savUsed)warns.push('Support-এর পরিমাণ deposit-এর চেয়ে কম।');
+ if(ownUpfrontGap>.005)warns.push('Additional own funds required for upfront costs by intake: '+bdtMoney(ownUpfrontGap)+'. Investor support cannot fund these costs.');
+ if(ownMandatoryGap>.005)warns.push('Additional own funds required for full tuition and costs before future income: '+bdtMoney(ownMandatoryGap)+'.');
  if(activeSponsors().flatMap(s=>s.accounts).some(a=>Number(a.amount)>0&&daysLeft(a)))warns.push('কিছু sponsor fund আজ ৬ মাস পূর্ণ নয়; projected funding আলাদা।');
  if(plannedDeposit&&depositStatus==='unknown')warns.push('Deposit paid / balance timing unconfirmed — own balance থেকে সম্ভাব্য deposit সংরক্ষণ করে conditional plan।');
  if(reserve>acct.projected)warns.push('Sponsor balance সব deposit / arrival reserve পূরণ করতে যথেষ্ট নয়।');
@@ -1308,7 +1357,7 @@ function calculate(){
  if(!$('taxAssumptionsConfirmed').checked)warns.push('Sponsor tax assumptions unconfirmed.');
  if(!$('feeAssumptionsConfirmed').checked)warns.push('Arrival fee estimates unconfirmed.');
  if(F&&!$('fdrTermsConfirmed').checked)warns.push('FDR margin, charge, profit & tax assumptions unconfirmed.');if(S&&!$('savTermsConfirmed').checked)warns.push('Savings interest, duty and bank terms unconfirmed.');
- if(!$('arrivalBudgetConfirmed').checked)warns.push('Other arrival costs separately funded / reserved কি না নিশ্চিত নয় (Section 04)।');
+ if(!$('arrivalBudgetConfirmed').checked)warns.push('Own balance and already-paid cost figures are not reconciled (Section 04).');
  if(plans.some(x=>x.access==='unknown'))warns.push('Investor access by intake unconfirmed; agreement থাকলে শুধু conditional projection।');
  if(plans.some(x=>!x.received))warns.push('Investor money received and accessible now নিশ্চিত নয়।');
  if(plans.some(x=>supportEnd(x)&&supportEnd(x)>studyDate()))warns.push('Investor term intake-এর পরে শেষ; early withdrawal / access যাচাই করুন।');
@@ -1319,7 +1368,7 @@ function calculate(){
  $('readiness').textContent=`Projected study gap after eligible liquid funds, before future income: ${money(short)}. Current assessment is separate; verify availability, deposit and costs before relying on projections.`;
  $('methodDescription').textContent='Internal Method '+method+' — '+(method==='A'?'full program tuition + first-year living':'two years tuition + two years living')+' minus only actually paid deposit. Not an IRCC minimum.';$('targetTuitionLabel').textContent=method==='A'?'Tuition · all program years':'Tuition · 2 years';$('targetLivingLabel').textContent=method==='A'?'Living · 1 year':'Living · 2 years';
  const dateInfo=fundingDates();const allFunds=activeSponsors().flatMap((s,si)=>s.accounts.filter(a=>a.amount>0).map(a=>({...a,label:'Sponsor '+(si+1)+' '+a.type}))).concat(plans.map(p=>({...p,label:p.name})));const fundDates=allFunds.map(a=>({name:a.label,start:a.start||'',maturity:dateISO(maturityDate(a)),late:!!(dateInfo.cutoff&&maturityDate(a)&&maturityDate(a)>dateInfo.cutoff)}));const dates=fundDates.map(x=>x.maturity).filter(Boolean).sort();const latest=dates.at(-1);const deadline=dateInfo.cutoff&&latest&&fundDates.every(x=>x.maturity)&&latest>=dateISO(todayUTC())&&latest<=dateISO(dateInfo.cutoff)?latest:dateISO(dateInfo.cutoff);if(fundDates.some(x=>x.late))warns.push('One or more funds miss the 180-day preparation cut-off.');if(fundDates.some(x=>!x.start))warns.push('Fund opening date missing.');if(split&&(!Number.isInteger(childRaw)||childRaw<1))warns.push('Enter a whole number of children, at least 1.');if(!dateInfo.start)warns.push('Class start missing.');if(dateInfo.start&&$('intake').value&&dateISO(dateInfo.start).slice(0,7)!==$('intake').value)warns.push('Exact class start differs from selected intake month; verify the institution start date.');if(living<PLANNING_CONFIG.livingOutsideQuebecSingle)warns.push('Entered living amount is below the verified single-applicant amount outside Quebec. Confirm applicable requirements.');if(targetCAD<Math.max(0,tuition[0]-currentDeposit)+PLANNING_CONFIG.livingOutsideQuebecSingle+num('airfareBDT')/fx)warns.push('Selected internal target is below first-year tuition, living and entered one-way airfare; confirm transportation, available funds and applicable official requirements.');if(P&&!ok)warns.push('Investor agreement missing: funding excluded from study projection.');if(P&&missing.length)warns.push('Investor start date or tenure missing.');if(plans.some(x=>x.access==='unknown'))warns.push('Investor accessibility by intake unconfirmed: conditional projection only.');if(plans.some(x=>!x.received))warns.push('Investor receipt and current accessibility not confirmed.');if(rawDep>tuition[0])warns.push('Deposit exceeds first-year tuition; capped for calculation.');if(!paidConfirmed&&plannedDeposit)warns.push('Planned unpaid deposit is not deducted from the required target.');if(!validFx($('fx').value)||$('fxOrigin').value==='fallback')warns.push('Exchange rate is an old or invalid fallback; verify or enter a bank rate.');if(!programInputReady)warns.push('Complete tuition inputs.');if(dateInfo.visa&&dateInfo.visa<todayUTC())warns.push('Planned visa submission date has passed.');document.querySelectorAll('.warnbox').forEach(b=>b.textContent=warns.join(' • '));
- window.__calculation={method,years,tuition:[...tuition],award,living,fx,rateSource:$('fxOrigin').value,rateDate:$('fxRateDate').value,totalT,totalCost,targetCAD,target,targetGap,ownForTarget,investorForTarget,ownListed:acct.total,own,investor,investorListed:P,plannedGross,receivedGross,currentOwn,currentInvestor,currentGap,deposit,currentDeposit,plannedDeposit,arrivalReserve,arrivalTotal,refusalRefundTotal,fundingParts,short,remT,remL,G,tax,taxEstimate,override,family,householdNet,net,children,split,ready,needYear,required,bad,bal,worst,need:need.map((x,i)=>({...x,year:i+1})),fundDates,classStart:dateISO(dateInfo.start),cutoff:dateISO(dateInfo.cutoff),visa:dateISO(dateInfo.visa),latestOpening:dateISO(dateInfo.last),deadline,warnings:[...warns],programInputReady};
+ window.__calculation={method,years,tuition:[...tuition],award,living,fx,rateSource:$('fxOrigin').value,rateDate:$('fxRateDate').value,totalT,totalCost,targetCAD,target,targetGap,ownForTarget,investorForTarget,ownListed:acct.total,own,investor,investorListed:P,plannedGross,receivedGross,currentOwn,currentInvestor,currentGap,deposit,currentDeposit,plannedDeposit,arrivalReserve,arrivalTotal,refusalRefundTotal,otherCostTotal,paidOther,bankUpfront,ownDepositReserve,ownUpfrontNeed,ownUpfrontGap,ownUpfrontGapNow,ownMandatoryNeed,ownMandatoryGap,ownOtherGap,totalExtraFunding,ownCurrent:acct.current,ownProjected:acct.projected,autoSizingConservative:sizing.conservative,ownBudgetConfirmed:$('arrivalBudgetConfirmed').checked,fundingParts,short,remT,remL,G,tax,taxEstimate,override,family,householdNet,net,children,split,ready,needYear,required,bad,bal,worst,need:need.map((x,i)=>({...x,year:i+1})),fundDates,classStart:dateISO(dateInfo.start),cutoff:dateISO(dateInfo.cutoff),visa:dateISO(dateInfo.visa),latestOpening:dateISO(dateInfo.last),deadline,warnings:[...warns],programInputReady};
  window.__R={...M,fundingMethod:method,selectedTargetCAD:targetCAD,selectedTargetBDT:target,exchangeRateBDTPerCAD:fx,exchangeRateSource:$('fxEffective').textContent,currentMaturedDisplay:$('currentMaturedDisplay').textContent,currentMaturedGapDisplay:$('currentMaturedGapDisplay').textContent,sponsorMaturedFunds:B0(acct.matured),sponsorFundsUnderSixMonths:B0(acct.pending),sponsorSavings:B0(acct.savings),totalGrossIncome:B0(G)};
  const work=workResult();drawWork(work);Object.assign(window.__R,{studentWorkEstimateValid:work.valid,studentWorkBaseGrossCAD:work.a,studentWorkExtraGrossCAD:work.b,studentWorkAnnualGrossCAD:work.valid?work.a+work.b:null,studentWorkAnnualGrossBDT:work.valid?(work.a+work.b)*fx:null});
  updateBDTInputHints(document);
@@ -1501,7 +1550,7 @@ function blank(name){
     if(!el||el.readOnly||['savingsTarget','age2','fx','fxOrigin','fxRateDate','fxProvider','duration','tuitionMode','age','refusalFee','fdrMarginPct','fdrChargePct','fdrProfitPct','fdrTaxPct','permitFee','biometrics','vfsBDT',].includes(id)||el.tagName==='SELECT')return;
     d.fields[id]=el.type==='checkbox'?false:'';
   });
-  Object.assign(d.fields,{depositSource:'own',depositStatus:'plannedOwn',arrivalReserveBDT:'0',investorAccess:'unknown',savAccess:'unknown',fdrAmount:'',savAmount:'',investorReceived:false,savReceived:false,savTermsConfirmed:false,fdrProfitBasis:'gross',arrivalBudgetConfirmed:false,fdrTermsConfirmed:false,feeAssumptionsConfirmed:false,taxAssumptionsConfirmed:false,savingsTarget:'2300000',gender2:'Male',age2:'45',living:'23448',medicalBDT:'9500',airfareBDT:'100000',documentationBDT:'',vfsBDT:'6500',refusalFee:'500',permitFee:'150',biometrics:'85'});
+  Object.assign(d.fields,{depositSource:'own',depositStatus:'plannedOwn',arrivalReserveBDT:'0',arrivalAlreadyPaidBDT:'0',otherExtraCostBDT:'0',ownPolicyLegacy:'',investorAccess:'unknown',savAccess:'unknown',fdrAmount:'',savAmount:'',investorReceived:false,savReceived:false,savTermsConfirmed:false,fdrProfitBasis:'gross',arrivalBudgetConfirmed:false,fdrTermsConfirmed:false,feeAssumptionsConfirmed:false,taxAssumptionsConfirmed:false,savingsTarget:'2300000',gender2:'Male',age2:'45',living:'23448',medicalBDT:'9500',airfareBDT:'100000',documentationBDT:'',vfsBDT:'6500',refusalFee:'500',permitFee:'150',biometrics:'85'});
   Object.assign(d.fields,workDefaults);
   Object.assign(d.fields,MERGE_DEFAULTS);d.docStatus={};d.fields.studentName=name;d.fields.scholarshipMode='no';d.fields.sponsorCount='1';d.fields.investorStructure='fdr';d.fields.savMonths='';d.fields.intake='';
   d.sponsorData=[{accounts:[{type:'FDR',amount:0,age:0,unit:'months'}]}];d.incomeSources=[{name:'',annual:0}];d.incomeItems=[];d.fields.familyPeriod='12';
@@ -2756,7 +2805,7 @@ function buildReportData(){
  const missingIdentity=!txt('studentName')||sponsors.some(s=>!s.name)||!c.classStart;
  const dateRisk=c.fundDates.some(a=>a.late||!a.maturity||a.start>new Date().toISOString().slice(0,10))||!c.cutoff||c.visa<new Date().toISOString().slice(0,10),conditionalFunds=c.investorListed>0&&(c.receivedGross<c.investorListed||c.fundingParts.some(x=>x.access==='unknown'));
  const notApplicable=[];if(txt('studyLevel')!=='Master')notApplicable.push('Bachelor’s certificate and transcript');if(!c.currentDeposit)notApplicable.push('Tuition payment receipt');if(!c.award)notApplicable.push('Scholarship letter');if(!c.investorListed)notApplicable.push('Investor funding documents');sponsors.forEach(s=>Object.keys(incomeRules).filter(k=>!s.income.some(x=>x.type===k)).forEach(k=>notApplicable.push(s.role+' / '+incomeNames[k]+' documents')));
- return {notApplicable:notApplicable.map(name=>({name,applicability:'Not Applicable'})),student:txt('studentName'),institution:txt('institution'),program:txt('program'),level:txt('studyLevel'),intake:txt('intake'),sponsors,docs,sections,required:required.length,verified,conditional:conditional.length,docsReady:verified===required.length&&!missingIdentity,planningReady:!dateRisk&&!conditionalFunds&&c.targetGap<.5&&c.programInputReady,calc:structuredClone(c)};
+ return {notApplicable:notApplicable.map(name=>({name,applicability:'Not Applicable'})),student:txt('studentName'),institution:txt('institution'),program:txt('program'),level:txt('studyLevel'),intake:txt('intake'),sponsors,docs,sections,required:required.length,verified,conditional:conditional.length,docsReady:verified===required.length&&!missingIdentity,planningReady:!dateRisk&&!conditionalFunds&&c.targetGap<.5&&c.ownUpfrontGap<.5&&c.ownBudgetConfirmed&&c.programInputReady,calc:structuredClone(c)};
 }
 window.buildReportData=buildReportData;
 const el=(tag,text,parent)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(parent)parent.append(n);return n};
@@ -2774,9 +2823,10 @@ function blocks(r,mode){
  section('Annual income summary');t(['Income source','Annual BDT'],r.sponsors.flatMap(s=>s.income.map(x=>[s.role+' — '+incomeNames[x.type],bdt(x.annual)])));
  t(['Metric','Annual BDT'],[['Total gross income',bdt(c.G)],['Tax '+(c.override?'(manual override)':'(estimated)'),bdt(c.tax)],['Family expenditure',bdt(c.family)],['Household net surplus',c.ready?bdt(c.householdNet):'Not assessed']]);
  if(c.split){section('Student share of household surplus');t(['Metric','Value'],[['Children including student',String(c.children)],['Student surplus share',c.ready?bdt(c.net):'Not assessed']]);}
+ section('Own-fund requirement');t(['Metric','BDT'],[['Remaining arrival / bank reserve',bdt(c.arrivalReserve)],['Additional own funds for upfront costs now',bdt(c.ownUpfrontGapNow)],['Additional own funds for upfront costs by intake',bdt(c.ownUpfrontGap)],['Additional own funds for all tuition and costs',bdt(c.ownMandatoryGap)],['Total additional funding incl. remaining living',bdt(c.totalExtraFunding)]]);p('Sponsor own funds pay all tuition and costs. These gaps overlap and are not additive. Investor support can cover living only.');
  section('Required surplus and funding gap');t(['Metric','Value'],[['Selected liquid target',both(c.targetCAD,c.fx)],['Projected qualifying gap',bdt(c.targetGap)],['Remaining tuition and living',both(c.short,c.fx)],['Required yearly student surplus',bdt(c.needYear)],['Actual student surplus',c.ready?bdt(c.net):'Not assessed'],['Additional net surplus required',c.ready?bdt(Math.max(0,c.needYear-c.net)):'Not assessed']]);
  }else{
- section('Funding plan — Method '+c.method);p(c.method==='A'?'Internal plan: reserve all academic tuition, then first-year living; remaining living costs depend on additional resources.':'Internal plan: reserve two years of tuition and two years of living; later costs depend on additional resources.');
+ section('Funding plan — Method '+c.method);p(c.method==='A'?'Internal target: full academic tuition and first-year living. All tuition and costs use own funds; eligible investor funds can cover living only.':'Internal target: two years of tuition and two years of living. All tuition and costs use own funds; eligible investor funds can cover living only.');
  t(['Calculation','CAD / BDT'],[['Full tuition after scholarship',both(c.totalT,c.fx)],['Full living cost',both(c.living*c.years,c.fx)],['Total program cost',both(c.totalCost,c.fx)],['First-year tuition',both(c.tuition[0],c.fx)],['First-year living',both(c.living,c.fx)],['Scholarship',both(c.award,c.fx)],['Actually paid tuition deposit',both(c.currentDeposit,c.fx)],['Planned deposit (if unpaid, included in target)',both(c.currentDeposit?0:c.plannedDeposit,c.fx)],['Liquid target',both(c.targetCAD,c.fx)]]);t(['Funding source / gap','BDT'],[['Own listed funds',bdt(c.ownListed)],['Own qualifying funds after adjustments',bdt(c.ownForTarget)],['Investor listed / planned',bdt(c.investorListed)],['Investor qualifying projection (conditional unless received and verified)',bdt(c.investorForTarget)],['Liquid-fund gap',bdt(c.targetGap)],['Current reported own funds after adjustments',bdt(c.currentOwn)],['Current reported investor funds',bdt(c.currentInvestor)],['Current gap against target',bdt(c.currentGap)]]);
  p('Exchange-rate snapshot: 1 CAD = BDT '+c.fx+'; '+c.rateSource+(c.rateDate?' ('+c.rateDate+')':'')+'. Verify the bank quotation before applying.');
  if(c.targetGap>=.5)p('Action: arrange an additional '+bdt(c.targetGap)+' in genuine, eligible liquid funds within the preparation timetable.');else p('Selected liquid target covered on the figures entered; source, access and dates still require verification.');
@@ -2788,7 +2838,7 @@ function blocks(r,mode){
  t(['Academic year','Remaining tuition','Remaining living','Total shortfall'],c.need.map(y=>['Year '+y.year,cad(y.t),cad(y.l),both(y.t+y.l,c.fx)]));
  p(c.ready?c.bad?'Action: projected income coverage shortfall begins in year '+c.bad+'. Review actual payment dates and additional income or available funds.':'Academic costs covered on entered projections, subject to payment timing and evidence.':'Action: enter and verify sponsor income and family expenditure before relying on the annual projection.');
  p('Projected student part-time earnings are not included in proof of funds or sponsor income coverage.');
- section('Arrival expenses and next actions');t(['Metric','BDT'],[['Reserved other costs from own balance',bdt(c.arrivalReserve)],['Estimated outlay until arrival',bdt(c.arrivalTotal)],['Potential refund if visa refused (conditional)',bdt(c.refusalRefundTotal)]]);
+ section('Arrival expenses and own-fund requirement');t(['Metric','BDT'],[['Total other arrival / bank costs',bdt(c.otherCostTotal)],['Already paid and reflected in own balance',bdt(c.paidOther)],['Reserved remaining costs from own balance',bdt(c.arrivalReserve)],['Tuition deposit reserve',bdt(c.ownDepositReserve)],['Own funds projected by intake',bdt(c.ownProjected)],['Total upfront own funds required',bdt(c.ownUpfrontNeed)],['Additional own funds for upfront costs now',bdt(c.ownUpfrontGapNow)],['Additional own funds for upfront costs by intake',bdt(c.ownUpfrontGap)],['Own funds required for full tuition and all costs',bdt(c.ownMandatoryNeed)],['Additional own funds for full tuition and costs',bdt(c.ownMandatoryGap)],['Total additional funding including remaining living',bdt(c.totalExtraFunding)],['Estimated outlay until arrival',bdt(c.arrivalTotal)],['Potential refund if visa refused (conditional)',bdt(c.refusalRefundTotal)]]);p('Own-fund and proof-of-funds gaps are separate and overlap; do not add them. Arrange uncovered upfront costs before payments. Academic income planning covers remaining tuition and living, not extra upfront costs.');
  p('Provide income-specific evidence: '+(r.sponsors.flatMap(s=>s.income.map(x=>s.role+' '+incomeNames[x.type])).join('; ')||'no income entered')+'. Collect tax records, income proof and fund source records; reconcile with bank statements. Prepare the checklist before the date cut-off; obtain current certificates and fee/refund terms.');
  }
  if(c.warnings.length){section('Warnings and outstanding checks');c.warnings.forEach(w=>{if(/^[\x00-\x7F]*$/.test(w))p(w);});if(c.fundDates.some(a=>a.late))p('One or more funds are late; the deadline is a planning date, not confirmation of fund readiness.');}

@@ -1,10 +1,10 @@
 # StudyPermit HTML5 — Change Impact Index
 
 Source: index.html
-SHA-256: 3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1
+SHA-256: 252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082
 Companion: StudyPermit_HTML5_Code_Architecture_Index.md — current exact DOM IDs, lines and functions.
 
-This supersedes the trial index. I-01–I-44 retain original logical issue meanings; I-45–I-52 extend the router; user-reported Problems #01–07 are a different sequence. Before another patch verify fingerprint and locate exact anchor, not historical lines.
+This supersedes the trial index. I-01–I-44 retain original logical issue meanings; I-45–I-57 extend the router; user-reported Problems #01–07 are a different sequence. Before another patch verify fingerprint and locate exact anchor, not historical lines.
 
 ## Approved changes
 
@@ -38,11 +38,11 @@ EDIT only the owning code when the issue requires it. INSPECT/VERIFY related zon
 | I-12 | Product receipt/access/term and help | DATE-01 supportPlan/supportEligible/supportCurrent; investorAccess/savAccess investorReceived/savReceived | Current/projected/qualified; no repayment gate |
 | I-13 | Liquid fund totals and status | CALC-06 #liquidRows | Upstream target, own and investor |
 | I-14 | FX blank/fallback/live/manual | CORE-01 JS02 #fx | All BDT, async guard, exports |
-| I-15 | Deposit timing/source/target | CALC-02/03 #depositSource/#depositStatus/#tuitionPaid | PlannedOwn default, historical Paid cases, double-counting |
-| I-16 | Reserve from sponsor balance | #arrivalReserveBDT CALC-02 | Own funds, allocation, income, report |
+| I-15 | Own-only deposit timing/target | CALC-02/03 #depositSource/#depositStatus/#tuitionPaid | PlannedOwn / paid / paidBefore, own-only migration, no duplicate reserve |
+| I-16 | Automatic own cost reserve | FN-OWN-01 / CALC-02 / #arrivalReserveBDT / #arrivalAlreadyPaidBDT / #otherExtraCostBDT | Own availability, sizing, allocation, report |
 | I-17 | Arrival expenses | CALC-10 #section05 | Cost defaults, refusal and report |
 | I-18 | Refusal/refund | CALC-10 #refusalFee | Conditional payment/refund |
-| I-19 | Annual allocation | CALC-07 allocate/need | Remaining academic gap and income |
+| I-19 | Own-only tuition first; investor living only | CALC-07 allocate/need | Same ordering A/B; remaining academic gap and income |
 | I-20 | Funding shortfall | CALC-07 #section10 | C09, overview and report |
 | I-21 | Income source/tenants/period | INCOME-01 incomeAnnual/renderIncomeList | Tax, state, docs |
 | I-22 | Tax/sponsor age/gender/override | estimateTax CALC-08 parentRules | Gross solver, actual tax, report |
@@ -76,6 +76,11 @@ EDIT only the owning code when the issue requires it. INSPECT/VERIFY related zon
 | I-50 | Save and export status | NOTICE-01 JS00 / JS01 CSV / JS03 JSON & floatingSave / JS06 print / JS09 PDF | Confirm downloaded file opens, do not claim OS save solely from click; remote and local distinguished. |
 | I-51 | Local storage read/write failure | STORE-02 JS03 read/write/persist and saveSelected | Preserve corrupt raw storage, visible warning, JSON backup, no false local success. |
 | I-52 | Remote save or load partial failure | JS03 saveSelected/putMaster/loadNewest / NOTICE-01 | Mock authorized API; preserve local data; student vs master partial failure. |
+| I-53 | Mandatory own-funded tuition and all arrival/bank costs | CALC-02/07 and FN-OWN-01; `#depositSource`, `ownBankCosts` | Proof target vs actual spending, own-only allocation, no refund counted as available |
+| I-54 | Amount already paid reflected / additional unlisted cost | UI-S04 `#arrivalAlreadyPaidBDT`, `#otherExtraCostBDT`, `#arrivalReserveBDT` | Cap paid amount; do not double count deposit, costs or FDR charge |
+| I-55 | Automatic amount includes own bank reserve | `sizeInvestorForTarget`, CALC-03 | All products, integer fixed point, conservative warning, eligibility distinct |
+| I-56 | Additional own funds / total extra requirement | CALC-02/07/10/11/13, `#ownFundingPlan`, `#ownMandatoryGapDisplay`, `#totalExtraFundingDisplay` | Actual/current vs projected, overlap, own-only gap, CSV/PDF/screen, readiness, annual income |
+| I-57 | Legacy profile own-source migration | STATE-01 applyAssessment, PROFILE-01 blank, `#ownPolicyLegacy` | Preserve data and archive old conflicting facts, review paid status, reset new fields, no duplicate manual reserve, save/restore |
 
 ## HTML5/theme revision
 - Existing HTML already had HTML5 doctype and native modern form elements. Retained DOCTYPE, lang, charset, viewport and semantics; moved all eight body stylesheet blocks into head, preserving original 19-block cascade. Added 20th screen-only palette style and theme-color metadata.
@@ -93,7 +98,8 @@ EDIT only the owning code when the issue requires it. INSPECT/VERIFY related zon
 - Manual Both: sum Savings/FDR entries. Auto Both: savings share capped by total; FDR residual. Single-product mode excludes inactive fields. Contract maturity vs 180-day holding separate.
 - Unknown access is conditional projection only, not current. Active product receipt plus eligibility required for current availability. Agreement confirming genuine study-use funding retained. Accurate documentation source/availability required.
 - Annual gross solver academic expenses only; no separate investor repayment scenario. Student work income separate. Report and CSV use raw model; theme screen-only.
-- Preserve profile JSON v1 migration: old total/portion → explicit product amounts; global old access and receipt → savings values if absent; retire old repayment status keys; no change to explicit paid history or existing profile identity.
+- Preserve profile JSON v1 migration: old total/portion → explicit product amounts; global old access and receipt → savings values if absent; retire old repayment status keys; preserve existing profile identity and ordinary own-paid history; archive incompatible legacy investor-paid status and require review rather than treating it as own payment.
+- All tuition and arrival/bank outlay is own-funded. Proof target remains separate; planned deposit not deducted until paid. Own tuition-first allocation is identical A/B; investor living only. Gaps overlap.
 - Preserve one DOM tree; do not duplicate field IDs or engine across desktop/mobile.
 
 ## AI patch prompt
@@ -102,7 +108,7 @@ Provide exact final HTML plus both MD files, issue and expected input/output. Ve
 
 ## Reference fixtures
 
-- Four years × CAD 27,000, Y1 scholarship CAD 1,000, living 23,448/year: net tuition 107,000, program 200,792, target A 130,448/B 99,896. B × 86.991 = BDT 8,690,052.936. With qualifying own 2,700,000 and no actual paid deposit/reserve, auto support BDT 5,990,053. Planned deposit does not lower target.
+- Four years × CAD 27,000, Y1 scholarship CAD 1,000, living 23,448/year: net tuition 107,000, program 200,792, target A 130,448/B 99,896. B × 86.991 = BDT 8,690,052.936. With qualifying own 2,700,000, 3m FDR and 2m Savings manual, estimated other costs 637,442.885; own target basis 2,062,557.115; projected own balance after planned CAD10k deposit 1,192,647.115; full mandatory own gap 7,245,479.885. Auto Both with 2m Savings produces 6,808,329 BDT. Planned deposit does not lower target.
 - 3m FDR, 2m Savings, 9m: total 5m; FDR margin 300k, charge 60k, net deposit 240k, 8.5% gross annual profit and 10% tax → 17,212.50 profit; maturity 257,212.50. Savings margin 195k, duty 6k, upfront 201k. Internal assumptions only, verify bank terms.
 - 1 Dec 2026 opening, 28 Dec 2026 assessment: held 27 days, 153 remaining, holding maturity 30 May 2027; 9-month contract 1 Sep 2027.
 - Work defaults 1,830 hours × 16.40 = CAD 30,012; at CAD 20 = CAD 36,600.
@@ -112,4 +118,7 @@ See StudyPermit_HTML5_Verification.md for test results.
 
 
 ## UX release: 2027-01-01.r1
-Screen-only motion/help/notifications, actual local persistence error handling and remote partial-save messages. Current repository code synchronized to Graphite & Copper baseline then minimally patched. Do not change the model or storage schema to edit UX. See verification for exact tested hash and limitations.
+Screen-only motion/help/notifications, actual local persistence error handling and remote partial-save messages. Historical r1 code synchronized to Graphite & Copper baseline then minimally patched. Do not change the model or storage schema to edit UX. See verification for exact tested hash and limitations.
+
+## r2 own-funding release
+I-53–I-57 are the new mandatory policy routers. Prior options permitting investor/separate-source tuition and manually entered arrival reserve are superseded. Review old backups before relying on recalculated figures. Preserve all unrelated rules, dates, rates, profile IDs, theme, calculator and export mechanics.

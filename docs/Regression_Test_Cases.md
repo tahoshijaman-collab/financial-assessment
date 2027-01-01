@@ -1,8 +1,8 @@
 # Regression Test Cases — repeatable release acceptance
 
-Target: `index.html`, SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`.
+Target: `index.html`, SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`.
 
-This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 158 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
+This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 198 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
 
 ## Environment and test procedure
 
@@ -24,7 +24,7 @@ This is the **manual/automation acceptance specification**; the current executab
 | Annual living cost | CAD 23,448 |
 | FX | Manual 86.991 BDT/CAD |
 | Method / deposit | Method B; own, plannedOwn, CAD 10,000 |
-| Own funds / arrival reserve | 1 sponsor; savings BDT 2,700,000, opened 2026-12-27; savings target 2,300,000; arrival reserve 0 |
+| Own funds / arrival reserve | 1 sponsor; savings BDT 2,700,000, opened 2026-12-27; savings target 2,300,000; automatic reserve; paid-other 0; extra unlisted 0 |
 | Investor structure | Both; manual; savings BDT 2,000,000; FDR BDT 3,000,000 |
 | Product dates | Both 2026-12-01, both 9 calendar months |
 | FDR terms | 10%, charge 2%, gross basis, profit 8.5% yearly, tax 10% |
@@ -42,12 +42,12 @@ Leave other inputs at baseline defaults unless a case explicitly changes them; f
 | Method B planned targetCAD / target | 99,896 CAD / 8,690,052.936 BDT |
 | Method A planned targetCAD / target (A only) | 130,448 CAD / 11,347,801.968 BDT |
 | Current deposit | 0 CAD |
-| ownListed / ownForTarget / currentOwn | 2,700,000 BDT each |
-| own allocation after planned deposit | 1,830,090 BDT |
+| ownListed / ownForTarget / currentOwn | 2,700,000 / 2,062,557.115 / 2,062,557.115 BDT |
+| own allocation after planned deposit | 1,192,647.115 BDT |
 | Investor listed / projected / qualifying / current | 5,000,000 / 5,000,000 / 5,000,000 / 0 BDT |
-| Target gap / current gap | 990,052.936 / 5,990,052.936 BDT |
-| Auto target principal (no paid support deposit) | 5,990,053 BDT |
-| Auto Both with 2,000,000 Savings | 3,990,053 FDR; total 5,990,053 BDT |
+| Target gap / current gap | 1,627,495.821 / 6,627,495.821 BDT |
+| Auto Both target principal (includes cost reserve) | 6,808,329 BDT |
+| Auto Both with 2,000,000 Savings | 4,808,329 FDR; total 6,808,329 BDT |
 | FDR margin / service / net deposit | 300,000 / 60,000 / 240,000 BDT |
 | FDR profit / estimated maturity | 17,212.5 / 257,212.5 BDT |
 | Savings margin / duty / upfront | 195,000 / 6,000 / 201,000 BDT |
@@ -57,7 +57,9 @@ Leave other inputs at baseline defaults unless a case explicitly changes them; f
 | Sponsor holding maturity | 2027-06-25 |
 | Visa / cutoff / latest opening | 2027-07-18 / 2027-06-28 / 2026-12-30 |
 | Paid own CAD10k target (change only paid status) | 89,896 CAD / 7,820,142.936 BDT |
-| PaidBefore own target balance | 1,830,090 BDT (one 869,910 deduction) |
+| PaidBefore own target balance | 1,192,647.115 BDT (other reserve and one 869,910 deduction) |
+| Other arrival costs incl. bank upfront | 637,442.885 BDT |
+| Full mandatory own funds required / additional gap | 9,945,479.885 / 7,245,479.885 BDT |
 | Work hours class / holiday / total | 630 / 1,200 / 1,830 |
 | Work gross annual income | CAD30,012 |
 
@@ -69,10 +71,10 @@ The oracle is independently derived from the implemented formulas; all numeric e
 |---|---|---|
 | F-01 | Fixture A then custom year tuition and both available 3- and 4-year durations | Tuition/living totals consistent with selected years; scholarship only first year |
 | F-02 | Scholarship No, then > year-1 tuition | No award in No; capped award in Yes with warning |
-| F-03 | Method B → A, then restore B | Exact oracle; allocation order updates |
+| F-03 | Method B → A, then restore B | Exact target oracle; own spending order identical A/B |
 | F-04 | PlannedOwn CAD10k; change planned amount | Target unchanged, allocation reserve updates; no money received assumption |
 | F-05 | Switch paid then paidBefore own | Target decreases once; paid balance not deducted again; paidBefore adjusts listed balance once |
-| F-06 | Test plannedSeparate, unknown, support-funded paid/unpaid | Separate/conditional reserves correct; no duplicate target or principal deduction |
+| F-06 | Legacy plannedSeparate and investor-paid import, unknown status | Migrate to own-only; require explicit review; preserve historical evidence; no duplicate reserve |
 | F-07 | Both manual, change each amount separately | Total read-only sum; individual charges and timelines independent |
 | F-08 | Savings-only after Both populated | All FDR fields hidden/disabled; FDR cost/eligibility/warnings excluded |
 | F-09 | FDR-only after Both populated | Savings panel hidden/disabled; savings costs/eligibility/warnings excluded |
@@ -86,16 +88,32 @@ The oracle is independently derived from the implemented formulas; all numeric e
 | F-17 | Start Jan31; add one month, leap-year case | Calendar end-date clamp; 180 days remains independent |
 | F-18 | Sponsor future start/missing date/one day old; add/remove account | Listed/current/matured/projected separated, stable account IDs, no hidden duplicate |
 | F-19 | Two sponsors; toggle one/two and relationship | Only active sponsor included; no cross-profile leakage |
-| F-20 | Arrival reserve changed, negative amounts, blank inputs | Reserves applied once, no negative allocations or misleading confirmation |
+| F-20 | Other costs changed, paid reflected amount, negative and blank inputs | Reserves applied once, no negative allocations or misleading confirmation |
 | F-21 | Other fees, FDR and savings costs, refusal deduction | Arrival total sums cost items including returnable deposit; possible refund capped at zero tuition part plus net FDR deposit; report matches |
 | F-22 | FX manual, blank, invalid, success/failure mock, quick manual edit during refresh | Rate and provenance explicit; fallback not falsely live; newer manual change protected |
-| F-23 | Method A/B with insufficient and excessive funds | Allocation order and conservation; no negative need; excess not falsely spent |
+| F-23 | Method A/B with insufficient and excessive funds | Own tuition first, investor living only; allocation conservation; no negative need; excess not falsely spent |
 | F-24 | Income absent, salary/business/rent/interest, monthly/annual, two sponsors | Correct annualization and separate tax calculations; incomplete state not assessed |
 | F-25 | Tax override 0 / valid / blank / invalid; family period and split children | Correct override/estimate, income-share and required-gross solver |
 | F-26 | Choose yearly gap with early heavier cost; carry-forward positive and negative | `needYear = max(cumulative gap / year)`; same `need` used in 06/07, signed carry-forward preserved |
 | F-27 | Change student work wage/hours, exceed weekly warning, invalid daily or months | Fixture oracle, warning without clamping, invalid blank result, sponsor target and income unchanged |
 | F-28 | Trigger no-income/full-coverage/shortfall condition | Overview numbers reconcile with 01–07; no independent formula, repayment not reintroduced |
 | F-29 | Reconcile raw model to formatted output at display rounding | Differences limited to rounding/intentional distinct measures; no silent derivation from displayed values |
+
+### Own-fund policy supplemental cases (r2)
+
+| ID | Scenario | Expected |
+|---|---|---|
+| F-30 | Own-funded deposit planned, actual paid before/after balance | Target unchanged until paid; own reserve exactly once; paid-after excludes already deducted payment |
+| F-31 | Manual FDR 3m and valid savings 2m | All fee lines + FDR upfront once, reserve 637,442.885 BDT |
+| F-32 | Insufficient own funds (200k) | Exact upfront gap; unused deposit remains tuition; no investor tuition coverage |
+| F-33 | Plenty of own funds / A-B switch with manual product amounts | Full tuition first in both; investor only living; proof targets distinct |
+| F-34 | Add unlisted 25k, already reflected paid 100k | Reserve 562,442.885; gap 7,170,479.885; cap overpaid figures and warn |
+| F-35 | FDR service charge > margin | Upfront max(service, margin); nonnegative refundable amount; flagged terms |
+| F-36 | Auto FDR, Savings, Both | Cost-reserve-adjusted proof gap agrees with independent oracle; no cost funding by investor |
+| F-37 | Legacy investor-paid/manual reserve | Archive old values; conservative status, review flag; no duplicate reserve |
+| F-38 | Own mandatory gap and total gap | Raw same across overview, mobile, PDF checklist/guide/both and CSV; overlapping gaps not summed |
+| F-39 | JSON/profile load and duplicate | Preserve new cost input/review fields; recalc readonly reserve; blank zeros own costs additions |
+| F-40 | Nonconvergent auto sizing / invalid savings | Bounded conservative estimate warns; invalid product not eligible; manually reconcile terms |
 
 ## UI, accessibility, theme and mobile
 

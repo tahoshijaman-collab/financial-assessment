@@ -1,7 +1,7 @@
 {
-  "app_sha256": "3ead152309645c3e9c8417267e3fa134f8a9360e09c53313c0934164bdab3ed1",
-  "total": 158,
-  "pass": 158,
+  "app_sha256": "252c93c7997a4d62845512197f4c7d115f0af3e2aa9e164757e43d5903d2d082",
+  "total": 198,
+  "pass": 198,
   "fail": 0,
   "checks": [
     {
@@ -40,8 +40,8 @@
       "case": "Fixture ownForTarget",
       "result": "PASS",
       "detail": {
-        "actual": 2700000,
-        "expected": 2700000
+        "actual": 2062557.115,
+        "expected": 2062557.115
       }
     },
     {
@@ -72,16 +72,16 @@
       "case": "Fixture targetGap",
       "result": "PASS",
       "detail": {
-        "actual": 990052.9360000007,
-        "expected": 990052.936
+        "actual": 1627495.8210000005,
+        "expected": 1627495.821
       }
     },
     {
       "case": "Fixture currentGap",
       "result": "PASS",
       "detail": {
-        "actual": 5990052.936000001,
-        "expected": 5990052.936
+        "actual": 6627495.821,
+        "expected": 6627495.821
       }
     },
     {
@@ -96,8 +96,64 @@
       "case": "Fixture own",
       "result": "PASS",
       "detail": {
-        "actual": 1830090,
-        "expected": 1830090
+        "actual": 1192647.115,
+        "expected": 1192647.115
+      }
+    },
+    {
+      "case": "Fixture otherCostTotal",
+      "result": "PASS",
+      "detail": {
+        "actual": 637442.885,
+        "expected": 637442.885
+      }
+    },
+    {
+      "case": "Fixture bankUpfront",
+      "result": "PASS",
+      "detail": {
+        "actual": 501000,
+        "expected": 501000
+      }
+    },
+    {
+      "case": "Fixture arrivalReserve",
+      "result": "PASS",
+      "detail": {
+        "actual": 637442.885,
+        "expected": 637442.885
+      }
+    },
+    {
+      "case": "Fixture ownMandatoryNeed",
+      "result": "PASS",
+      "detail": {
+        "actual": 9945479.885,
+        "expected": 9945479.885
+      }
+    },
+    {
+      "case": "Fixture ownMandatoryGap",
+      "result": "PASS",
+      "detail": {
+        "actual": 7245479.885,
+        "expected": 7245479.885
+      }
+    },
+    {
+      "case": "Fixture ownUpfrontGap",
+      "result": "PASS",
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      }
+    },
+    {
+      "case": "Fixture ownUpfrontGapNow",
+      "result": "PASS",
+      "detail": {
+        "actual": 0,
+        "expected": 0
       }
     },
     {
@@ -109,8 +165,9 @@
       "result": "PASS"
     },
     {
-      "case": "Raw model, rendered data and serialized assessment identical to verified baseline",
-      "result": "PASS"
+      "case": "Unchanged financial domains match prior version",
+      "result": "PASS",
+      "detail": []
     },
     {
       "case": "Savings only: FDR hidden and disabled",
@@ -121,8 +178,12 @@
       "result": "PASS"
     },
     {
-      "case": "Auto Both fills gap and retains Savings share",
-      "result": "PASS"
+      "case": "Auto Both fills cost-adjusted proof gap and retains Savings share",
+      "result": "PASS",
+      "detail": {
+        "actual": 6808329,
+        "expected": 6808329
+      }
     },
     {
       "case": "Method A independent target",
@@ -134,6 +195,94 @@
     },
     {
       "case": "PaidBefore own balance once",
+      "result": "PASS"
+    },
+    {
+      "case": "No investor money funds tuition despite accessible investor",
+      "result": "PASS"
+    },
+    {
+      "case": "Living-only support consumes investor up to living need",
+      "result": "PASS"
+    },
+    {
+      "case": "Total extra funding includes own costs and remaining living exactly once",
+      "result": "PASS"
+    },
+    {
+      "case": "Deposit source fixed to own in UI",
+      "result": "PASS"
+    },
+    {
+      "case": "Cost reserve derived and not editable",
+      "result": "PASS"
+    },
+    {
+      "case": "A/B affect proof target but not manual own-only spending",
+      "result": "PASS"
+    },
+    {
+      "case": "Extra unlisted cost and reflected paid cost applied once",
+      "result": "PASS"
+    },
+    {
+      "case": "Paid other cost capped at total with warning",
+      "result": "PASS"
+    },
+    {
+      "case": "Increasing planned deposit does not reduce proof target or change full own requirement",
+      "result": "PASS"
+    },
+    {
+      "case": "Paid-before actual deposit deducted once from target and balance",
+      "result": "PASS"
+    },
+    {
+      "case": "Paid-after does not reserve tuition deposit twice",
+      "result": "PASS"
+    },
+    {
+      "case": "Insufficient own funds reports exact upfront gap",
+      "result": "PASS"
+    },
+    {
+      "case": "Insufficient own funds leaves unfunded planned deposit in tuition",
+      "result": "PASS"
+    },
+    {
+      "case": "Own extra funding includes uncovered other costs without adding tuition twice",
+      "result": "PASS"
+    },
+    {
+      "case": "Report readiness remains false for unfunded upfront amount",
+      "result": "PASS"
+    },
+    {
+      "case": "Historical paid-before insufficient balance flagged through exact mandatory gap",
+      "result": "PASS"
+    },
+    {
+      "case": "Sufficient own funds pay all tuition and costs before living",
+      "result": "PASS"
+    },
+    {
+      "case": "FDR charge above margin counted once; net refundable amount zero",
+      "result": "PASS"
+    },
+    {
+      "case": "Savings-only auto accounts for its own charges",
+      "result": "PASS"
+    },
+    {
+      "case": "FDR-only auto accounts for its own margin",
+      "result": "PASS"
+    },
+    {
+      "case": "Auto sizing discontinuity is bounded and visibly conservative",
+      "result": "PASS"
+    },
+    {
+      "case": "Invalid savings auto principal never counted as eligible or charges",
       "result": "PASS"
     },
     {
@@ -150,6 +299,14 @@
     },
     {
       "case": "Invalid FX uses explicit fallback",
+      "result": "PASS"
+    },
+    {
+      "case": "Legacy investor paid deposit requires review; never silently recognized as own paid",
+      "result": "PASS"
+    },
+    {
+      "case": "Legacy manual reserve not duplicated and visibly flagged",
       "result": "PASS"
     },
     {
@@ -485,6 +642,10 @@
       "result": "PASS"
     },
     {
+      "case": "Mobile arrival section shows own budget",
+      "result": "PASS"
+    },
+    {
       "case": "Desktop restores form after mobile navigation",
       "result": "PASS"
     },
@@ -492,7 +653,7 @@
       "case": "Actual download checklist.pdf",
       "result": "PASS",
       "detail": {
-        "size": 41567,
+        "size": 45629,
         "filename": "Canada_Checklist_Test_Subject.pdf"
       }
     },
@@ -500,11 +661,15 @@
       "case": "PDF checklist opens with student + pages",
       "result": "PASS",
       "detail": {
-        "pages": 2
+        "pages": 3
       }
     },
     {
       "case": "PDF checklist A4 pages",
+      "result": "PASS"
+    },
+    {
+      "case": "PDF checklist contains new own funding requirements",
       "result": "PASS"
     },
     {
@@ -520,14 +685,14 @@
       }
     },
     {
-      "case": "PDF checklist unchanged text and rendered pixels vs baseline",
+      "case": "PDF checklist correctly changed from prior policy",
       "result": "PASS"
     },
     {
       "case": "Actual download guide.pdf",
       "result": "PASS",
       "detail": {
-        "size": 42620,
+        "size": 48622,
         "filename": "Canada_Instructions_Test_Subject.pdf"
       }
     },
@@ -543,6 +708,10 @@
       "result": "PASS"
     },
     {
+      "case": "PDF guide contains new own funding requirements",
+      "result": "PASS"
+    },
+    {
       "case": "PDF notification truthful",
       "result": "PASS"
     },
@@ -555,14 +724,14 @@
       }
     },
     {
-      "case": "PDF guide unchanged text and rendered pixels vs baseline",
+      "case": "PDF guide correctly changed from prior policy",
       "result": "PASS"
     },
     {
       "case": "Actual download both.pdf",
       "result": "PASS",
       "detail": {
-        "size": 81403,
+        "size": 91467,
         "filename": "Canada_Full_Test_Subject.pdf"
       }
     },
@@ -570,11 +739,15 @@
       "case": "PDF both opens with student + pages",
       "result": "PASS",
       "detail": {
-        "pages": 5
+        "pages": 6
       }
     },
     {
       "case": "PDF both A4 pages",
+      "result": "PASS"
+    },
+    {
+      "case": "PDF both contains new own funding requirements",
       "result": "PASS"
     },
     {
@@ -590,19 +763,23 @@
       }
     },
     {
-      "case": "PDF both unchanged text and rendered pixels vs baseline",
+      "case": "PDF both correctly changed from prior policy",
       "result": "PASS"
     },
     {
       "case": "Actual download assessment.csv",
       "result": "PASS",
       "detail": {
-        "size": 10357,
+        "size": 11113,
         "filename": "study-permit-financial-assessment.csv"
       }
     },
     {
       "case": "CSV parses and contains fixture/product records",
+      "result": "PASS"
+    },
+    {
+      "case": "CSV own funding gap uses same value as model",
       "result": "PASS"
     },
     {
@@ -622,7 +799,7 @@
       }
     },
     {
-      "case": "CSV bytes identical to baseline",
+      "case": "CSV updated with approved own-fund fields",
       "result": "PASS"
     },
     {
@@ -637,7 +814,7 @@
       "case": "Chromium browser-print PDF opens with student data",
       "result": "PASS",
       "detail": {
-        "pages": 19
+        "pages": 21
       }
     },
     {
@@ -653,10 +830,14 @@
       "result": "PASS"
     },
     {
+      "case": "Own policy inputs and computed reserve survive same-origin reload",
+      "result": "PASS"
+    },
+    {
       "case": "Actual download student.json",
       "result": "PASS",
       "detail": {
-        "size": 3044,
+        "size": 3158,
         "filename": "Test Subject_2026-12-28_12-00-00.json"
       }
     },
@@ -664,12 +845,16 @@
       "case": "Actual download master.json",
       "result": "PASS",
       "detail": {
-        "size": 3618,
+        "size": 3744,
         "filename": "master_students_2026-12-28_12-00-00.json"
       }
     },
     {
       "case": "Single JSON roundtrip schema",
+      "result": "PASS"
+    },
+    {
+      "case": "Single JSON stores new own-input values and derived reserve",
       "result": "PASS"
     },
     {
@@ -681,11 +866,19 @@
       "result": "PASS"
     },
     {
+      "case": "Master restore recomputes own-funding gap from saved inputs",
+      "result": "PASS"
+    },
+    {
       "case": "Restored profile persists reload",
       "result": "PASS"
     },
     {
       "case": "Duplicate profile has distinct name and preserved tuition",
+      "result": "PASS"
+    },
+    {
+      "case": "Duplicate preserves own cost inputs",
       "result": "PASS"
     },
     {
@@ -741,38 +934,38 @@
   "exports": [
     {
       "file": "checklist.pdf",
-      "bytes": 41567,
-      "sha256": "6c35d816d57de793c900c6e45a3f3394b18118571f382df134df516d0b8bd88a"
+      "bytes": 45629,
+      "sha256": "af6d7cafbaf84732f70ef1f81d9210ca0ac68af3ba4d8077763e7ce017d83e3b"
     },
     {
       "file": "baseline-checklist.pdf",
       "bytes": 41567,
-      "sha256": "eadc669f55b1f90518f318f80074064571bbd512e00f5f340dab0dcba906838d"
+      "sha256": "e61f225a4720ee108f2d0a067d598194f6c31fb15881a0d3cb679a9e69609fd4"
     },
     {
       "file": "guide.pdf",
-      "bytes": 42620,
-      "sha256": "2941375d59e6f631e0752bf4b5f4bfd58fbae4c6531a665f3fa9c02636188908"
+      "bytes": 48622,
+      "sha256": "acb1783263d21de09cbd34fb63f8c8e07f8b92a4b654a8771d0ae00ed9de6045"
     },
     {
       "file": "baseline-guide.pdf",
       "bytes": 42620,
-      "sha256": "e5d92833b3e84739eec364f32cb9c1ef0ee889ae2f6fac0429e45fe81eaef648"
+      "sha256": "89147941096db769e80466bd4e750b7555c0dd3da27ee5151d3cc10364465fa8"
     },
     {
       "file": "both.pdf",
-      "bytes": 81403,
-      "sha256": "6aba6296a1ff8dc8ac85baa57e9d255c50ade675018323dad71d3c40667721cd"
+      "bytes": 91467,
+      "sha256": "855fabf1729b48ef773a489a9da2ac4304fc186384e8530ab062e5aa03016e58"
     },
     {
       "file": "baseline-both.pdf",
       "bytes": 81403,
-      "sha256": "fad3f303d8c9f6aab2555d2610642a637811716966ab3bf5b2e7c6f48b459f5f"
+      "sha256": "b631f90709deef62eb7bfb5cf7f802b4951055a302c1d32fc3adf87d8dc4d7fd"
     },
     {
       "file": "assessment.csv",
-      "bytes": 10357,
-      "sha256": "94ff714e29a30b509a53745e40f1a7e2849088d958f3147f03325c3036ad979f"
+      "bytes": 11113,
+      "sha256": "8994e9891f21edf51fbafc26329f37a8e8c785c43e6bad9c701e22884f510eb2"
     },
     {
       "file": "baseline.csv",
@@ -781,13 +974,13 @@
     },
     {
       "file": "student.json",
-      "bytes": 3044,
-      "sha256": "3cdc41341b14bbd9f1a6adeb0a65048803f00e86b293876ac39f7a38e69afdc0"
+      "bytes": 3158,
+      "sha256": "e11fef58dd58dad9aeb6ef9759384bb2d37696060028dda449f9286d087b3429"
     },
     {
       "file": "master.json",
-      "bytes": 3618,
-      "sha256": "80b716d7dca91a05a6d04331caf7c7a83c572f9f7708530b7ab0cf8b98c8832c"
+      "bytes": 3744,
+      "sha256": "749918c3149b816693b1c94e0ea5da0383973636ef29c25950df9914c5408813"
     }
   ],
   "limitations": [

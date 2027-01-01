@@ -1,6 +1,6 @@
 # StudyPermit HTML5 — Verification and historical evidence
 
-Current source: index.html. SHA-256: 3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1
+Current source: index.html. SHA-256: 252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082
 Prior approved Graphite & Copper source: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
 Prior neutral-highlight revision: 6FB998B398D5C25AB13197051151BC0F385D358F0C472C2AE0DD257A9B6DDF45
 Previous HTML5 revision (historical evidence below): 61C12013065C66EF053BF3C5D787E3F06896E032492B45531DCB23C0C06C2A7C
@@ -197,12 +197,12 @@ Identical fixture and frozen date; actual generated blob bytes inspected, PDF te
 - The exact current SHA-256 was previously tested on the prior environment: 86 desktop/mobile palette, legacy migration, raw calculation/state and print invariance checks passed (1280px and 390px); 79 functional regression checks passed immediately before final targeted mobile icon/label CSS refinement. PDF checklist, instructions and combined outputs and CSV generated and emitted download events. OS save was canceled by that test browser. New environment restored the verified input and reproduced the identical SHA-256. An additional local Playwright run could not start because Chromium executable was missing; no claim of a fresh successful browser run in the new environment.
 - Repaired 334 historical line-range endpoints and removed three misleading CSS string fragments from the architecture index; all UI anchors and nine script boundary ranges validated against current source.
 
-## Current release — 2027-01-01.r1: Micro Animations, Contextual Help, Save/Export and storage reliability
+## Historical release — 2027-01-01.r1: Micro Animations, Contextual Help, Save/Export and storage reliability
 
 - Exact current SHA-256: `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1` (792,357 bytes, 2,842 source lines). Source synchronized from the verified Graphite & Copper baseline. The prior repository HTML differed from it in the third palette, retained all computation source.
 - Scoped UX-01 CSS-22 / JS00 adds short screen-only transitions, 24 read-only field-help buttons, focus return, reduced-motion and print guards, operation notifications. Preserves direct label structure after detecting and fixing an amount-in-words display regression. JS03 local read/write/persist failures become visible; unreadable profile storage is not overwritten; local vs remote save and partial master failure distinguish outcomes. JSON, CSV and PDF notification says **download requested**, never assumes OS file success.
 - All calculation code, raw data and persisted assessment schema unchanged. Automated comparison of complete live raw model, report data and serialized assessment vs prior verified baseline passed. The six viewport widths (320, 390, 760, 1024, 1280, 1440) × three themes passed state, palette and overflow checks.
-- Browser: Chromium 158.0.8127.0 / Playwright on isolated Linux test environment, frozen synthetic fixture 2026-12-28. Executed **158 passed, 0 failed** assertions; see [test results](../tests/latest_results.json) and [runner](../tests/regression.py). Checks include product branches, target/deposit, FX, receipt/agreement, calculator, mobile, keyboard/focus/reduced motion, actual file downloads and parsed outputs, local reload/duplicate/switch and JSON restore; quota denial + corrupt storage protection, mock GitHub remote save/load/failure.
+- Browser: Chromium 158.0.8127.0 / Playwright on isolated Linux test environment, frozen synthetic fixture 2026-12-28. Executed **158 passed, 0 failed** assertions; see [r1 test results](https://github.com/tahoshijaman-collab/financial-assessment/blob/f42a820211908c0413284b431c065b4c6359b071/tests/latest_results.json) and [r1 runner](https://github.com/tahoshijaman-collab/financial-assessment/blob/f42a820211908c0413284b431c065b4c6359b071/tests/regression.py). Checks include product branches, target/deposit, FX, receipt/agreement, calculator, mobile, keyboard/focus/reduced motion, actual file downloads and parsed outputs, local reload/duplicate/switch and JSON restore; quota denial + corrupt storage protection, mock GitHub remote save/load/failure.
 
 | Actual downloaded output | Bytes | Status |
 |---|---:|---|
@@ -214,3 +214,22 @@ Identical fixture and frozen date; actual generated blob bytes inspected, PDF te
 | master.json | 3,618 | Saved and parsed |
 
 PDF checklist/guide/both open successfully (2/3/5 A4 pages for this synthetic fixture); extracted text and rendered page pixels exactly equal the preceding baseline. CSV bytes exactly match. JSON single/master parse and restore. Chromium browser-print PDF and print selector tested separately. Actual user-device browser/OS download, physical Android/iPhone/Safari, and real GitHub student snapshots were not tested; mock API used only (no student-profile writes). This verification is distinct from the prior canceled-download environment. No claim of full W3C validation.
+
+## Current release — 2027-01-01.r2: mandatory own-funded tuition and costs
+
+Exact source: `index.html`, SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082` (801,651 bytes; 2,892 physical lines). Previous verified r1 SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`.
+- User expressly approved own funds for all tuition including deposit and all arrival/bank costs. Locked own-only source; removed separate-source planned option; automatic own reserve includes all entered non-tuition expenses and bank upfront, with explicit paid-and-reflected deduction and optional unlisted cost. Historical conflicts archived and flagged for review.
+- Own tuition first across academic years, then living. Eligible investor support never pays tuition or own expenses; proof-of-funds target remains distinct and unchanged for planned deposit. Automatic sizing includes cost reserve, uses bounded iteration and warns if conservative cap used.
+- Added current/by-intake upfront gap, full-program own mandatory gap, combined total including uncovered living; these overlap with academic/proof target gaps and are not additive. Screen, overview, CSV, checklist, guide and PDF use one raw model; no repayment changes.
+- Browser Chromium 158.0.8127.0 / Playwright isolated Linux; frozen test date 2026-12-28. **198 automated assertions passed, 0 failed.** [Evidence](../tests/latest_results.json), [runner](../tests/regression.py). Verified independent cost/target/shortfall oracles, paid-before/after, insufficient/ample own funds, all product auto paths, legacy review, mobile cost view, responsive themes, restored profile and exports. Prior unaffected model domains compared directly. Prior PDF/CSV changed intentionally; new own-fund amounts verified in downloaded files. Vendor jsPDF, FX, theme CSS, display adapter, calculator, mobile and remote API code unchanged; only JS00, JS01, JS03 blank defaults and JS09 report changed.
+
+| Actual downloaded output | Bytes | Status |
+|---|---:|---|
+| checklist.pdf | 45,629 | Saved and parsed |
+| guide.pdf | 48,622 | Saved and parsed |
+| both.pdf | 91,467 | Saved and parsed |
+| assessment.csv | 11,113 | Saved and parsed |
+| student.json | 3,158 | Saved and parsed |
+| master.json | 3,744 | Saved and parsed |
+
+PDF checklist/guide/both have 3/3/6 A4 pages for the synthetic fixture; all parsed and own-fund problem amounts present. Browser print invoked and Chromium print PDF parsed separately. Mobile own-fund budget visually inspected; no whole-page overflow detected in 6 viewport × 3 theme checks. Physical phones, Safari, OS download policies and live student-profile GitHub sync remain untested; synthetic local/mock only. Bank/immigration inputs are planning assumptions, not externally verified rates or requirements. Legacy users should review and reconcile already-paid values before relying on updated calculations.

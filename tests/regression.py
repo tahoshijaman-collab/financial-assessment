@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test the single-file StudyPermit app with synthetic records; remote APIs are mocked.
 Usage: python tests/regression.py --app index.html --browser /path/to/chromium
-Optional: --baseline verified_prior.html --out qa_results (never commit exports).
+Optional: --baseline verified_prior.html (compare unaffected model domains) --out qa_results (never commit exports).
 Requires playwright and PyMuPDF. Use playwright install chromium or an installed browser.
 """
 import argparse, base64, csv, functools, hashlib, http.server, json, math, re, shutil, tempfile, threading, urllib.parse
@@ -24,7 +24,7 @@ def check(name,condition,detail=None):
     checks.append(record)
     if not condition:print('FAIL',name,detail,flush=True)
 def near(a,b):return isinstance(a,(int,float)) and math.isclose(a,b,abs_tol=.01,rel_tol=0)
-FIXTURE="""()=>{let d=collectAssessment();d.fields={...d.fields,studentName:'Test Subject',institution:'University of Manitoba',program:'Civil Engineering',duration:'4',tuitionMode:'same',annualTuition:'27000',scholarshipMode:'yes',scholarship:'1000',living:'23448',intake:'2027-09',classStart:'2027-09-01',fundingMethod:'B',fx:'86.991',fxOrigin:'manual',loanMode:'manual',investorStructure:'both',fdrAmount:'3000000',savAmount:'2000000',invFdrStart:'2026-12-01',invSavStart:'2026-12-01',fdrMonths:'9',savMonths:'9',fdrMarginPct:'10',fdrChargePct:'2',fdrProfitPct:'8.5',fdrProfitBasis:'gross',fdrTaxPct:'10',agreement:true,investorAccess:'byIntake',savAccess:'byIntake',investorReceived:false,savReceived:false,sponsorCount:'1',parent1:'Father',parentName1:'Test Father',depositSource:'own',depositStatus:'plannedOwn',tuitionPaid:'10000',arrivalReserveBDT:'0',familyExpenseAnnual:'1000000',familyPeriod:'1',taxOverride:'0',wkWage:'16.4',wkCD:'3',wkCM:'7',wkHD:'8',wkHM:'5'};d.sponsorData=[{accounts:[{id:'test-account',type:'Savings Account',amount:2700000,start:'2026-12-27',age:0,unit:'months'}]}];d.incomeItems=[];d.docStatus={};applyAssessment(d)}"""
+FIXTURE="""()=>{let d=collectAssessment();d.fields={...d.fields,studentName:'Test Subject',institution:'University of Manitoba',program:'Civil Engineering',duration:'4',tuitionMode:'same',annualTuition:'27000',scholarshipMode:'yes',scholarship:'1000',living:'23448',intake:'2027-09',classStart:'2027-09-01',fundingMethod:'B',fx:'86.991',fxOrigin:'manual',loanMode:'manual',investorStructure:'both',fdrAmount:'3000000',savAmount:'2000000',invFdrStart:'2026-12-01',invSavStart:'2026-12-01',fdrMonths:'9',savMonths:'9',fdrMarginPct:'10',fdrChargePct:'2',fdrProfitPct:'8.5',fdrProfitBasis:'gross',fdrTaxPct:'10',agreement:true,investorAccess:'byIntake',savAccess:'byIntake',investorReceived:false,savReceived:false,sponsorCount:'1',parent1:'Father',parentName1:'Test Father',depositSource:'own',depositStatus:'plannedOwn',tuitionPaid:'10000',arrivalReserveBDT:'0',arrivalAlreadyPaidBDT:'0',otherExtraCostBDT:'0',ownPolicyLegacy:'',arrivalBudgetConfirmed:false,familyExpenseAnnual:'1000000',familyPeriod:'1',taxOverride:'0',wkWage:'16.4',wkCD:'3',wkCM:'7',wkHD:'8',wkHM:'5'};d.sponsorData=[{accounts:[{id:'test-account',type:'Savings Account',amount:2700000,start:'2026-12-27',age:0,unit:'months'}]}];d.incomeItems=[];d.docStatus={};applyAssessment(d)}"""
 def prepare(pg):
     pg.evaluate(FIXTURE);pg.wait_for_timeout(160)
 def model(pg):return pg.evaluate('window.__calculation')
@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory() as temp:
             pg.goto(url+path,wait_until='load')
             return pg
         p=page();prepare(p);c=model(p)
-        numeric={'totalT':107000,'totalCost':200792,'targetCAD':99896,'target':8690052.936,'ownForTarget':2700000,'currentInvestor':0,'investorForTarget':5000000,'investorListed':5000000,'targetGap':990052.936,'currentGap':5990052.936,'currentDeposit':0,'own':1830090}
+        numeric={'totalT':107000,'totalCost':200792,'targetCAD':99896,'target':8690052.936,'ownForTarget':2062557.115,'currentInvestor':0,'investorForTarget':5000000,'investorListed':5000000,'targetGap':1627495.821,'currentGap':6627495.821,'currentDeposit':0,'own':1192647.115,'otherCostTotal':637442.885,'bankUpfront':501000,'arrivalReserve':637442.885,'ownMandatoryNeed':9945479.885,'ownMandatoryGap':7245479.885,'ownUpfrontGap':0,'ownUpfrontGapNow':0}
         for key,val in numeric.items():check('Fixture '+key,near(c.get(key),val),{'actual':c.get(key),'expected':val})
         check('Fixture tuition array',c['tuition']==[26000,27000,27000,27000])
         check('Class/cutoff/visa opening dates',c['classStart']=='2027-09-01' and c['cutoff']=='2027-06-28' and c['visa']=='2027-07-18' and c['latestOpening']=='2026-12-30')
@@ -95,20 +95,66 @@ with tempfile.TemporaryDirectory() as temp:
         baseline=raw(p)
         if args.baseline:
             old=page('baseline.html');prepare(old)
-            check('Raw model, rendered data and serialized assessment identical to verified baseline',raw(old)==baseline)
+            prev=raw(old)['c']
+            unaffected=['method','years','tuition','award','living','fx','totalT','totalCost','targetCAD','target','investorListed','plannedGross','receivedGross','currentDeposit','plannedDeposit','fundingParts','G','tax','family','classStart','cutoff','visa','latestOpening','fundDates']
+            check('Unchanged financial domains match prior version',all(prev[k]==baseline['c'][k] for k in unaffected),[k for k in unaffected if prev[k]!=baseline['c'][k]])
         # Product branches, deposit timing, auto, gate and work independence.
         field(p,'investorStructure','savings')
         check('Savings only: FDR hidden and disabled',p.locator('#fdrSupportPanel').is_hidden() and p.locator('#fdrAmount').is_disabled() and model(p)['investorListed']==2000000)
         field(p,'investorStructure','fdr');check('FDR only: Savings hidden and disabled',p.locator('#savingsSupportPanel').is_hidden() and p.locator('#savAmount').is_disabled() and model(p)['investorListed']==3000000)
         field(p,'investorStructure','both');field(p,'loanMode','auto')
-        check('Auto Both fills gap and retains Savings share',model(p)['investorListed']==5990053 and float(p.locator('#fdrAmount').input_value())==3990053)
+        auto=model(p);expected=math.ceil((8690052.936-2700000+136442.885+201000-200000)/.9)
+        check('Auto Both fills cost-adjusted proof gap and retains Savings share',near(auto['investorListed'],expected) and near(float(p.locator('#fdrAmount').input_value()),expected-2000000) and near(auto['targetGap'],0),{'actual':auto['investorListed'],'expected':expected})
         prepare(p);field(p,'fundingMethod','A');check('Method A independent target',near(model(p)['targetCAD'],130448))
-        prepare(p);field(p,'depositStatus','paid');check('Paid reduces target once',near(model(p)['targetCAD'],89896) and near(model(p)['ownForTarget'],2700000))
-        prepare(p);field(p,'depositStatus','paidBefore');check('PaidBefore own balance once',near(model(p)['ownForTarget'],1830090))
+        prepare(p);field(p,'depositStatus','paid');check('Paid reduces target once',near(model(p)['targetCAD'],89896) and near(model(p)['ownForTarget'],2062557.115))
+        prepare(p);field(p,'depositStatus','paidBefore');check('PaidBefore own balance once',near(model(p)['ownForTarget'],1192647.115))
+        # Approved own-fund policy: one independent oracle per scenario.
+        prepare(p);own=model(p)
+        check('No investor money funds tuition despite accessible investor',near(own['remT']*own['fx'],107000*86.991-(2700000-637442.885)))
+        check('Living-only support consumes investor up to living need',near(own['remL']*own['fx'],4*23448*86.991-5000000))
+        check('Total extra funding includes own costs and remaining living exactly once',near(own['totalExtraFunding'],own['ownMandatoryGap']+own['remL']*own['fx']))
+        check('Deposit source fixed to own in UI',p.locator('#depositSource').is_disabled() and p.locator('#depositSource').input_value()=='own' and p.locator('#depositSource option').count()==1)
+        check('Cost reserve derived and not editable',p.locator('#arrivalReserveBDT').evaluate('e=>e.readOnly') and near(float(p.locator('#arrivalReserveBDT').input_value()),own['arrivalReserve']))
+        field(p,'fundingMethod','A');a=model(p)
+        check('A/B affect proof target but not manual own-only spending',all(near(a[k],own[k]) for k in ['ownMandatoryGap','remT','remL','totalExtraFunding']))
+        prepare(p);field(p,'otherExtraCostBDT','25000');field(p,'arrivalAlreadyPaidBDT','100000');c=model(p)
+        check('Extra unlisted cost and reflected paid cost applied once',near(c['otherCostTotal'],662442.885) and near(c['arrivalReserve'],562442.885) and near(c['ownMandatoryGap'],7170479.885))
+        field(p,'arrivalAlreadyPaidBDT','99999999');c=model(p)
+        check('Paid other cost capped at total with warning',near(c['arrivalReserve'],0) and near(c['paidOther'],c['otherCostTotal']) and any('exceed' in w for w in c['warnings']))
+        prepare(p);field(p,'tuitionPaid','12000');c=model(p)
+        check('Increasing planned deposit does not reduce proof target or change full own requirement',near(c['target'],8690052.936) and near(c['ownMandatoryGap'],7245479.885) and near(c['ownUpfrontNeed'],637442.885+12000*86.991))
+        prepare(p);field(p,'depositStatus','paidBefore');paid_before=model(p)
+        check('Paid-before actual deposit deducted once from target and balance',near(paid_before['ownMandatoryGap'],7245479.885) and near(paid_before['ownDepositReserve'],869910))
+        field(p,'depositStatus','paid');paid_after=model(p)
+        check('Paid-after does not reserve tuition deposit twice',near(paid_after['ownMandatoryGap'],7245479.885-869910) and near(paid_after['ownDepositReserve'],0))
+        prepare(p);p.evaluate("()=>{sponsorData[0].accounts[0].amount=200000;calculate()}");c=model(p)
+        check('Insufficient own funds reports exact upfront gap',near(c['ownUpfrontGap'],637442.885+869910-200000) and near(c['ownUpfrontGapNow'],c['ownUpfrontGap']))
+        check('Insufficient own funds leaves unfunded planned deposit in tuition',near(c['deposit'],0) and near(c['remT'],107000))
+        check('Own extra funding includes uncovered other costs without adding tuition twice',near(c['ownMandatoryGap'],9945479.885-200000) and near(c['totalExtraFunding'],c['remT']*c['fx']+c['remL']*c['fx']+c['ownOtherGap']))
+        check('Report readiness remains false for unfunded upfront amount',not p.evaluate('window.buildReportData().planningReady'))
+        prepare(p);p.evaluate("()=>{sponsorData[0].accounts[0].amount=100000;calculate()}");field(p,'depositStatus','paidBefore');c=model(p)
+        check('Historical paid-before insufficient balance flagged through exact mandatory gap',near(c['ownMandatoryGap'],9945479.885-100000) and near(c['ownMandatoryGap'],c['remT']*c['fx']+c['ownOtherGap']))
+        prepare(p);p.evaluate("()=>{sponsorData[0].accounts[0].amount=11000000;calculate()}");c=model(p)
+        check('Sufficient own funds pay all tuition and costs before living',near(c['ownMandatoryGap'],0) and near(c['remT'],0) and c['own']>0)
+        prepare(p);field(p,'fdrChargePct','15');c=model(p)
+        check('FDR charge above margin counted once; net refundable amount zero',near(c['bankUpfront'],450000+201000) and near(c['fundingParts'][0]['netFdrDeposit'],0))
+        prepare(p);field(p,'investorStructure','savings');field(p,'loanMode','auto');c=model(p)
+        check('Savings-only auto accounts for its own charges',near(c['targetGap'],0) and c['investorListed']>5990053 and not c['autoSizingConservative'])
+        prepare(p);field(p,'investorStructure','fdr');field(p,'loanMode','auto');c=model(p)
+        exp=math.ceil((8690052.936-2700000+136442.885)/.9)
+        check('FDR-only auto accounts for its own margin',near(c['investorListed'],exp) and near(c['targetGap'],0))
+        prepare(p);field(p,'annualTuition','60000');p.evaluate("()=>{sponsorData[0].accounts[0].amount=5400000;calculate()}");field(p,'investorStructure','savings');field(p,'loanMode','auto');c=model(p)
+        check('Auto sizing discontinuity is bounded and visibly conservative',c['autoSizingConservative'] and c['investorListed']<=math.ceil(c['target']) and any('conservative capped' in w for w in c['warnings']))
+        check('Invalid savings auto principal never counted as eligible or charges',c['investorListed']>10000000 and c['investorForTarget']==0 and near(c['bankUpfront'],0))
         prepare(p);field(p,'agreement',False);check('Unsigned investor excluded',model(p)['investorForTarget']==0)
         prepare(p);field(p,'investorReceived',True);check('Receipt per product independently counted',model(p)['currentInvestor']==3000000)
         prepare(p);field(p,'wkWage','21');check('Student work does not change sponsor target or need',model(p)['target']==baseline['c']['target'] and model(p)['needYear']==baseline['c']['needYear'])
         prepare(p);field(p,'fx','0');check('Invalid FX uses explicit fallback',model(p)['fx']>0)
+        prepare(p);p.evaluate("""()=>{const d=collectAssessment();delete d.fields.arrivalAlreadyPaidBDT;delete d.fields.otherExtraCostBDT;delete d.fields.ownPolicyLegacy;d.fields.depositSource='support';d.fields.depositStatus='paid';d.fields.arrivalReserveBDT='300000';d.fields.arrivalBudgetConfirmed=true;applyAssessment(d)}""")
+        c=model(p)
+        check('Legacy investor paid deposit requires review; never silently recognized as own paid',p.locator('#depositStatus').input_value()=='unknown' and c['currentDeposit']==0 and not p.locator('#arrivalBudgetConfirmed').is_checked() and 'support' in p.locator('#ownPolicyLegacy').input_value())
+        check('Legacy manual reserve not duplicated and visibly flagged',near(c['arrivalReserve'],637442.885) and any('Older profile' in w for w in c['warnings']))
+        prepare(p)
         prepare(p)
         for width in (320,390,760,1024,1280,1440):
             p.set_viewport_size({'width':width,'height':920});p.wait_for_timeout(160)
@@ -137,6 +183,10 @@ with tempfile.TemporaryDirectory() as temp:
         p.locator('#uxHelpDialog button').click();check('Mobile help closes',p.locator('#uxHelpDialog').is_hidden())
         check('Mobile keeps FDR and Savings values',raw(p)==baseline)
         p.screenshot(path=args.out/'mobile.png')
+        p.locator('#mTop .m-title').click()
+        p.locator('#mHome [data-m-page=cost]').click()
+        check('Mobile arrival section shows own budget',p.locator('#ownFundingPlan').is_visible() and '72,45,480' in p.locator('#ownFundingPlan').inner_text())
+        p.locator('#ownFundingPlan').scroll_into_view_if_needed();p.screenshot(path=args.out/'mobile-own-funding.png')
         p.set_viewport_size({'width':1280,'height':940});p.wait_for_timeout(160)
         check('Desktop restores form after mobile navigation',p.locator('#section01').is_visible())
         # Real file download + parse on all three PDF modes, CSV, JSON exports.
@@ -146,22 +196,24 @@ with tempfile.TemporaryDirectory() as temp:
                 tx=' '.join(page.get_text() for page in doc)
                 check('PDF '+mode+' opens with student + pages',doc.page_count>0 and 'Test Subject' in tx,{'pages':doc.page_count})
                 check('PDF '+mode+' A4 pages',all(abs(page.rect.width-595.28)<2 and abs(page.rect.height-841.89)<2 for page in doc))
+                check('PDF '+mode+' contains new own funding requirements', 'Additional own funds' in tx and '72,45,480' in tx)
                 for i,page_ in enumerate(doc):
                     pix=page_.get_pixmap(matrix=fitz.Matrix(1,1));pix.save(args.out/f'{mode}-{i+1}.png')
             check('PDF notification truthful',get_notice(p,'export','Download requested'))
             if args.baseline:
                 oldpath=downloadable(old,'[data-report-pdf="'+mode+'"]','baseline-'+mode+'.pdf')
                 with fitz.open(path) as n,fitz.open(oldpath) as o:
-                    check('PDF '+mode+' unchanged text and rendered pixels vs baseline',len(n)==len(o) and all(x.get_text()==y.get_text() and x.get_pixmap().samples==y.get_pixmap().samples for x,y in zip(n,o)))
+                    check('PDF '+mode+' correctly changed from prior policy',any('Additional own funds' in x.get_text() for x in n) and not any('Additional own funds' in x.get_text() for x in o))
         path=downloadable(p,'#csvBtn','assessment.csv')
         with path.open(encoding='utf-8-sig',newline='') as f:rows=list(csv.reader(f))
         check('CSV parses and contains fixture/product records',len(rows)>40 and any('Test Subject' in row for row in rows) and 'Savings' in path.read_text() and 'FDR' in path.read_text())
+        check('CSV own funding gap uses same value as model',any(row[0]=='ownMandatoryGapBDT' and '72,45,480' in row[1] for row in rows))
         check('CSV notification truthful',get_notice(p,'export','Download requested'))
         p.evaluate("()=>{window.savedObjectUrl=URL.createObjectURL; URL.createObjectURL=()=>{throw Error('mock download generation failure')};return true}")
         p.locator('#csvBtn').click();check('CSV generation failure notification',get_notice(p,'export','Export failed'))
         p.evaluate("()=>{URL.createObjectURL=window.savedObjectUrl;return true}")
         if args.baseline:
-            oldpath=downloadable(old,'#csvBtn','baseline.csv');check('CSV bytes identical to baseline',path.read_bytes()==oldpath.read_bytes())
+            oldpath=downloadable(old,'#csvBtn','baseline.csv');check('CSV updated with approved own-fund fields',path.read_bytes()!=oldpath.read_bytes() and any(row[0]=='ownMandatoryGapBDT' and '72,45,480' in row[1] for row in rows))
         p.emulate_media(media='print')
         check('Help and notifications hidden in print',p.locator('.ux-info').first.is_hidden() and p.locator('#uxNotices').is_hidden())
         p.emulate_media(media='screen')
@@ -172,11 +224,13 @@ with tempfile.TemporaryDirectory() as temp:
         p.pdf(path=args.out/'browser-print.pdf',format='A4',print_background=True)
         with fitz.open(args.out/'browser-print.pdf') as doc:
             check('Chromium browser-print PDF opens with student data',len(doc)>0 and 'Test Subject' in ''.join(pg.get_text() for pg in doc),{'pages':len(doc)})
-        # Save locally, profile switching and JSON round-trip.
+        # Save locally, profile switching and JSON round-trip with nonzero new fields.
+        field(p,'arrivalAlreadyPaidBDT','20000');field(p,'otherExtraCostBDT','50000');policy_before=model(p)
         save_dialog(p);check('Local save explicitly distinguished from GitHub',get_notice(p,'save','Saved on this device'))
         local=p.evaluate("JSON.parse(localStorage.getItem('study_permit_students_trial_v1'))")
         check('Saved local synthetic profile fields',local['profiles'][local['current']]['data']['fields']['studentName']=='Test Subject')
         p.reload(wait_until='load');check('Local profile survives same-origin reload',p.locator('#studentName').input_value()=='Test Subject')
+        check('Own policy inputs and computed reserve survive same-origin reload',p.locator('#arrivalAlreadyPaidBDT').input_value()=='20000' and p.locator('#otherExtraCostBDT').input_value()=='50000' and near(model(p)['ownMandatoryGap'],policy_before['ownMandatoryGap']))
         p.locator('.side-nav a[href="#settingsPage"]').click()
         def export_json(master):
             p.locator('[data-a=export]').click()
@@ -185,17 +239,20 @@ with tempfile.TemporaryDirectory() as temp:
             return downloadable(p,'#pickDialog [data-ok]','master.json' if master else 'student.json')
         student=json.loads(export_json(False).read_text());master_path=export_json(True);master=json.loads(master_path.read_text())
         check('Single JSON roundtrip schema',student['id']=='test-subject' and student['data']['format']=='TausifStudyPermitAssessment')
+        check('Single JSON stores new own-input values and derived reserve',student['data']['fields']['arrivalAlreadyPaidBDT']=='20000' and student['data']['fields']['otherExtraCostBDT']=='50000' and near(float(student['data']['fields']['arrivalReserveBDT']),policy_before['arrivalReserve']))
         check('Master JSON complete and excludes token',master['format']=='StudyPermitMaster' and any(x['name']=='Test Subject' for x in master['students']) and 'token' not in json.dumps(master).lower())
         # Import into clean browser with no remote configuration.
         restore=page();restore.locator('.side-nav a[href="#settingsPage"]').click()
         restore.locator('[data-k=masterFile]').set_input_files(master_path);restore.locator('#pickDialog [data-ok]').click()
         check('Master restore recreates named profile and amount',restore.locator('#studentName').input_value()=='Test Subject' and restore.locator('#annualTuition').input_value()=='27000')
+        check('Master restore recomputes own-funding gap from saved inputs',near(model(restore)['ownMandatoryGap'],policy_before['ownMandatoryGap']) and restore.locator('#arrivalAlreadyPaidBDT').input_value()=='20000')
         restore.reload();check('Restored profile persists reload',restore.locator('#studentName').input_value()=='Test Subject')
         restore.locator('.side-nav a[href="#section01"]').click()
         restore.locator('input[data-k=name]').fill('Second Synthetic')
         restore.locator('input[data-k=dup]').check()
         restore.locator('[data-a=add]').click()
         check('Duplicate profile has distinct name and preserved tuition',restore.locator('#studentName').input_value()=='Second Synthetic' and restore.locator('#annualTuition').input_value()=='27000')
+        check('Duplicate preserves own cost inputs',restore.locator('#arrivalAlreadyPaidBDT').input_value()=='20000' and restore.locator('#otherExtraCostBDT').input_value()=='50000')
         field(restore,'annualTuition','31000')
         restore.locator('[data-k=pick]').select_option('test-subject')
         check('Original profile isolated after duplicate edited',restore.locator('#annualTuition').input_value()=='27000')

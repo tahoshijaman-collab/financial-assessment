@@ -1,6 +1,6 @@
 # AI Editing Protocol — controlled, minimal changes
 
-Applies to `index.html`, baseline SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
+Applies to `index.html`, baseline SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
 
 ## 1. Before coding
 
@@ -66,3 +66,5 @@ Animation: the approved UX-01 implementation is screen-only CSS with 150–180 m
 Popup notes: approved read-only field guidance uses a native accessible dialog, keyboard/touch focus return, explicit close and existing inline mandatory warnings. Do not move native labels into wrappers because amount-in-words depends on direct labels. Student-specific private notes require an approved data model, access/retention policy and explicit decision about JSON/GitHub/PDF sharing; private notes must not appear in student-facing PDFs by default.
 
 Current operational UX: Save can retain a local profile when GitHub is not configured; UI must explicitly distinguish local/remote and partial remote master failure. JSON/CSV/PDF notifications report generation/download request, never assume user OS saved. Preserve unreadable storage before recovery.
+
+Approved r2 financial boundary: own funds must pay every tuition/deposit/arrival/bank cost; investor support may satisfy proof sizing and eligible living costs only. Use FN-OWN-01 + I-53–I-57 for edits. Treat manual historical reserve and separate source as retired; review old profile payment status and preserve archived data. No unapproved financial rate or repayment change.

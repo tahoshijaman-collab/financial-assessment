@@ -1,6 +1,6 @@
 # Data Management and Security — storage, recovery and safe testing
 
-Source: `index.html` · SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`.
+Source: `index.html` · SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`.
 
 This is a description of implemented storage behavior plus recommended safeguards. It is not a security certification, legal compliance audit or evidence of encrypted storage. Student and sponsor financial information is sensitive. Treat JSON, CSV, PDF and screenshots as confidential.
 
@@ -67,3 +67,6 @@ Import only trusted backups after verifying format/version and file contents. Ba
 6. After recovery, recheck actual downloaded JSON/PDF/CSV and record a verified backup; restore only matching code/data-compatible versions.
 
 See [AI Editing Protocol](AI_Editing_Protocol.md) and [Regression Test Cases](Regression_Test_Cases.md) for mandatory change and verification gates.
+
+### r2 own-fund profile migration
+Assessment version 1 remains readable. Added fields `otherExtraCostBDT`, `arrivalAlreadyPaidBDT`, `ownPolicyLegacy`; `depositSource` fixed own, `arrivalReserveBDT` recomputed (not an independently entered expense). For old backups without new fields, clear prior budget confirmation, archive conflicting investor/separate source and manual reserve, switch previously investor-paid status to unknown for conservative assessment. Reconcile against actual own bank balances/payment records; legacy source/status/reserve remain archived in the profile. New blank profile resets additions; duplicate preserves selected data. User-owned exports stay private.
