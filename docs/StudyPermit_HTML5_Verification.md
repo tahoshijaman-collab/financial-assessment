@@ -1,6 +1,6 @@
 # StudyPermit HTML5 — Verification and historical evidence
 
-Current source: index.html. SHA-256: 252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082
+Current source: index.html. SHA-256: FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4
 Prior approved Graphite & Copper source: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
 Prior neutral-highlight revision: 6FB998B398D5C25AB13197051151BC0F385D358F0C472C2AE0DD257A9B6DDF45
 Previous HTML5 revision (historical evidence below): 61C12013065C66EF053BF3C5D787E3F06896E032492B45531DCB23C0C06C2A7C
@@ -215,13 +215,13 @@ Identical fixture and frozen date; actual generated blob bytes inspected, PDF te
 
 PDF checklist/guide/both open successfully (2/3/5 A4 pages for this synthetic fixture); extracted text and rendered page pixels exactly equal the preceding baseline. CSV bytes exactly match. JSON single/master parse and restore. Chromium browser-print PDF and print selector tested separately. Actual user-device browser/OS download, physical Android/iPhone/Safari, and real GitHub student snapshots were not tested; mock API used only (no student-profile writes). This verification is distinct from the prior canceled-download environment. No claim of full W3C validation.
 
-## Current release — 2027-01-01.r2: mandatory own-funded tuition and costs
+## Historical release — 2027-01-01.r2: mandatory own-funded tuition and costs
 
 Exact source: `index.html`, SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082` (801,651 bytes; 2,892 physical lines). Previous verified r1 SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`.
 - User expressly approved own funds for all tuition including deposit and all arrival/bank costs. Locked own-only source; removed separate-source planned option; automatic own reserve includes all entered non-tuition expenses and bank upfront, with explicit paid-and-reflected deduction and optional unlisted cost. Historical conflicts archived and flagged for review.
 - Own tuition first across academic years, then living. Eligible investor support never pays tuition or own expenses; proof-of-funds target remains distinct and unchanged for planned deposit. Automatic sizing includes cost reserve, uses bounded iteration and warns if conservative cap used.
 - Added current/by-intake upfront gap, full-program own mandatory gap, combined total including uncovered living; these overlap with academic/proof target gaps and are not additive. Screen, overview, CSV, checklist, guide and PDF use one raw model; no repayment changes.
-- Browser Chromium 158.0.8127.0 / Playwright isolated Linux; frozen test date 2026-12-28. **198 automated assertions passed, 0 failed.** [Evidence](../tests/latest_results.json), [runner](../tests/regression.py). Verified independent cost/target/shortfall oracles, paid-before/after, insufficient/ample own funds, all product auto paths, legacy review, mobile cost view, responsive themes, restored profile and exports. Prior unaffected model domains compared directly. Prior PDF/CSV changed intentionally; new own-fund amounts verified in downloaded files. Vendor jsPDF, FX, theme CSS, display adapter, calculator, mobile and remote API code unchanged; only JS00, JS01, JS03 blank defaults and JS09 report changed.
+- Browser Chromium 158.0.8127.0 / Playwright isolated Linux; frozen test date 2026-12-28. **198 automated assertions passed, 0 failed.** [r2 evidence](https://github.com/tahoshijaman-collab/financial-assessment/blob/d3816170a3900dfeeb37c62d4bd1578aae55ad09/tests/latest_results.json), [r2 runner](https://github.com/tahoshijaman-collab/financial-assessment/blob/d3816170a3900dfeeb37c62d4bd1578aae55ad09/tests/regression.py). Verified independent cost/target/shortfall oracles, paid-before/after, insufficient/ample own funds, all product auto paths, legacy review, mobile cost view, responsive themes, restored profile and exports. Prior unaffected model domains compared directly. Prior PDF/CSV changed intentionally; new own-fund amounts verified in downloaded files. Vendor jsPDF, FX, theme CSS, display adapter, calculator, mobile and remote API code unchanged; only JS00, JS01, JS03 blank defaults and JS09 report changed.
 
 | Actual downloaded output | Bytes | Status |
 |---|---:|---|
@@ -233,3 +233,24 @@ Exact source: `index.html`, SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9
 | master.json | 3,744 | Saved and parsed |
 
 PDF checklist/guide/both have 3/3/6 A4 pages for the synthetic fixture; all parsed and own-fund problem amounts present. Browser print invoked and Chromium print PDF parsed separately. Mobile own-fund budget visually inspected; no whole-page overflow detected in 6 viewport × 3 theme checks. Physical phones, Safari, OS download policies and live student-profile GitHub sync remain untested; synthetic local/mock only. Bank/immigration inputs are planning assumptions, not externally verified rates or requirements. Legacy users should review and reconcile already-paid values before relying on updated calculations.
+
+## Current release — 2027-01-02.r3: other arrival costs opt-in
+
+Exact source: `index.html`, SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4` (808,018 bytes; 2,916 physical lines). Previous r2 source: `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`.
+
+- User explicitly confirmed own funding of tuition/deposit and mandatory bank upfront. Other arrival expenses are not reserved by default. Checkbox Yes includes them; unchecked requires confirmation that separately arranged for planning readiness. Estimates remain visible regardless of choice. Independent bank-paid and optional-paid amounts, cap/warnings and old-profile aggregate migration prevent double counting.
+- Exact synthetic screenshot oracle: 8,438,188.16 BDT target, 2,300,000 own, FDR only at 10% and no paid bank amount: 6,820,210 BDT bank-only support; 6,971,837 if optional arrival expenses 136,464.975 are selected. Unchecking restores bank-only amount. User/student information was not used in the fixture.
+- Chromium 158.0.8127.0 / Playwright (isolated Linux, frozen 2026-12-28). **222 assertions passed, zero failed**. [Current evidence](../tests/latest_results.json), [runner](../tests/regression.py). Opt-in reproduces r2 raw financial consequences, except new choice metadata. Independent proof and paid reserve checks, legacy migration, mobile width/checkbox, all themes, actual PDF/CSV with both choices, JSON round-trip, save/export and mocked GitHub tested. JS02, JS04–JS08 (including vendor), themes and mobile routing untouched.
+ 
+| Actual downloaded output | Bytes | Status |
+|---|---:|---|
+| checklist.pdf | 47,069 | Saved and parsed |
+| guide.pdf | 51,161 | Saved and parsed |
+| both.pdf | 95,446 | Saved and parsed |
+| assessment.csv | 11,511 | Saved and parsed |
+| guide-separate-costs.pdf | 50,978 | Saved and parsed |
+| assessment-separate-costs.csv | 11,458 | Saved and parsed |
+| student.json | 3,235 | Saved and parsed |
+| master.json | 3,829 | Saved and parsed |
+
+Printed PDF and all three report exports parsed. Physical Android/iPhone/Safari, user OS download policies, actual student-data GitHub sync not tested. Estimated expenses, bank terms, and proof target remain internal planning assumptions. Unconfirmed/later separate expenses are not assumed paid.

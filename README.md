@@ -1,16 +1,16 @@
 # StudyPermit — Documentation entry point
 
-**Documentation release:** 2027-01-01.r2 · Mandatory own-funded tuition and costs  
+**Documentation release:** 2027-01-02.r3 · Optional arrival-expense reservation  
 **Application:** Canadian Study Permit Sponsor Financial Assessment  
 **Authoritative application file:** `index.html` (one self-contained HTML5 application)  
-**Source fingerprint (SHA-256):** `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`  
-**Source size:** 801,651 bytes; 2,892 physical lines. Repository release r2.
+**Source fingerprint (SHA-256):** `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`  
+**Source size:** 808,018 bytes; 2,916 physical lines. Repository release r3.
 
 ## Repository source compatibility — read before editing
 
-The repository entry point `index.html` now matches the documentation SHA-256 above. It supersedes r1 (historical SHA-256 `3EAD152309645C3E9C8417267E3FA134F8A9360E09C53313C0934164BDAB3ED1`) with the approved own-fund-only tuition and expense policy. Every extra expense reserves own funds; show additional own funds for upfront costs and full tuition, independently from the proof target. Investor support is allocated to living only. Previous manual reserves and alternate deposit sources require legacy reconciliation. Previous repository code is retained in Git history. Verify the actual checkout hash before relying on any line number.
+The repository entry point `index.html` now matches the documentation SHA-256 above. It supersedes r2 (historical SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`) with the approved optional-other-expense rule. Tuition and bank upfront use own listed funds; other arrival estimates reduce own funds only when the Yes checkbox in Section 04 is selected. Default unchecked is unconfirmed; confirm the separate arrangement when applicable. Independent bank/other paid amounts and legacy review prevent double counting. Investor allocation remains living only. Previous repository code is retained in Git history. Verify the actual checkout hash before relying on any line number.
 
-Read [AGENTS.md](AGENTS.md) before editing. Use [tests/regression.py](tests/regression.py) for browser regression; [latest results](tests/latest_results.json) record 198 passed, zero failures. Instructions: [tests/README.md](tests/README.md).
+Read [AGENTS.md](AGENTS.md) before editing. Use [tests/regression.py](tests/regression.py) for browser regression; [latest results](tests/latest_results.json) record 222 passed, zero failures. Instructions: [tests/README.md](tests/README.md).
 
 ## Read this first
 
@@ -20,7 +20,7 @@ These nine Markdown files document the current matching application source. They
 |---|---|---|
 | [README.md](README.md) | Start here; release and handoff | Every new AI/developer session |
 | [StudyPermit_HTML5_Code_Architecture_Index.md](docs/StudyPermit_HTML5_Code_Architecture_Index.md) | Exact UI/DOM IDs, script boundaries, functions, listeners, CSS blocks, data contracts | Locate the precise code |
-| [StudyPermit_HTML5_Change_Impact_Index.md](docs/StudyPermit_HTML5_Change_Impact_Index.md) | I-01–I-57 issue router and dependent zones | Decide what to edit vs verify |
+| [StudyPermit_HTML5_Change_Impact_Index.md](docs/StudyPermit_HTML5_Change_Impact_Index.md) | I-01–I-60 issue router and dependent zones | Decide what to edit vs verify |
 | [StudyPermit_HTML5_Verification.md](docs/StudyPermit_HTML5_Verification.md) | Historical test evidence and remaining limitations | Compare previous results |
 | [AI_Editing_Protocol.md](docs/AI_Editing_Protocol.md) | Strict patch boundaries and completion gates | Give this to any AI before editing |
 | [Business_Rules.md](docs/Business_Rules.md) | Financial, timing, UI and report contracts | Any calculation/content change |
@@ -28,7 +28,7 @@ These nine Markdown files document the current matching application source. They
 | [Changelog_and_Version_History.md](docs/Changelog_and_Version_History.md) | Source revisions, fingerprint, rollback, release process | Version or track a change |
 | [Data_Management_and_Security.md](docs/Data_Management_and_Security.md) | Student records, browser/GitHub storage, import/export, privacy | Any profile, data or deployment change |
 
-**Historical evidence:** the verification document preserves earlier Slate Blue & Coral and Graphite & Copper audit entries; the final r2 release entry identifies the currently tested source and exact new fingerprint.
+**Historical evidence:** the verification document preserves earlier Slate Blue & Coral and Graphite & Copper audit entries; the final r3 release entry identifies the currently tested source and exact new fingerprint.
 
 ## Recommended folder layout
 
@@ -48,7 +48,7 @@ Keep student backups outside the code/documents folder in protected storage. Nev
 
 1. Supply the actual HTML and README, editing protocol, architecture index and impact index. Include business rules for numeric changes, data/security for profile changes, regression tests and verification for all release claims.
 2. Verify SHA-256 before relying on line numbers. In PowerShell: `Get-FileHash .\index.html -Algorithm SHA256`. In a POSIX shell: `sha256sum index.html`.
-3. Match the issue to an impact ID (I-01–I-57), then find the precise DOM/function anchor and edit only its owner.
+3. Match the issue to an impact ID (I-01–I-60), then find the precise DOM/function anchor and edit only its owner.
 4. Inspect dependent calculations, views, reports and storage without automatically changing them.
 5. Fix, run scoped and retained-feature tests, review minimal diff, update affected documentation/fingerprint, and return tested source as a new release.
 6. If the source, documentation and user instruction disagree, pause and report the difference. Do not silently normalize business rules. Latest explicit user approval controls the requested change; source reflects implemented behavior; historical verification is evidence only.
@@ -76,6 +76,6 @@ For example, “The Savings-only choice still shows FDR inputs” maps to the ap
 
 ## Release confidence and limits
 
-Current regression executed 198 assertions successfully with zero failures on Chromium 158.0.8127.0. Actual PDF/CSV/JSON downloads saved to the isolated test workspace and parsed. PDF and CSV contents changed intentionally to report the approved own-fund amounts; parsed downloads include exact corresponding figures. Unaffected prior raw financial domains were cross-checked. Live student-profile GitHub testing uses a mock API only; actual user browser and physical Android/iPhone/Safari remain open. Formal W3C validation is not claimed. The executable suite lives in tests/regression.py.
+Current regression executed 222 assertions successfully with zero failures on Chromium 158.0.8127.0. Actual PDF/CSV/JSON downloads saved to the isolated test workspace and parsed. PDF and CSV contents changed intentionally to distinguish estimated other expenses and selected vs mandatory bank reserves; parsed downloads include exact corresponding figures. Unaffected prior raw financial domains were cross-checked. Live student-profile GitHub testing uses a mock API only; actual user browser and physical Android/iPhone/Safari remain open. Formal W3C validation is not claimed. The executable suite lives in tests/regression.py.
 
 All figures are the application's internal planning assumptions. They are not a current official immigration, banking, tax or wage determination. Use authoritative updated information and approval before changing these assumptions.

@@ -24,7 +24,7 @@ def check(name,condition,detail=None):
     checks.append(record)
     if not condition:print('FAIL',name,detail,flush=True)
 def near(a,b):return isinstance(a,(int,float)) and math.isclose(a,b,abs_tol=.01,rel_tol=0)
-FIXTURE="""()=>{let d=collectAssessment();d.fields={...d.fields,studentName:'Test Subject',institution:'University of Manitoba',program:'Civil Engineering',duration:'4',tuitionMode:'same',annualTuition:'27000',scholarshipMode:'yes',scholarship:'1000',living:'23448',intake:'2027-09',classStart:'2027-09-01',fundingMethod:'B',fx:'86.991',fxOrigin:'manual',loanMode:'manual',investorStructure:'both',fdrAmount:'3000000',savAmount:'2000000',invFdrStart:'2026-12-01',invSavStart:'2026-12-01',fdrMonths:'9',savMonths:'9',fdrMarginPct:'10',fdrChargePct:'2',fdrProfitPct:'8.5',fdrProfitBasis:'gross',fdrTaxPct:'10',agreement:true,investorAccess:'byIntake',savAccess:'byIntake',investorReceived:false,savReceived:false,sponsorCount:'1',parent1:'Father',parentName1:'Test Father',depositSource:'own',depositStatus:'plannedOwn',tuitionPaid:'10000',arrivalReserveBDT:'0',arrivalAlreadyPaidBDT:'0',otherExtraCostBDT:'0',ownPolicyLegacy:'',arrivalBudgetConfirmed:false,familyExpenseAnnual:'1000000',familyPeriod:'1',taxOverride:'0',wkWage:'16.4',wkCD:'3',wkCM:'7',wkHD:'8',wkHM:'5'};d.sponsorData=[{accounts:[{id:'test-account',type:'Savings Account',amount:2700000,start:'2026-12-27',age:0,unit:'months'}]}];d.incomeItems=[];d.docStatus={};applyAssessment(d)}"""
+FIXTURE="""()=>{let d=collectAssessment();d.fields={...d.fields,studentName:'Test Subject',institution:'University of Manitoba',program:'Civil Engineering',duration:'4',tuitionMode:'same',annualTuition:'27000',scholarshipMode:'yes',scholarship:'1000',living:'23448',intake:'2027-09',classStart:'2027-09-01',fundingMethod:'B',fx:'86.991',fxOrigin:'manual',loanMode:'manual',investorStructure:'both',fdrAmount:'3000000',savAmount:'2000000',invFdrStart:'2026-12-01',invSavStart:'2026-12-01',fdrMonths:'9',savMonths:'9',fdrMarginPct:'10',fdrChargePct:'2',fdrProfitPct:'8.5',fdrProfitBasis:'gross',fdrTaxPct:'10',agreement:true,investorAccess:'byIntake',savAccess:'byIntake',investorReceived:false,savReceived:false,sponsorCount:'1',parent1:'Father',parentName1:'Test Father',depositSource:'own',depositStatus:'plannedOwn',tuitionPaid:'10000',arrivalReserveBDT:'0',arrivalAlreadyPaidBDT:'0',bankAlreadyPaidBDT:'0',otherExtraCostBDT:'0',ownPolicyLegacy:'',includeOtherArrivalCosts:true,arrivalBudgetConfirmed:false,familyExpenseAnnual:'1000000',familyPeriod:'1',taxOverride:'0',wkWage:'16.4',wkCD:'3',wkCM:'7',wkHD:'8',wkHM:'5'};d.sponsorData=[{accounts:[{id:'test-account',type:'Savings Account',amount:2700000,start:'2026-12-27',age:0,unit:'months'}]}];d.incomeItems=[];d.docStatus={};applyAssessment(d)}"""
 def prepare(pg):
     pg.evaluate(FIXTURE);pg.wait_for_timeout(160)
 def model(pg):return pg.evaluate('window.__calculation')
@@ -86,7 +86,9 @@ with tempfile.TemporaryDirectory() as temp:
             pg.on('pageerror',lambda e:errors.append(str(e)))
             pg.goto(url+path,wait_until='load')
             return pg
-        p=page();prepare(p);c=model(p)
+        p=page()
+        check('New assessment defaults optional expenses unchecked',not p.locator('#includeOtherArrivalCosts').is_checked() and model(p)['selectedOtherReserve']==0 and p.locator('#arrivalPaidOtherWrap').is_hidden())
+        prepare(p);c=model(p)
         numeric={'totalT':107000,'totalCost':200792,'targetCAD':99896,'target':8690052.936,'ownForTarget':2062557.115,'currentInvestor':0,'investorForTarget':5000000,'investorListed':5000000,'targetGap':1627495.821,'currentGap':6627495.821,'currentDeposit':0,'own':1192647.115,'otherCostTotal':637442.885,'bankUpfront':501000,'arrivalReserve':637442.885,'ownMandatoryNeed':9945479.885,'ownMandatoryGap':7245479.885,'ownUpfrontGap':0,'ownUpfrontGapNow':0}
         for key,val in numeric.items():check('Fixture '+key,near(c.get(key),val),{'actual':c.get(key),'expected':val})
         check('Fixture tuition array',c['tuition']==[26000,27000,27000,27000])
@@ -98,6 +100,8 @@ with tempfile.TemporaryDirectory() as temp:
             prev=raw(old)['c']
             unaffected=['method','years','tuition','award','living','fx','totalT','totalCost','targetCAD','target','investorListed','plannedGross','receivedGross','currentDeposit','plannedDeposit','fundingParts','G','tax','family','classStart','cutoff','visa','latestOpening','fundDates']
             check('Unchanged financial domains match prior version',all(prev[k]==baseline['c'][k] for k in unaffected),[k for k in unaffected if prev[k]!=baseline['c'][k]])
+            # Explicitly opted-in case reproduces former reserve (new default does not).
+            check('Opt-in reproduces r2 reserve and funding consequences',all(near(prev[k],baseline['c'][k]) for k in ['arrivalReserve','ownForTarget','ownMandatoryGap','remT','remL','totalExtraFunding','arrivalTotal']))
         # Product branches, deposit timing, auto, gate and work independence.
         field(p,'investorStructure','savings')
         check('Savings only: FDR hidden and disabled',p.locator('#fdrSupportPanel').is_hidden() and p.locator('#fdrAmount').is_disabled() and model(p)['investorListed']==2000000)
@@ -120,7 +124,31 @@ with tempfile.TemporaryDirectory() as temp:
         prepare(p);field(p,'otherExtraCostBDT','25000');field(p,'arrivalAlreadyPaidBDT','100000');c=model(p)
         check('Extra unlisted cost and reflected paid cost applied once',near(c['otherCostTotal'],662442.885) and near(c['arrivalReserve'],562442.885) and near(c['ownMandatoryGap'],7170479.885))
         field(p,'arrivalAlreadyPaidBDT','99999999');c=model(p)
-        check('Paid other cost capped at total with warning',near(c['arrivalReserve'],0) and near(c['paidOther'],c['otherCostTotal']) and any('exceed' in w for w in c['warnings']))
+        check('Paid other cost capped at optional estimate without erasing bank reserve',near(c['arrivalReserve'],501000) and near(c['paidOptionalOther'],c['otherArrivalEstimated']) and any('exceed' in w for w in c['warnings']))
+        # New policy: default no reserve, explicit opt-in, separate bank-paid reconciliation.
+        prepare(p);field(p,'includeOtherArrivalCosts',False);c=model(p)
+        check('Unselected other costs remain an estimate only',near(c['otherArrivalEstimated'],136442.885) and near(c['selectedOtherReserve'],0) and near(c['arrivalReserve'],501000) and near(c['arrivalTotal'],1507352.885))
+        check('Unselected option reduces own mandatory gap exactly by other cost estimate',near(c['ownMandatoryGap'],7109037) and near(c['ownForTarget'],2199000))
+        check('Unselected but unconfirmed source is visibly conditional',not c['ownBudgetConfirmed'] and 'Not confirmed' in c['otherArrivalFunding'] and any('excluded until' in w for w in c['warnings']))
+        field(p,'arrivalBudgetConfirmed',True);c=model(p)
+        check('Unchecked plus reconciliation confirms separate arrangements',c['ownBudgetConfirmed'] and 'Separately arranged' in c['otherArrivalFunding'] and near(c['arrivalReserve'],501000))
+        field(p,'includeOtherArrivalCosts',True);c=model(p)
+        check('Changing funding choice invalidates prior confirmation and includes expenses',not c['ownBudgetConfirmed'] and near(c['selectedOtherReserve'],136442.885) and near(c['arrivalReserve'],637442.885))
+        field(p,'arrivalAlreadyPaidBDT','100000');field(p,'bankAlreadyPaidBDT','50000');c=model(p)
+        check('Independent paid bank and optional expense amounts deducted once',near(c['bankReserve'],451000) and near(c['selectedOtherReserve'],36442.885) and near(c['arrivalReserve'],487442.885))
+        field(p,'includeOtherArrivalCosts',False);c=model(p)
+        check('Unselected stored optional paid amount cannot reduce mandatory bank costs',near(c['bankReserve'],451000) and near(c['selectedOtherReserve'],0) and c['paidOptionalOther']==0 and p.locator('#arrivalAlreadyPaidBDT').is_disabled())
+        field(p,'bankAlreadyPaidBDT','999999999');c=model(p)
+        check('Bank paid input capped independently with warning',near(c['bankReserve'],0) and near(c['paidBank'],501000) and any('bank amount exceeds' in w for w in c['warnings']))
+        # Exact user screenshot case, synthetic profile only: same tuition and FX, no private profile data.
+        prepare(p);field(p,'annualTuition','25000');field(p,'scholarshipMode','no');field(p,'tuitionPaid','0');field(p,'fx','87.085');field(p,'investorStructure','fdr');p.evaluate("()=>{sponsorData[0].accounts[0].amount=2300000;calculate()}");field(p,'includeOtherArrivalCosts',False);field(p,'loanMode','auto')
+        c=model(p)
+        check('Screenshot case: target 84,38,188.16 and default FDR-only support 68,20,210',near(c['target'],8438188.16) and c['investorListed']==6820210 and near(c['bankReserve'],682021) and near(c['selectedOtherReserve'],0))
+        field(p,'includeOtherArrivalCosts',True);c=model(p)
+        check('Screenshot case: opted-in expenses reproduce 69,71,837',c['investorListed']==6971837 and near(c['selectedOtherReserve'],136464.975))
+        field(p,'includeOtherArrivalCosts',False);check('Unchecking restores exact bank-only auto value',model(p)['investorListed']==6820210)
+        field(p,'bankAlreadyPaidBDT','100000');c=model(p)
+        check('Auto sizing with separately reflected bank payment converges to proof gap',near(c['targetGap'],0) and c['investorListed']==math.ceil((8438188.16-2300000-100000)/.9))
         prepare(p);field(p,'tuitionPaid','12000');c=model(p)
         check('Increasing planned deposit does not reduce proof target or change full own requirement',near(c['target'],8690052.936) and near(c['ownMandatoryGap'],7245479.885) and near(c['ownUpfrontNeed'],637442.885+12000*86.991))
         prepare(p);field(p,'depositStatus','paidBefore');paid_before=model(p)
@@ -150,11 +178,15 @@ with tempfile.TemporaryDirectory() as temp:
         prepare(p);field(p,'investorReceived',True);check('Receipt per product independently counted',model(p)['currentInvestor']==3000000)
         prepare(p);field(p,'wkWage','21');check('Student work does not change sponsor target or need',model(p)['target']==baseline['c']['target'] and model(p)['needYear']==baseline['c']['needYear'])
         prepare(p);field(p,'fx','0');check('Invalid FX uses explicit fallback',model(p)['fx']>0)
-        prepare(p);p.evaluate("""()=>{const d=collectAssessment();delete d.fields.arrivalAlreadyPaidBDT;delete d.fields.otherExtraCostBDT;delete d.fields.ownPolicyLegacy;d.fields.depositSource='support';d.fields.depositStatus='paid';d.fields.arrivalReserveBDT='300000';d.fields.arrivalBudgetConfirmed=true;applyAssessment(d)}""")
+        prepare(p);p.evaluate("""()=>{const d=collectAssessment();delete d.fields.arrivalAlreadyPaidBDT;delete d.fields.otherExtraCostBDT;delete d.fields.ownPolicyLegacy;delete d.fields.includeOtherArrivalCosts;delete d.fields.bankAlreadyPaidBDT;d.fields.depositSource='support';d.fields.depositStatus='paid';d.fields.arrivalReserveBDT='300000';d.fields.arrivalBudgetConfirmed=true;applyAssessment(d)}""")
         c=model(p)
         check('Legacy investor paid deposit requires review; never silently recognized as own paid',p.locator('#depositStatus').input_value()=='unknown' and c['currentDeposit']==0 and not p.locator('#arrivalBudgetConfirmed').is_checked() and 'support' in p.locator('#ownPolicyLegacy').input_value())
-        check('Legacy manual reserve not duplicated and visibly flagged',near(c['arrivalReserve'],637442.885) and any('Older profile' in w for w in c['warnings']))
-        prepare(p)
+        check('Legacy manual reserve not duplicated and visibly flagged',near(c['arrivalReserve'],501000) and any('Older profile' in w for w in c['warnings']))
+        # r2 migration: previous always-reserve rule never implies consent for the new checkbox.
+        prepare(p);p.evaluate("""()=>{const d=collectAssessment();delete d.fields.includeOtherArrivalCosts;delete d.fields.bankAlreadyPaidBDT;d.fields.arrivalAlreadyPaidBDT='30000';d.fields.arrivalBudgetConfirmed=true;applyAssessment(d)}""")
+        c=model(p)
+        check('r2 legacy source unchecked and old confirmation reset',not p.locator('#includeOtherArrivalCosts').is_checked() and not c['ownBudgetConfirmed'] and near(c['selectedOtherReserve'],0))
+        check('r2 aggregate paid amount archived rather than misclassified',p.locator('#arrivalAlreadyPaidBDT').input_value()=='0' and p.locator('#bankAlreadyPaidBDT').input_value()=='0' and '30000' in p.locator('#ownPolicyLegacy').input_value() and near(c['bankReserve'],501000))
         prepare(p)
         for width in (320,390,760,1024,1280,1440):
             p.set_viewport_size({'width':width,'height':920});p.wait_for_timeout(160)
@@ -186,6 +218,12 @@ with tempfile.TemporaryDirectory() as temp:
         p.locator('#mTop .m-title').click()
         p.locator('#mHome [data-m-page=cost]').click()
         check('Mobile arrival section shows own budget',p.locator('#ownFundingPlan').is_visible() and '72,45,480' in p.locator('#ownFundingPlan').inner_text())
+        p.locator('#includeOtherArrivalCosts').uncheck()
+        check('Mobile expense checkbox toggles reserve correctly',near(model(p)['selectedOtherReserve'],0) and 'excluded' in p.locator('#otherArrivalFundingStatus').inner_text())
+        check('Mobile question spans both form columns',p.locator('#includeOtherArrivalCosts').evaluate("e=>{const box=e.closest('.full');return box.getBoundingClientRect().width>=box.parentElement.clientWidth-2}"))
+        p.locator('#includeOtherArrivalCosts').evaluate("e=>e.closest('.full').scrollIntoView({block:'center'})");p.wait_for_timeout(100);p.screenshot(path=args.out/'mobile-opt-in.png')
+        p.locator('#includeOtherArrivalCosts').check()
+        check('Mobile check restores own reserve',near(model(p)['selectedOtherReserve'],136442.885))
         p.locator('#ownFundingPlan').scroll_into_view_if_needed();p.screenshot(path=args.out/'mobile-own-funding.png')
         p.set_viewport_size({'width':1280,'height':940});p.wait_for_timeout(160)
         check('Desktop restores form after mobile navigation',p.locator('#section01').is_visible())
@@ -196,24 +234,35 @@ with tempfile.TemporaryDirectory() as temp:
                 tx=' '.join(page.get_text() for page in doc)
                 check('PDF '+mode+' opens with student + pages',doc.page_count>0 and 'Test Subject' in tx,{'pages':doc.page_count})
                 check('PDF '+mode+' A4 pages',all(abs(page.rect.width-595.28)<2 and abs(page.rect.height-841.89)<2 for page in doc))
-                check('PDF '+mode+' contains new own funding requirements', 'Additional own funds' in tx and '72,45,480' in tx)
+                check('PDF '+mode+' contains own gap and selected cost policy', 'Additional own funds' in tx and '72,45,480' in tx and 'Selected other expense reserve' in tx)
                 for i,page_ in enumerate(doc):
                     pix=page_.get_pixmap(matrix=fitz.Matrix(1,1));pix.save(args.out/f'{mode}-{i+1}.png')
             check('PDF notification truthful',get_notice(p,'export','Download requested'))
             if args.baseline:
                 oldpath=downloadable(old,'[data-report-pdf="'+mode+'"]','baseline-'+mode+'.pdf')
                 with fitz.open(path) as n,fitz.open(oldpath) as o:
-                    check('PDF '+mode+' correctly changed from prior policy',any('Additional own funds' in x.get_text() for x in n) and not any('Additional own funds' in x.get_text() for x in o))
+                    check('PDF '+mode+' correctly distinguishes optional reserve from bank reserve',any('Selected other expense reserve' in x.get_text() for x in n) and not any('Selected other expense reserve' in x.get_text() for x in o))
         path=downloadable(p,'#csvBtn','assessment.csv')
         with path.open(encoding='utf-8-sig',newline='') as f:rows=list(csv.reader(f))
         check('CSV parses and contains fixture/product records',len(rows)>40 and any('Test Subject' in row for row in rows) and 'Savings' in path.read_text() and 'FDR' in path.read_text())
         check('CSV own funding gap uses same value as model',any(row[0]=='ownMandatoryGapBDT' and '72,45,480' in row[1] for row in rows))
+        check('CSV records explicit selected other expense reserve',any(row[0]=='otherArrivalReserveBDT' and '1,36,443' in row[1] for row in rows))
         check('CSV notification truthful',get_notice(p,'export','Download requested'))
         p.evaluate("()=>{window.savedObjectUrl=URL.createObjectURL; URL.createObjectURL=()=>{throw Error('mock download generation failure')};return true}")
         p.locator('#csvBtn').click();check('CSV generation failure notification',get_notice(p,'export','Export failed'))
         p.evaluate("()=>{URL.createObjectURL=window.savedObjectUrl;return true}")
         if args.baseline:
             oldpath=downloadable(old,'#csvBtn','baseline.csv');check('CSV updated with approved own-fund fields',path.read_bytes()!=oldpath.read_bytes() and any(row[0]=='ownMandatoryGapBDT' and '72,45,480' in row[1] for row in rows))
+        field(p,'includeOtherArrivalCosts',False)
+        field(p,'arrivalBudgetConfirmed',True)
+        offpdf=downloadable(p,'[data-report-pdf="guide"]','guide-separate-costs.pdf')
+        with fitz.open(offpdf) as d:
+            tx=' '.join(x.get_text() for x in d)
+            check('Separate-funded PDF states source and bank-only gap', 'Separately arranged (confirmed)' in tx and '71,09,037' in tx and 'Selected other expense reserve' in tx)
+        offcsv=downloadable(p,'#csvBtn','assessment-separate-costs.csv')
+        with offcsv.open(encoding='utf-8-sig',newline='') as f:offrows=list(csv.reader(f))
+        check('Separate-funded CSV preserves estimate but zero selected reserve',any(row[0]=='otherArrivalReserveBDT' and '৳0' in row[1] for row in offrows) and any(row[0]=='otherArrivalEstimatedBDT' and '1,36,443' in row[1] for row in offrows))
+        prepare(p)
         p.emulate_media(media='print')
         check('Help and notifications hidden in print',p.locator('.ux-info').first.is_hidden() and p.locator('#uxNotices').is_hidden())
         p.emulate_media(media='screen')
@@ -225,12 +274,12 @@ with tempfile.TemporaryDirectory() as temp:
         with fitz.open(args.out/'browser-print.pdf') as doc:
             check('Chromium browser-print PDF opens with student data',len(doc)>0 and 'Test Subject' in ''.join(pg.get_text() for pg in doc),{'pages':len(doc)})
         # Save locally, profile switching and JSON round-trip with nonzero new fields.
-        field(p,'arrivalAlreadyPaidBDT','20000');field(p,'otherExtraCostBDT','50000');policy_before=model(p)
+        field(p,'arrivalAlreadyPaidBDT','20000');field(p,'otherExtraCostBDT','50000');field(p,'bankAlreadyPaidBDT','30000');policy_before=model(p)
         save_dialog(p);check('Local save explicitly distinguished from GitHub',get_notice(p,'save','Saved on this device'))
         local=p.evaluate("JSON.parse(localStorage.getItem('study_permit_students_trial_v1'))")
         check('Saved local synthetic profile fields',local['profiles'][local['current']]['data']['fields']['studentName']=='Test Subject')
         p.reload(wait_until='load');check('Local profile survives same-origin reload',p.locator('#studentName').input_value()=='Test Subject')
-        check('Own policy inputs and computed reserve survive same-origin reload',p.locator('#arrivalAlreadyPaidBDT').input_value()=='20000' and p.locator('#otherExtraCostBDT').input_value()=='50000' and near(model(p)['ownMandatoryGap'],policy_before['ownMandatoryGap']))
+        check('Own policy inputs and computed reserve survive same-origin reload',p.locator('#arrivalAlreadyPaidBDT').input_value()=='20000' and p.locator('#otherExtraCostBDT').input_value()=='50000' and p.locator('#bankAlreadyPaidBDT').input_value()=='30000' and p.locator('#includeOtherArrivalCosts').is_checked() and near(model(p)['ownMandatoryGap'],policy_before['ownMandatoryGap']))
         p.locator('.side-nav a[href="#settingsPage"]').click()
         def export_json(master):
             p.locator('[data-a=export]').click()
@@ -239,7 +288,7 @@ with tempfile.TemporaryDirectory() as temp:
             return downloadable(p,'#pickDialog [data-ok]','master.json' if master else 'student.json')
         student=json.loads(export_json(False).read_text());master_path=export_json(True);master=json.loads(master_path.read_text())
         check('Single JSON roundtrip schema',student['id']=='test-subject' and student['data']['format']=='TausifStudyPermitAssessment')
-        check('Single JSON stores new own-input values and derived reserve',student['data']['fields']['arrivalAlreadyPaidBDT']=='20000' and student['data']['fields']['otherExtraCostBDT']=='50000' and near(float(student['data']['fields']['arrivalReserveBDT']),policy_before['arrivalReserve']))
+        check('Single JSON stores new own-input values and derived reserve',student['data']['fields']['arrivalAlreadyPaidBDT']=='20000' and student['data']['fields']['otherExtraCostBDT']=='50000' and student['data']['fields']['bankAlreadyPaidBDT']=='30000' and student['data']['fields']['includeOtherArrivalCosts'] is True and near(float(student['data']['fields']['arrivalReserveBDT']),policy_before['arrivalReserve']))
         check('Master JSON complete and excludes token',master['format']=='StudyPermitMaster' and any(x['name']=='Test Subject' for x in master['students']) and 'token' not in json.dumps(master).lower())
         # Import into clean browser with no remote configuration.
         restore=page();restore.locator('.side-nav a[href="#settingsPage"]').click()

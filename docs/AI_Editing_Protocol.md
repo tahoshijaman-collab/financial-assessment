@@ -1,6 +1,6 @@
 # AI Editing Protocol — controlled, minimal changes
 
-Applies to `index.html`, baseline SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
+Applies to `index.html`, baseline SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
 
 ## 1. Before coding
 
@@ -67,4 +67,6 @@ Popup notes: approved read-only field guidance uses a native accessible dialog, 
 
 Current operational UX: Save can retain a local profile when GitHub is not configured; UI must explicitly distinguish local/remote and partial remote master failure. JSON/CSV/PDF notifications report generation/download request, never assume user OS saved. Preserve unreadable storage before recovery.
 
-Approved r2 financial boundary: own funds must pay every tuition/deposit/arrival/bank cost; investor support may satisfy proof sizing and eligible living costs only. Use FN-OWN-01 + I-53–I-57 for edits. Treat manual historical reserve and separate source as retired; review old profile payment status and preserve archived data. No unapproved financial rate or repayment change.
+Current r3 financial boundary: own funds must pay every tuition/deposit and mandatory bank upfront payment. Other arrival costs are reserved only when explicitly opted in (default unchecked); investor support may satisfy proof sizing and eligible living costs only. Use FN-OWN-01 + I-53–I-60 for edits. Treat manual historical reserve and separate tuition source as retired, but confirmed separate other-arrival funding is allowed; review old profile payment status and preserve archived data. No unapproved financial rate or repayment change.
+
+Preserve r3 choice/reconciliation semantics. When changing the optional expense choice clear the prior confirmation; old r2 combined paid amounts cannot be silently classified as bank or optional paid. Reports distinguish all cost estimates from own listed reserve.

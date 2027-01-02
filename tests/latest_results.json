@@ -1,9 +1,13 @@
 {
-  "app_sha256": "252c93c7997a4d62845512197f4c7d115f0af3e2aa9e164757e43d5903d2d082",
-  "total": 198,
-  "pass": 198,
+  "app_sha256": "fac62c7e871123d8e6530b12aed1588fec8894054c6d2b0d673b028e832c8bf4",
+  "total": 222,
+  "pass": 222,
   "fail": 0,
   "checks": [
+    {
+      "case": "New assessment defaults optional expenses unchecked",
+      "result": "PASS"
+    },
     {
       "case": "Fixture totalT",
       "result": "PASS",
@@ -170,6 +174,10 @@
       "detail": []
     },
     {
+      "case": "Opt-in reproduces r2 reserve and funding consequences",
+      "result": "PASS"
+    },
+    {
       "case": "Savings only: FDR hidden and disabled",
       "result": "PASS"
     },
@@ -226,7 +234,55 @@
       "result": "PASS"
     },
     {
-      "case": "Paid other cost capped at total with warning",
+      "case": "Paid other cost capped at optional estimate without erasing bank reserve",
+      "result": "PASS"
+    },
+    {
+      "case": "Unselected other costs remain an estimate only",
+      "result": "PASS"
+    },
+    {
+      "case": "Unselected option reduces own mandatory gap exactly by other cost estimate",
+      "result": "PASS"
+    },
+    {
+      "case": "Unselected but unconfirmed source is visibly conditional",
+      "result": "PASS"
+    },
+    {
+      "case": "Unchecked plus reconciliation confirms separate arrangements",
+      "result": "PASS"
+    },
+    {
+      "case": "Changing funding choice invalidates prior confirmation and includes expenses",
+      "result": "PASS"
+    },
+    {
+      "case": "Independent paid bank and optional expense amounts deducted once",
+      "result": "PASS"
+    },
+    {
+      "case": "Unselected stored optional paid amount cannot reduce mandatory bank costs",
+      "result": "PASS"
+    },
+    {
+      "case": "Bank paid input capped independently with warning",
+      "result": "PASS"
+    },
+    {
+      "case": "Screenshot case: target 84,38,188.16 and default FDR-only support 68,20,210",
+      "result": "PASS"
+    },
+    {
+      "case": "Screenshot case: opted-in expenses reproduce 69,71,837",
+      "result": "PASS"
+    },
+    {
+      "case": "Unchecking restores exact bank-only auto value",
+      "result": "PASS"
+    },
+    {
+      "case": "Auto sizing with separately reflected bank payment converges to proof gap",
       "result": "PASS"
     },
     {
@@ -307,6 +363,14 @@
     },
     {
       "case": "Legacy manual reserve not duplicated and visibly flagged",
+      "result": "PASS"
+    },
+    {
+      "case": "r2 legacy source unchecked and old confirmation reset",
+      "result": "PASS"
+    },
+    {
+      "case": "r2 aggregate paid amount archived rather than misclassified",
       "result": "PASS"
     },
     {
@@ -646,6 +710,18 @@
       "result": "PASS"
     },
     {
+      "case": "Mobile expense checkbox toggles reserve correctly",
+      "result": "PASS"
+    },
+    {
+      "case": "Mobile question spans both form columns",
+      "result": "PASS"
+    },
+    {
+      "case": "Mobile check restores own reserve",
+      "result": "PASS"
+    },
+    {
       "case": "Desktop restores form after mobile navigation",
       "result": "PASS"
     },
@@ -653,7 +729,7 @@
       "case": "Actual download checklist.pdf",
       "result": "PASS",
       "detail": {
-        "size": 45629,
+        "size": 47069,
         "filename": "Canada_Checklist_Test_Subject.pdf"
       }
     },
@@ -669,7 +745,7 @@
       "result": "PASS"
     },
     {
-      "case": "PDF checklist contains new own funding requirements",
+      "case": "PDF checklist contains own gap and selected cost policy",
       "result": "PASS"
     },
     {
@@ -680,19 +756,19 @@
       "case": "Actual download baseline-checklist.pdf",
       "result": "PASS",
       "detail": {
-        "size": 41567,
+        "size": 45629,
         "filename": "Canada_Checklist_Test_Subject.pdf"
       }
     },
     {
-      "case": "PDF checklist correctly changed from prior policy",
+      "case": "PDF checklist correctly distinguishes optional reserve from bank reserve",
       "result": "PASS"
     },
     {
       "case": "Actual download guide.pdf",
       "result": "PASS",
       "detail": {
-        "size": 48622,
+        "size": 51161,
         "filename": "Canada_Instructions_Test_Subject.pdf"
       }
     },
@@ -708,7 +784,7 @@
       "result": "PASS"
     },
     {
-      "case": "PDF guide contains new own funding requirements",
+      "case": "PDF guide contains own gap and selected cost policy",
       "result": "PASS"
     },
     {
@@ -719,19 +795,19 @@
       "case": "Actual download baseline-guide.pdf",
       "result": "PASS",
       "detail": {
-        "size": 42620,
+        "size": 48622,
         "filename": "Canada_Instructions_Test_Subject.pdf"
       }
     },
     {
-      "case": "PDF guide correctly changed from prior policy",
+      "case": "PDF guide correctly distinguishes optional reserve from bank reserve",
       "result": "PASS"
     },
     {
       "case": "Actual download both.pdf",
       "result": "PASS",
       "detail": {
-        "size": 91467,
+        "size": 95446,
         "filename": "Canada_Full_Test_Subject.pdf"
       }
     },
@@ -747,7 +823,7 @@
       "result": "PASS"
     },
     {
-      "case": "PDF both contains new own funding requirements",
+      "case": "PDF both contains own gap and selected cost policy",
       "result": "PASS"
     },
     {
@@ -758,19 +834,19 @@
       "case": "Actual download baseline-both.pdf",
       "result": "PASS",
       "detail": {
-        "size": 81403,
+        "size": 91467,
         "filename": "Canada_Full_Test_Subject.pdf"
       }
     },
     {
-      "case": "PDF both correctly changed from prior policy",
+      "case": "PDF both correctly distinguishes optional reserve from bank reserve",
       "result": "PASS"
     },
     {
       "case": "Actual download assessment.csv",
       "result": "PASS",
       "detail": {
-        "size": 11113,
+        "size": 11511,
         "filename": "study-permit-financial-assessment.csv"
       }
     },
@@ -780,6 +856,10 @@
     },
     {
       "case": "CSV own funding gap uses same value as model",
+      "result": "PASS"
+    },
+    {
+      "case": "CSV records explicit selected other expense reserve",
       "result": "PASS"
     },
     {
@@ -794,12 +874,36 @@
       "case": "Actual download baseline.csv",
       "result": "PASS",
       "detail": {
-        "size": 10357,
+        "size": 11113,
         "filename": "study-permit-financial-assessment.csv"
       }
     },
     {
       "case": "CSV updated with approved own-fund fields",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download guide-separate-costs.pdf",
+      "result": "PASS",
+      "detail": {
+        "size": 50978,
+        "filename": "Canada_Instructions_Test_Subject.pdf"
+      }
+    },
+    {
+      "case": "Separate-funded PDF states source and bank-only gap",
+      "result": "PASS"
+    },
+    {
+      "case": "Actual download assessment-separate-costs.csv",
+      "result": "PASS",
+      "detail": {
+        "size": 11458,
+        "filename": "study-permit-financial-assessment.csv"
+      }
+    },
+    {
+      "case": "Separate-funded CSV preserves estimate but zero selected reserve",
       "result": "PASS"
     },
     {
@@ -814,7 +918,7 @@
       "case": "Chromium browser-print PDF opens with student data",
       "result": "PASS",
       "detail": {
-        "pages": 21
+        "pages": 22
       }
     },
     {
@@ -837,7 +941,7 @@
       "case": "Actual download student.json",
       "result": "PASS",
       "detail": {
-        "size": 3158,
+        "size": 3235,
         "filename": "Test Subject_2026-12-28_12-00-00.json"
       }
     },
@@ -845,7 +949,7 @@
       "case": "Actual download master.json",
       "result": "PASS",
       "detail": {
-        "size": 3744,
+        "size": 3829,
         "filename": "master_students_2026-12-28_12-00-00.json"
       }
     },
@@ -934,53 +1038,63 @@
   "exports": [
     {
       "file": "checklist.pdf",
-      "bytes": 45629,
-      "sha256": "af6d7cafbaf84732f70ef1f81d9210ca0ac68af3ba4d8077763e7ce017d83e3b"
+      "bytes": 47069,
+      "sha256": "4811d436a7654734244b14166a6f5630ad6c9b7d434f16ffefd9ede69fc242a4"
     },
     {
       "file": "baseline-checklist.pdf",
-      "bytes": 41567,
-      "sha256": "e61f225a4720ee108f2d0a067d598194f6c31fb15881a0d3cb679a9e69609fd4"
+      "bytes": 45629,
+      "sha256": "19cfeb1fe48acdb581461a9388e0014d3feb7f48517e9f9fb167c93330a60990"
     },
     {
       "file": "guide.pdf",
-      "bytes": 48622,
-      "sha256": "acb1783263d21de09cbd34fb63f8c8e07f8b92a4b654a8771d0ae00ed9de6045"
+      "bytes": 51161,
+      "sha256": "eb81593363c341840f67e2d000581af2f59361b80934d56b67f12abae9f66de7"
     },
     {
       "file": "baseline-guide.pdf",
-      "bytes": 42620,
-      "sha256": "89147941096db769e80466bd4e750b7555c0dd3da27ee5151d3cc10364465fa8"
+      "bytes": 48622,
+      "sha256": "70bd73425237b8d89808ceaf52c662b2dd2275496628cbc2a9d8824cb8d25701"
     },
     {
       "file": "both.pdf",
-      "bytes": 91467,
-      "sha256": "855fabf1729b48ef773a489a9da2ac4304fc186384e8530ab062e5aa03016e58"
+      "bytes": 95446,
+      "sha256": "68c86e3e4f2b8f75c7cdc007f8846dab2508355de65336da9a415eaf956dbb21"
     },
     {
       "file": "baseline-both.pdf",
-      "bytes": 81403,
-      "sha256": "b631f90709deef62eb7bfb5cf7f802b4951055a302c1d32fc3adf87d8dc4d7fd"
+      "bytes": 91467,
+      "sha256": "6f89aae0fe9ec4f9634217c9d74908c718630e16a003aa6e654a4544fce79172"
     },
     {
       "file": "assessment.csv",
+      "bytes": 11511,
+      "sha256": "fe92cd16c2e93dd67eacfc9c3171f2fed0020cb3c627f851279db39268e4f220"
+    },
+    {
+      "file": "baseline.csv",
       "bytes": 11113,
       "sha256": "8994e9891f21edf51fbafc26329f37a8e8c785c43e6bad9c701e22884f510eb2"
     },
     {
-      "file": "baseline.csv",
-      "bytes": 10357,
-      "sha256": "94ff714e29a30b509a53745e40f1a7e2849088d958f3147f03325c3036ad979f"
+      "file": "guide-separate-costs.pdf",
+      "bytes": 50978,
+      "sha256": "e10b1c0776eb295f60977ff35da2ae2e0fa3afda0786a1a20cf0aea1efdb5ad1"
+    },
+    {
+      "file": "assessment-separate-costs.csv",
+      "bytes": 11458,
+      "sha256": "82f92ffd6da2badb498995400a3071c08556cf8303aac4695e446643c6ce1ad9"
     },
     {
       "file": "student.json",
-      "bytes": 3158,
-      "sha256": "e11fef58dd58dad9aeb6ef9759384bb2d37696060028dda449f9286d087b3429"
+      "bytes": 3235,
+      "sha256": "540a408bed5ae1e29deaaa5e16acd0554553022ea7e0ecf0ba93fe03b04947f2"
     },
     {
       "file": "master.json",
-      "bytes": 3744,
-      "sha256": "749918c3149b816693b1c94e0ea5da0383973636ef29c25950df9914c5408813"
+      "bytes": 3829,
+      "sha256": "3b2b53922d180e535e3a34a16aec65ffa7a9d023812d0005d00490fabc70ee45"
     }
   ],
   "limitations": [

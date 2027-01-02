@@ -1,6 +1,6 @@
 # Data Management and Security — storage, recovery and safe testing
 
-Source: `index.html` · SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`.
+Source: `index.html` · SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`.
 
 This is a description of implemented storage behavior plus recommended safeguards. It is not a security certification, legal compliance audit or evidence of encrypted storage. Student and sponsor financial information is sensitive. Treat JSON, CSV, PDF and screenshots as confidential.
 
@@ -70,3 +70,6 @@ See [AI Editing Protocol](AI_Editing_Protocol.md) and [Regression Test Cases](Re
 
 ### r2 own-fund profile migration
 Assessment version 1 remains readable. Added fields `otherExtraCostBDT`, `arrivalAlreadyPaidBDT`, `ownPolicyLegacy`; `depositSource` fixed own, `arrivalReserveBDT` recomputed (not an independently entered expense). For old backups without new fields, clear prior budget confirmation, archive conflicting investor/separate source and manual reserve, switch previously investor-paid status to unknown for conservative assessment. Reconcile against actual own bank balances/payment records; legacy source/status/reserve remain archived in the profile. New blank profile resets additions; duplicate preserves selected data. User-owned exports stay private.
+
+### r3 opt-in migration
+Two new stored fields: `includeOtherArrivalCosts` boolean default false and `bankAlreadyPaidBDT` default zero. `arrivalAlreadyPaidBDT` now refers only to selected non-bank expenses; its value is ignored while unchecked. R2 records missing the new checkbox field default unchecked and clear source reconciliation; nonzero old aggregate paid is archived in `ownPolicyLegacy.previousAggregatePaid` and reset rather than guessed. Re-enter actual bank/optional paid amounts and confirm choice against records. New students reset both fields; duplicates preserve them. No data/credentials uploaded for testing.

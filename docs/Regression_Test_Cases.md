@@ -1,8 +1,8 @@
 # Regression Test Cases — repeatable release acceptance
 
-Target: `index.html`, SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`.
+Target: `index.html`, SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`.
 
-This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 198 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
+This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 222 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
 
 ## Environment and test procedure
 
@@ -24,14 +24,14 @@ This is the **manual/automation acceptance specification**; the current executab
 | Annual living cost | CAD 23,448 |
 | FX | Manual 86.991 BDT/CAD |
 | Method / deposit | Method B; own, plannedOwn, CAD 10,000 |
-| Own funds / arrival reserve | 1 sponsor; savings BDT 2,700,000, opened 2026-12-27; savings target 2,300,000; automatic reserve; paid-other 0; extra unlisted 0 |
+| Own funds / arrival reserve | 1 sponsor; savings BDT 2,700,000, opened 2026-12-27; savings target 2,300,000; automatic reserve; other expense checkbox explicitly checked for this historical comparison fixture; paid-bank 0; paid-other 0; extra unlisted 0 |
 | Investor structure | Both; manual; savings BDT 2,000,000; FDR BDT 3,000,000 |
 | Product dates | Both 2026-12-01, both 9 calendar months |
 | FDR terms | 10%, charge 2%, gross basis, profit 8.5% yearly, tax 10% |
 | Agreements/access | Signed funding agreement true; both byIntake; receipt false for both |
 | Work estimate | MB, 16.40/hour, class 3h/day 7mo, holiday 8h/day 5mo |
 
-Leave other inputs at baseline defaults unless a case explicitly changes them; fee/support/tax verification flags are not assumed true for real applications. Set matching dates and amounts explicitly, not via legacy age-only inputs. Each independent test resets to Fixture A unless indicated.
+Fixture A explicitly selects other expense reservation to retain the preceding opt-in comparison; real new profiles default unchecked. Leave other inputs at baseline defaults unless a case explicitly changes them; fee/support/tax verification flags are not assumed true for real applications. Set matching dates and amounts explicitly, not via legacy age-only inputs. Each independent test resets to Fixture A unless indicated.
 
 ### Exact numeric/date oracle (raw before formatting)
 
@@ -99,7 +99,7 @@ The oracle is independently derived from the implemented formulas; all numeric e
 | F-28 | Trigger no-income/full-coverage/shortfall condition | Overview numbers reconcile with 01–07; no independent formula, repayment not reintroduced |
 | F-29 | Reconcile raw model to formatted output at display rounding | Differences limited to rounding/intentional distinct measures; no silent derivation from displayed values |
 
-### Own-fund policy supplemental cases (r2)
+### Own-fund policy supplemental cases (r2, explicit opt-in fixture)
 
 | ID | Scenario | Expected |
 |---|---|---|
@@ -107,13 +107,28 @@ The oracle is independently derived from the implemented formulas; all numeric e
 | F-31 | Manual FDR 3m and valid savings 2m | All fee lines + FDR upfront once, reserve 637,442.885 BDT |
 | F-32 | Insufficient own funds (200k) | Exact upfront gap; unused deposit remains tuition; no investor tuition coverage |
 | F-33 | Plenty of own funds / A-B switch with manual product amounts | Full tuition first in both; investor only living; proof targets distinct |
-| F-34 | Add unlisted 25k, already reflected paid 100k | Reserve 562,442.885; gap 7,170,479.885; cap overpaid figures and warn |
+| F-34 | Explicitly selected; unlisted 25k, optional paid 100k | Reserve 562,442.885; gap 7,170,479.885; cap optional paid independently; mandatory bank reserve retained |
 | F-35 | FDR service charge > margin | Upfront max(service, margin); nonnegative refundable amount; flagged terms |
 | F-36 | Auto FDR, Savings, Both | Cost-reserve-adjusted proof gap agrees with independent oracle; no cost funding by investor |
 | F-37 | Legacy investor-paid/manual reserve | Archive old values; conservative status, review flag; no duplicate reserve |
 | F-38 | Own mandatory gap and total gap | Raw same across overview, mobile, PDF checklist/guide/both and CSV; overlapping gaps not summed |
 | F-39 | JSON/profile load and duplicate | Preserve new cost input/review fields; recalc readonly reserve; blank zeros own costs additions |
 | F-40 | Nonconvergent auto sizing / invalid savings | Bounded conservative estimate warns; invalid product not eligible; manually reconcile terms |
+
+### Optional other arrival expense cases (r3)
+
+| ID | Scenario | Expected |
+|---|---|---|
+| F-41 | New profile defaults | Checkbox unchecked, optional reserve zero, bank reserve mandatory; unconfirmed source warning |
+| F-42 | Fixture A unchecked, no other changes | Other estimate 136,442.885 BDT retained; bank reserve 501,000 BDT, own gap 7,109,037 BDT |
+| F-43 | Check reconciliation when source checkbox off | Separate funding confirmed; no optional deduction |
+| F-44 | Toggle on/off after confirming | Reset reconciliation flag; recompute optional reserve and auto sizing immediately |
+| F-45 | Bank paid 50k and selected optional paid 100k | Independent reserves 451,000 and 36,442.885; unchecked optional paid cannot offset bank |
+| F-46 | Excess bank/optional paid | Cap independently at corresponding totals; warning |
+| F-47 | 96,896 CAD target, FX 87.085, own 23 lakh, FDR-only auto, 10% upfront | Default 6,820,210 BDT; checked 6,971,837 BDT; uncheck restores original; given bank already paid 100k, independently solve cost-adjusted gap |
+| F-48 | Load r2 legacy combined paid values | Default unchecked, reset old reconciliation, archive aggregate paid for manual classification; no silent offset |
+| F-49 | PDF/CSV opt-in vs separately arranged; JSON reload | Choice and estimates visible, reserve and own gap exactly match raw model; persisted fields and derived reserve restored |
+| F-50 | Mobile question and control | Wide full-column label readable, choice toggles same shared calculations, no extra profile-specific inputs outside shared DOM |
 
 ## UI, accessibility, theme and mobile
 
