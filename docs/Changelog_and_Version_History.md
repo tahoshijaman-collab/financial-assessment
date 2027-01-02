@@ -1,6 +1,6 @@
 # Changelog and version history
 
-Current application: `index.html`, optional arrival-expense reservation, release 2027-01-02.r3. Current SHA-256: `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`. Documentation package date: 2027-01-02. Source revision labels in this document are descriptive maintenance labels, not new application versions or Git commit hashes.
+Current application: `index.html`, prefilled GitHub connection identity, release 2027-01-02.r4. Current SHA-256: `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6`. Documentation package date: 2027-01-02. Source revision labels in this document are descriptive maintenance labels, not new application versions or Git commit hashes.
 
 ## Source lineage (verified fingerprints from audit)
 
@@ -80,3 +80,9 @@ Docs regenerated:
 Known limitations:
 Rollback source:
 ```
+
+### 2027-01-02.r4 — Prefill public GitHub connection identity
+
+SHA-256 `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6` (808,252 bytes; 2,916 physical lines). JS03 prepopulates owner `tahoshijaman-collab`, repository `financial-assessment`, branch `main`. Save settings remains explicit; token is not embedded, persisted only via existing Remember mechanism, and other destinations are editable. No changes to financial model, layouts, schema or export code. Previous release [r3](https://github.com/tahoshijaman-collab/financial-assessment/commit/cf249ffd27036d670adda60c3f1a96b8cc127c14).
+
+Verified 231 automated assertions passing, zero failures. [Current evidence](../tests/latest_results.json).

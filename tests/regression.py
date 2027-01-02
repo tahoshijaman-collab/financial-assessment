@@ -47,11 +47,12 @@ def downloadable(pg,selector,filename):
     exports.append({'file':filename,'bytes':path.stat().st_size,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
     return path
 class MockGit:
-    def __init__(self):self.files={};self.requests=[];self.fail=None
+    def __init__(self,repository='test-owner/test-projection'):self.files={};self.requests=[];self.fail=None;self.repository=repository;self.github_requests=[]
     def route(self,r):
         req=r.request;url=urllib.parse.urlparse(req.url);path=url.path.split('/contents/',1)[-1]
         self.requests.append((req.method,path))
-        if url.netloc!='api.github.com' or not url.path.startswith('/repos/test-owner/test-projection/contents/'):r.abort();return
+        if url.netloc=='api.github.com':self.github_requests.append((req.method,url.path))
+        if url.netloc!='api.github.com' or not url.path.startswith('/repos/'+self.repository+'/contents/'):r.abort();return
         if self.fail and req.method=='PUT' and path.startswith(self.fail):r.fulfill(status=403,json={'message':'test rejection'});return
         if req.method=='PUT':
             self.files[path]=json.loads(base64.b64decode(req.post_data_json['content']).decode());r.fulfill(status=201,json={'content':{'sha':'mock'}});return
@@ -100,8 +101,7 @@ with tempfile.TemporaryDirectory() as temp:
             prev=raw(old)['c']
             unaffected=['method','years','tuition','award','living','fx','totalT','totalCost','targetCAD','target','investorListed','plannedGross','receivedGross','currentDeposit','plannedDeposit','fundingParts','G','tax','family','classStart','cutoff','visa','latestOpening','fundDates']
             check('Unchanged financial domains match prior version',all(prev[k]==baseline['c'][k] for k in unaffected),[k for k in unaffected if prev[k]!=baseline['c'][k]])
-            # Explicitly opted-in case reproduces former reserve (new default does not).
-            check('Opt-in reproduces r2 reserve and funding consequences',all(near(prev[k],baseline['c'][k]) for k in ['arrivalReserve','ownForTarget','ownMandatoryGap','remT','remL','totalExtraFunding','arrivalTotal']))
+            check('All raw model, rendered data and serialized assessment match r3',raw(old)==baseline)
         # Product branches, deposit timing, auto, gate and work independence.
         field(p,'investorStructure','savings')
         check('Savings only: FDR hidden and disabled',p.locator('#fdrSupportPanel').is_hidden() and p.locator('#fdrAmount').is_disabled() and model(p)['investorListed']==2000000)
@@ -241,7 +241,7 @@ with tempfile.TemporaryDirectory() as temp:
             if args.baseline:
                 oldpath=downloadable(old,'[data-report-pdf="'+mode+'"]','baseline-'+mode+'.pdf')
                 with fitz.open(path) as n,fitz.open(oldpath) as o:
-                    check('PDF '+mode+' correctly distinguishes optional reserve from bank reserve',any('Selected other expense reserve' in x.get_text() for x in n) and not any('Selected other expense reserve' in x.get_text() for x in o))
+                    check('PDF '+mode+' unchanged text and page pixels versus r3',len(n)==len(o) and all(x.get_text()==y.get_text() and x.get_pixmap().samples==y.get_pixmap().samples for x,y in zip(n,o)))
         path=downloadable(p,'#csvBtn','assessment.csv')
         with path.open(encoding='utf-8-sig',newline='') as f:rows=list(csv.reader(f))
         check('CSV parses and contains fixture/product records',len(rows)>40 and any('Test Subject' in row for row in rows) and 'Savings' in path.read_text() and 'FDR' in path.read_text())
@@ -252,7 +252,7 @@ with tempfile.TemporaryDirectory() as temp:
         p.locator('#csvBtn').click();check('CSV generation failure notification',get_notice(p,'export','Export failed'))
         p.evaluate("()=>{URL.createObjectURL=window.savedObjectUrl;return true}")
         if args.baseline:
-            oldpath=downloadable(old,'#csvBtn','baseline.csv');check('CSV updated with approved own-fund fields',path.read_bytes()!=oldpath.read_bytes() and any(row[0]=='ownMandatoryGapBDT' and '72,45,480' in row[1] for row in rows))
+            oldpath=downloadable(old,'#csvBtn','baseline.csv');check('CSV byte-identical to r3',path.read_bytes()==oldpath.read_bytes())
         field(p,'includeOtherArrivalCosts',False)
         field(p,'arrivalBudgetConfirmed',True)
         offpdf=downloadable(p,'[data-report-pdf="guide"]','guide-separate-costs.pdf')
@@ -324,6 +324,26 @@ with tempfile.TemporaryDirectory() as temp:
         bad=page(init="localStorage.setItem('study_permit_students_trial_v1','not-valid-json')")
         check('Corrupt storage warning and original bytes preserved',get_notice(bad,'storage','not been overwritten') and bad.evaluate("localStorage.getItem('study_permit_students_trial_v1')")=='not-valid-json')
         # Mock remote only; no credentials or student data sent over the network.
+        # Repository identity is prefilled but never activates a remembered token on startup.
+        def config(pg):return pg.locator('[data-c]').evaluate_all("(els)=>Object.fromEntries(els.map(el=>[el.dataset.c,el.value]))")
+        dm=MockGit('tahoshijaman-collab/financial-assessment');dp=page(mock=dm)
+        defaults={'owner':'tahoshijaman-collab','repo':'financial-assessment','branch':'main','token':''}
+        check('Fresh Settings prefilled owner, repo, branch; token empty',config(dp)==defaults)
+        check('No GitHub requests on fresh page',not dm.github_requests)
+        check('Defaults excluded from assessment serialization',not any(v in json.dumps(raw(dp)['d']) for v in [defaults['owner'],defaults['repo']]))
+        rm=MockGit('tahoshijaman-collab/financial-assessment')
+        rp=page(mock=rm,init="localStorage.setItem('study_permit_trial_token',JSON.stringify('synthetic-remembered-token'))")
+        check('Remembered token unchanged; default identity prefilled',config(rp)=={**defaults,'token':'synthetic-remembered-token'} and rp.locator('[data-remember]').is_checked())
+        prepare(rp);save_dialog(rp)
+        check('Remembered token never activates default repo without explicit settings save',get_notice(rp,'save','Saved on this device') and not rm.github_requests)
+        rp.locator('.side-nav a[href="#settingsPage"]').click()
+        rp.locator('[data-a=savecfg]').click();rp.locator('.side-nav a[href="#section01"]').click()
+        save_dialog(rp)
+        check('Explicit Save settings activates prefilled destination in mock only',get_notice(rp,'save','GitHub save complete') and bool(rm.files) and all('/repos/tahoshijaman-collab/financial-assessment/contents/' in path for method,path in rm.github_requests))
+        check('Remembered token excluded from mock snapshots',all('synthetic-remembered-token' not in json.dumps(v) for v in rm.files.values()))
+        calls=len(rm.github_requests);rp.reload(wait_until='load');rp.wait_for_timeout(250)
+        check('Reload restores prefilled identity and remembered token',config(rp)=={**defaults,'token':'synthetic-remembered-token'})
+        check('Reload requires explicit settings save before sync',len(rm.github_requests)==calls)
         mock=MockGit();m=page(mock=mock);prepare(m)
         m.locator('.side-nav a[href="#settingsPage"]').click()
         for k,v in {'owner':'test-owner','repo':'test-projection','branch':'main','token':'synthetic-test-token'}.items():m.locator('[data-c='+k+']').fill(v)

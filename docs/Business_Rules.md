@@ -1,6 +1,6 @@
 # Business Rules — current implemented planning model
 
-Source: `index.html` · SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`.
+Source: `index.html` · SHA-256 `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6`.
 
 This document describes the current code and approved planning intent, **not official Canadian immigration rules, bank terms, Bangladesh tax law, wage rates or a guarantee of funding/visa outcome**. Defaults and estimates must be independently verified before real use. Do not change them without explicit approval. All internal monetary computations retain unrounded values unless the implemented formula explicitly rounds; formatting is presentation. BDT per CAD is the FX convention.
 
@@ -82,3 +82,6 @@ See [impact index](StudyPermit_HTML5_Change_Impact_Index.md) for ownership route
 
 ### r3 example: 2027-01-02 approved clarification
 Internal target 96,896 CAD at 87.085 BDT/CAD = 8,438,188.16 BDT; 2,300,000 own listed, FDR-only auto with 10% margin, service within margin, no paid deposit/bank amount. Default unchecked: no other reserve; investor principal 6,820,210 BDT, bank upfront 682,021 BDT. Tick Yes: 136,464.975 BDT other expense reserve; investor principal 6,971,837 BDT. Both are proofs-of-funds planning calculations, not verified bank approvals.
+
+### r4 configuration-only release
+GitHub public identity defaults change the Settings form only; all r3 tuition, bank, optional-cost, funding, timeline, income and output rules remain unchanged.

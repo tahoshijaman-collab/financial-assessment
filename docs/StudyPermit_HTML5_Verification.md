@@ -1,6 +1,6 @@
 # StudyPermit HTML5 — Verification and historical evidence
 
-Current source: index.html. SHA-256: FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4
+Current source: index.html. SHA-256: 2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6
 Prior approved Graphite & Copper source: 5B9CA03051868A18927AF85FA1D294FC97F20260BE29798451C3E41D21673E26
 Prior neutral-highlight revision: 6FB998B398D5C25AB13197051151BC0F385D358F0C472C2AE0DD257A9B6DDF45
 Previous HTML5 revision (historical evidence below): 61C12013065C66EF053BF3C5D787E3F06896E032492B45531DCB23C0C06C2A7C
@@ -234,13 +234,13 @@ Exact source: `index.html`, SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9
 
 PDF checklist/guide/both have 3/3/6 A4 pages for the synthetic fixture; all parsed and own-fund problem amounts present. Browser print invoked and Chromium print PDF parsed separately. Mobile own-fund budget visually inspected; no whole-page overflow detected in 6 viewport × 3 theme checks. Physical phones, Safari, OS download policies and live student-profile GitHub sync remain untested; synthetic local/mock only. Bank/immigration inputs are planning assumptions, not externally verified rates or requirements. Legacy users should review and reconcile already-paid values before relying on updated calculations.
 
-## Current release — 2027-01-02.r3: other arrival costs opt-in
+## Historical release — 2027-01-02.r3: other arrival costs opt-in
 
 Exact source: `index.html`, SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4` (808,018 bytes; 2,916 physical lines). Previous r2 source: `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`.
 
 - User explicitly confirmed own funding of tuition/deposit and mandatory bank upfront. Other arrival expenses are not reserved by default. Checkbox Yes includes them; unchecked requires confirmation that separately arranged for planning readiness. Estimates remain visible regardless of choice. Independent bank-paid and optional-paid amounts, cap/warnings and old-profile aggregate migration prevent double counting.
 - Exact synthetic screenshot oracle: 8,438,188.16 BDT target, 2,300,000 own, FDR only at 10% and no paid bank amount: 6,820,210 BDT bank-only support; 6,971,837 if optional arrival expenses 136,464.975 are selected. Unchecking restores bank-only amount. User/student information was not used in the fixture.
-- Chromium 158.0.8127.0 / Playwright (isolated Linux, frozen 2026-12-28). **222 assertions passed, zero failed**. [Current evidence](../tests/latest_results.json), [runner](../tests/regression.py). Opt-in reproduces r2 raw financial consequences, except new choice metadata. Independent proof and paid reserve checks, legacy migration, mobile width/checkbox, all themes, actual PDF/CSV with both choices, JSON round-trip, save/export and mocked GitHub tested. JS02, JS04–JS08 (including vendor), themes and mobile routing untouched.
+- Chromium 158.0.8127.0 / Playwright (isolated Linux, frozen 2026-12-28). **222 assertions passed, zero failed**. [r3 evidence](https://github.com/tahoshijaman-collab/financial-assessment/blob/cf249ffd27036d670adda60c3f1a96b8cc127c14/tests/latest_results.json), [r3 runner](https://github.com/tahoshijaman-collab/financial-assessment/blob/cf249ffd27036d670adda60c3f1a96b8cc127c14/tests/regression.py). Opt-in reproduces r2 raw financial consequences, except new choice metadata. Independent proof and paid reserve checks, legacy migration, mobile width/checkbox, all themes, actual PDF/CSV with both choices, JSON round-trip, save/export and mocked GitHub tested. JS02, JS04–JS08 (including vendor), themes and mobile routing untouched.
  
 | Actual downloaded output | Bytes | Status |
 |---|---:|---|
@@ -254,3 +254,12 @@ Exact source: `index.html`, SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6
 | master.json | 3,829 | Saved and parsed |
 
 Printed PDF and all three report exports parsed. Physical Android/iPhone/Safari, user OS download policies, actual student-data GitHub sync not tested. Estimated expenses, bank terms, and proof target remain internal planning assumptions. Unconfirmed/later separate expenses are not assumed paid.
+
+## Current release — 2027-01-02.r4: GitHub identity defaults
+
+Exact source: `index.html`, SHA-256 `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6` (808,252 bytes; 2,916 physical lines). Prior release r3: `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`.
+
+- Four JS03 lines changed; all nine remaining script blocks byte-identical; Node syntax validation passed for every script. No source line numbers shifted.
+- Fresh settings prefill owner/repo/main without token or remote calls. With remembered synthetic token, local Save still local; explicit Save settings activates the prefilled mock destination, snapshots exclude credentials. Reload restores defaults and remembered token without automatic sync. Alternate test repository remains editable and existing mock save/load/partial failure/idle auto-save pass.
+- Chromium 158.0.8127.0 / Playwright, frozen synthetic date 2026-12-28: **231 assertions passed, zero failed**. Complete raw model, rendered data and serialized assessment match r3. PDF checklist/guide/combined text and rendered page pixels equal r3; CSV byte-identical. Actual PDF/CSV/JSON downloads and print parsed; responsive/theme checks also pass. [Current evidence](../tests/latest_results.json), [runner](../tests/regression.py).
+- No actual remote student records were written, and no real token used. Physical phones, Safari and user OS download policy remain untested. Public source metadata is not a credential; keep confidential records in private storage.

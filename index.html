@@ -1494,7 +1494,7 @@ updateBDTInputHints();
 <script>
 (function(){
 // GitHub profile storage: tokens remain in memory unless Remember is explicitly enabled; never exported.
-const CONFIG={owner:'',repo:'',branch:'main'};
+const CONFIG={owner:'tahoshijaman-collab',repo:'financial-assessment',branch:'main'};
 const STORE='study_permit_students_trial_v1';
 let storeReadBlocked=false;const storageError=(message)=>assessmentUI.notify('storage','Local storage unavailable',message,'error',true,false);
 const validStore=v=>v&&typeof v==='object'&&v.profiles&&typeof v.profiles==='object'&&!Array.isArray(v.profiles)&&Object.keys(v.profiles).length>0&&Object.values(v.profiles).every(p=>p&&typeof p==='object'&&p.data&&p.data.fields&&typeof p.data.fields==='object');
@@ -1503,7 +1503,7 @@ const write=(k,v)=>{if(k===STORE&&storeReadBlocked)return false;try{localStorage
 const copy=o=>JSON.parse(JSON.stringify(o));
 const DRAFT='new-student-draft';
 const TOKEN_KEY='study_permit_trial_token';
-let cfg={owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:read(TOKEN_KEY,'')};
+let cfg={owner:'',repo:'',branch:CONFIG.branch,token:read(TOKEN_KEY,'')}; // Defaults prefill the form; Save settings explicitly activates sync.
 let store=read(STORE,null);
 const real=()=>Object.entries(store.profiles).filter(([id])=>id!==DRAFT);
 const cur=()=>store.profiles[store.current];
@@ -1519,7 +1519,7 @@ bar.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:cente
 </div>
 <div data-k="cfgbox" hidden style="margin-top:14px">
 <h2>Settings &amp; important actions</h2><div class="theme-setting"><label>Display theme<select data-app-theme aria-label="Display theme"><option value="ivory">Classic Ivory</option><option value="sage">Sage &amp; Teal</option><option value="graphite">Graphite &amp; Copper</option></select></label><p class="help">Applies to this device; PDF design and student data do not change.</p></div>
-<p class="sub">Manage student JSON files and connect this assessment to GitHub.</p>
+<p class="sub">Manage student JSON files and connect this assessment to GitHub. Repository defaults are prefilled; Save settings to activate sync. Keep confidential student records in private storage.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 16px">
 <button type="button" class="secondary" data-a="export">Export JSON</button>
 <button type="button" class="secondary" data-a="impSingle">Import JSON</button>
@@ -1892,7 +1892,7 @@ async function deleteStudentFiles(id){
 }
 
 bar.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&acts[b.dataset.a])acts[b.dataset.a]()});
-bar.querySelectorAll('[data-c]').forEach(el=>el.value=cfg[el.dataset.c]||'');
+bar.querySelectorAll('[data-c]').forEach(el=>el.value=cfg[el.dataset.c]||CONFIG[el.dataset.c]||'');
 bar.querySelector('[data-remember]').checked=!!read(TOKEN_KEY,'');
 q('pick').addEventListener('change',e=>show(e.target.value));
 

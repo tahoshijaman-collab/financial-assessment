@@ -1,6 +1,6 @@
 # StudyPermit HTML5 — Code Architecture Index
 
-Source: **index.html** | SHA-256: `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4` | 808,018 bytes | 2,916 physical lines. Date: 2 January 2027.
+Source: **index.html** | SHA-256: `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6` | 808,252 bytes | 2,916 physical lines. Date: 2 January 2027.
 
 This supersedes the prior final architecture index for the HTML5/theme revision. Keep with StudyPermit_HTML5_Change_Impact_Index.md. Logical zone labels are documentation only. Exact existing DOM IDs and functions are listed below. Never use old trial line numbers for this file. After editing, verify hash, anchor and intended scope; regenerate the map.
 
@@ -63,7 +63,8 @@ This supersedes the prior final architecture index for the HTML5/theme revision.
 | CALC-13-PUBLISH | Raw model and CSV-facing map | L1394–1395; search `window.__calculation=` |
 | FN-OWN-01 | Single bank upfront owner and bounded automatic proof sizing | L1137–1152; search `ownBankCosts`, `sizeInvestorForTarget` |
 | CSV-01 | CSV output including separate investor products | L1416–1424; search `$('csvBtn').addEventListener` |
-| PROFILE-01 | Profile, GitHub and new device theme | L1498–1594; search `const STORE=` |
+| PROFILE-01 | Profile, GitHub and device theme | L1497–1594; search `const STORE=` |
+| GITCFG-01 | Public repository defaults, inactive config, fields and explicit activation | L1497, L1506, L1522, L1531–1536, L1782–1786, L1895–1896; search `const CONFIG=` and `savecfg(){` |
 | DISPLAY-01 | Generated tables ignoring hidden summary rows | L1982–2020; search `function place(anchor` |
 | PRINT-01 | Browser print card selector | L2104–2116; search `function openPrint()` |
 | UTIL-01 | Calculator number/date and scoped keyboard | L2116–2214; search `function openCalculator()` |
@@ -103,7 +104,7 @@ This supersedes the prior final architecture index for the HTML5/theme revision.
 
 ## Updated contracts and boundaries
 
-- Historical r1 UX release did not change the financial model. Current r3 retains own-only tuition and bank payments and adds explicit opt-in for other arrival expenses; other code and shared data/report contracts remain. The existing direct label/input relationship is preserved for BDT amount-in-words hints. Runtime help is read-only; private counselor notes not added. CSS-22 and JS00 plus explicitly scoped profile/save/export adapters implement the new features.
+- Historical r1 UX release did not change the financial model. The r3 model retains own-only tuition and bank payments and adds explicit opt-in for other arrival expenses; other code and shared data/report contracts remain. The existing direct label/input relationship is preserved for BDT amount-in-words hints. Runtime help is read-only; private counselor notes not added. CSS-22 and JS00 plus explicitly scoped profile/save/export adapters implement the new features.
 - Storage failures are visible and original unreadable profile data is not overwritten; Save distinguishes local persistence from GitHub snapshot success and partial master failure. Download text says requested rather than asserting OS completion.
 
 - Third palette replacement: CSS-20; third row in CSS-21; dropdown option and setAppTheme. Existing glacier device preference migrates to graphite; no profile schema change. Other palette values are unchanged.
@@ -749,3 +750,6 @@ New runtime IDs: `uxNotices`, `uxHelpDialog`, `uxHelpTitle`, `uxHelpText`. Butto
 | `blocks(r,mode)` | 2837 | Screen/checklist/guide/PDF share choice, raw estimate and both reserve amounts. |
 
 **Current policy:** Tuition including deposit and bank upfront always use sponsor own listed funds. Other arrival expenses are estimated but reduce listed funds only if the explicit Yes checkbox is selected. Default unchecked is unconfirmed, not automatically separately funded; the reconciliation checkbox confirms the selected arrangement. Bank-only and optional already-paid amounts are independent. Investor support can fund living only. See BR-02/04/05/06/07 and regression F-41–F-50.
+
+### r4 GitHub defaults
+Only JS03 changed (four source lines; no line shifts): CONFIG L1497, inactive cfg L1506, guidance L1522, initial field values L1895. `savecfg` L1782–1786, `ready` L1691, startup load L1956 and queued/idle saves L1926–1955 retain existing behavior. No DOM ID, serialized field, calculation, vendor script or layout rule changed.

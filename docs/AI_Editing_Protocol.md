@@ -1,6 +1,6 @@
 # AI Editing Protocol — controlled, minimal changes
 
-Applies to `index.html`, baseline SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
+Applies to `index.html`, baseline SHA-256 `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6`. Applies to AI and human maintainers. This is the recommended standing maintenance contract; it does not authorize future feature changes.
 
 ## 1. Before coding
 
@@ -70,3 +70,6 @@ Current operational UX: Save can retain a local profile when GitHub is not confi
 Current r3 financial boundary: own funds must pay every tuition/deposit and mandatory bank upfront payment. Other arrival costs are reserved only when explicitly opted in (default unchecked); investor support may satisfy proof sizing and eligible living costs only. Use FN-OWN-01 + I-53–I-60 for edits. Treat manual historical reserve and separate tuition source as retired, but confirmed separate other-arrival funding is allowed; review old profile payment status and preserve archived data. No unapproved financial rate or repayment change.
 
 Preserve r3 choice/reconciliation semantics. When changing the optional expense choice clear the prior confirmation; old r2 combined paid amounts cannot be silently classified as bank or optional paid. Reports distinguish all cost estimates from own listed reserve.
+
+### r4 GitHub settings boundary (I-61)
+Prefill only public metadata in JS03 CONFIG and form initialization. Active cfg remains disconnected until explicit Save settings, even when a local token was remembered. Do not embed tokens, store credentials in assessment data, or redirect existing tab settings. Test defaults, alternate destinations, mocked sync and raw model/export equality.

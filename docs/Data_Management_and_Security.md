@@ -1,6 +1,6 @@
 # Data Management and Security — storage, recovery and safe testing
 
-Source: `index.html` · SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`.
+Source: `index.html` · SHA-256 `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6`.
 
 This is a description of implemented storage behavior plus recommended safeguards. It is not a security certification, legal compliance audit or evidence of encrypted storage. Student and sponsor financial information is sensitive. Treat JSON, CSV, PDF and screenshots as confidential.
 
@@ -12,7 +12,7 @@ This is a description of implemented storage behavior plus recommended safeguard
 | `study_permit_display_theme_v1` (localStorage) | Device/origin display preference, plain theme string (ivory, sage, graphite). Former glacier maps to graphite. Not a student field. |
 | `study_permit_trial_token` (localStorage) | GitHub token stored only when Remember token is checked and settings saved; JSON-encoded string, not encrypted. Uncheck and save settings to remove it from local storage; in-memory token remains usable in the tab. |
 | `tausif_canadian_study_permit_assessment_v2` | Legacy constant in JS01; current active profile persistence is JS03. Do not assume legacy key is active or delete it without compatibility review. |
-| GitHub settings | Owner/repository/branch/token held in JS03 cfg memory; default owner/repo empty, branch main. In this revision settings are tab-scoped, except optional remembered token. |
+| GitHub settings | Owner/repository/branch/token held in JS03 cfg memory; Settings form defaults owner `tahoshijaman-collab`, repo `financial-assessment`, branch `main`. Active owner/repo stay empty until explicit Save settings. Settings remain editable and tab-scoped except the optional remembered token. |
 | Single assessment | `format: "TausifStudyPermitAssessment", version: 1, savedAt, fields, sponsorData, incomeSources, incomeItems, docStatus` |
 | Single profile wrapper | `{id,name,data}` |
 | Master | `{format:"StudyPermitMaster",version:1,savedAt,students:[{id,name,data},...]}`; master exports real profiles, not the draft. |
@@ -28,7 +28,7 @@ This is a description of implemented storage behavior plus recommended safeguard
 
 ## 3. GitHub behavior (current JS03 implementation)
 
-- With a valid configured repository and token, manual Save opens a student picker, snapshots selected `data`, and creates a timestamped file at `students/<id>/<id>_YYYY-MM-DD_HH-MM-SS[-NN].json`. A master snapshot is separately created at `master/master_YYYY-MM-DD_HH-MM-SS[-NN].json`. Each creates a new file; collisions get a suffix. Local and remote steps are not atomic; a student save can succeed while master fails. The current notification explicitly reports partial master failure; if GitHub is unconfigured the Save control can persist the named profile locally and explicitly says GitHub is not connected.
+- The r4 public identity defaults do not trigger startup remote reads/writes or activate a remembered token. Save settings explicitly connects the selected destination for the tab. Check connection remains a separate explicit action. With a valid configured repository and token, manual Save opens a student picker, snapshots selected `data`, and creates a timestamped file at `students/<id>/<id>_YYYY-MM-DD_HH-MM-SS[-NN].json`. A master snapshot is separately created at `master/master_YYYY-MM-DD_HH-MM-SS[-NN].json`. Each creates a new file; collisions get a suffix. Local and remote steps are not atomic; a student save can succeed while master fails. The current notification explicitly reports partial master failure; if GitHub is unconfigured the Save control can persist the named profile locally and explicitly says GitHub is not connected.
 - Trusted form edits schedule remote auto-save after about 30 seconds idle when configuration is ready (interval checks every 1 second). Auto-save saves pending dirty student snapshots, without a master snapshot on each auto-save. This means configuration can cause remote writes without pressing the floating Save button. Do not use real settings in tests.
 - `loadNewest()` reads the `students` tree, selects newest date-stamped per-student JSON, supports older flat files, and has legacy `master.json` fallback if no student tree. Normal load skips dirty local profiles; explicit Load from GitHub confirms a forced replacement and may discard their unsaved local edits. Do not expect all edits across devices to merge automatically. Same-second suffix ordering and concurrent devices must be tested before promising conflict-free sync.
 - Check connection checks repository/branch and POSTs a tiny unused Git blob to test write access. It does not commit a file but is not strictly read-only.

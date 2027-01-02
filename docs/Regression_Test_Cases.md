@@ -1,8 +1,8 @@
 # Regression Test Cases — repeatable release acceptance
 
-Target: `index.html`, SHA-256 `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`.
+Target: `index.html`, SHA-256 `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6`.
 
-This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 222 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
+This is the **manual/automation acceptance specification**; the current executable suite is [tests/regression.py](../tests/regression.py) and the current run records 231 passes, zero failures in [latest_results.json](../tests/latest_results.json). For every future patch do not assume previous cases pass; record fresh evidence. The runner covers a representative subset plus UX and storage checks. See [historical verification](StudyPermit_HTML5_Verification.md) for actual past results. Preserve prior evidence; record fresh evidence against the exact candidate hash. Run critical scope-specific tests plus smoke tests across unaffected areas.
 
 ## Environment and test procedure
 
@@ -191,3 +191,9 @@ Critical release blockers: wrong target/shortfall, current vs projected misstate
 - Motion: no animation with reduced-motion; display-only state unchanged across theme and mobile viewport. Help/notices hidden in print.
 - Save: local-only explicit; remote complete / partial master failure / remote failed distinct; quota failure visible and corrupt local storage never overwritten.
 - Export: generate and save actual PDFs, CSV, JSON; parse and compare to baseline; simulate Blob URL failure, confirm truthful error. Print selector and Chromium print PDF separate from ordinary OS print.
+
+### r4 GitHub identity cases (I-61)
+- Fresh page: owner/repo/main populated, token blank; no GitHub network calls. Defaults not serialized as assessment fields.
+- Remembered token: displayed, no remote calls or auto-sync until explicit Save settings; local save remains local.
+- Save settings: default destination works with mock; alternate owner/repo remain editable for the tab. Remote snapshots never include token. Reload prefilled identity and remembered token; require explicit activation again.
+- Compare entire raw model, display data, serialized assessment, PDF text/pixels and CSV bytes with verified r3 source.

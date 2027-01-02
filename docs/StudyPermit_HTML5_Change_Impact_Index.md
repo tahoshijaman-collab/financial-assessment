@@ -1,10 +1,10 @@
 # StudyPermit HTML5 — Change Impact Index
 
 Source: index.html
-SHA-256: FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4
+SHA-256: 2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6
 Companion: StudyPermit_HTML5_Code_Architecture_Index.md — current exact DOM IDs, lines and functions.
 
-This supersedes the trial index. I-01–I-44 retain original logical issue meanings; I-45–I-60 extend the router; user-reported Problems #01–07 are a different sequence. Before another patch verify fingerprint and locate exact anchor, not historical lines.
+This supersedes the trial index. I-01–I-44 retain original logical issue meanings; I-45–I-61 extend the router; user-reported Problems #01–07 are a different sequence. Before another patch verify fingerprint and locate exact anchor, not historical lines.
 
 ## Approved changes
 
@@ -64,6 +64,7 @@ EDIT only the owning code when the issue requires it. INSPECT/VERIFY related zon
 | I-38 | Save/dirty/reset | PROFILE-01 capture/blank/queued | Local draft vs GitHub save |
 | I-39 | JSON single/master | STATE-01 collect/apply, PROFILE-01 import/export | Legacy amount/access migration and docs |
 | I-40 | GitHub config/sync | JS03 api/saveSelected/loadNewest | Mock API before real operations |
+| I-61 | Prefilled GitHub identity | GITCFG-01 / JS03 CONFIG, cfg, form initialization | Keep active config disconnected until explicit Save settings; remembered token, alternate editable destination, no token export, no financial impact |
 | I-41 | Mobile dashboard/accordion | MOBILE-01 groups/apply/go/fromHash, data-ac-panel/fund/close | Shared DOM/state, desktop resize and print |
 | I-42 | Desktop sidebar/settings | JS05 route UI-SHELL CSS | Mobile map and cards |
 | I-43 | Calculator keyboard/mouse/date | UTIL-01 openCalculator/evaluateExpression, scoped keydown | Main form unaffected |
@@ -126,5 +127,8 @@ Screen-only motion/help/notifications, actual local persistence error handling a
 ## Historical r2 own-funding release
 I-53–I-57 are the new mandatory policy routers. Prior options permitting investor/separate-source tuition and manually entered arrival reserve are superseded. Review old backups before relying on recalculated figures. Preserve all unrelated rules, dates, rates, profile IDs, theme, calculator and export mechanics.
 
-## Current r3 — optional other arrival expenses
+## Historical r3 — optional other arrival expenses
 I-58–I-60 extend the existing own-cost policy. Preserve own tuition and bank upfront, but no optional expenses reserved until Yes is selected. Source confirmation and fee verification remain distinct; older profiles require confirmation again. Do not mix bank and non-bank already-paid amounts.
+
+## Current r4 — prefilled GitHub identity
+I-61: edit only JS03 CONFIG, inactive cfg, form initialization and relevant guidance. Verify settings Save, check/load, manual and idle sync with mock API; preserve token storage preference and no automatic startup connection. No financial, theme, export or schema changes.

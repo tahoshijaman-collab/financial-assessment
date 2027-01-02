@@ -1,16 +1,16 @@
 # StudyPermit — Documentation entry point
 
-**Documentation release:** 2027-01-02.r3 · Optional arrival-expense reservation  
+**Documentation release:** 2027-01-02.r4 · Prefilled GitHub connection identity  
 **Application:** Canadian Study Permit Sponsor Financial Assessment  
 **Authoritative application file:** `index.html` (one self-contained HTML5 application)  
-**Source fingerprint (SHA-256):** `FAC62C7E871123D8E6530B12AED1588FEC8894054C6D2B0D673B028E832C8BF4`  
-**Source size:** 808,018 bytes; 2,916 physical lines. Repository release r3.
+**Source fingerprint (SHA-256):** `2368A658C59621C6F543DF86226060BE1E37FDC89F60F02F34D2BFBB9EB9D5E6`  
+**Source size:** 808,252 bytes; 2,916 physical lines. Repository release r4.
 
 ## Repository source compatibility — read before editing
 
-The repository entry point `index.html` now matches the documentation SHA-256 above. It supersedes r2 (historical SHA-256 `252C93C7997A4D62845512197F4C7D115F0AF3E2AA9E164757E43D5903D2D082`) with the approved optional-other-expense rule. Tuition and bank upfront use own listed funds; other arrival estimates reduce own funds only when the Yes checkbox in Section 04 is selected. Default unchecked is unconfirmed; confirm the separate arrangement when applicable. Independent bank/other paid amounts and legacy review prevent double counting. Investor allocation remains living only. Previous repository code is retained in Git history. Verify the actual checkout hash before relying on any line number.
+The repository entry point `index.html` now matches the documentation SHA-256 above. It preserves the r3 financial model and its approved optional-other-expense rule. Tuition and bank upfront use own listed funds; other arrival estimates reduce own funds only when the Yes checkbox in Section 04 is selected. Default unchecked is unconfirmed; confirm the separate arrangement when applicable. Independent bank/other paid amounts and legacy review prevent double counting. Investor allocation remains living only. GitHub username, repository and branch are prefilled in Settings; credentials are not embedded and explicit Save settings activates sync. Existing settings remain editable for the tab. Previous repository code is retained in Git history. Verify the actual checkout hash before relying on any line number.
 
-Read [AGENTS.md](AGENTS.md) before editing. Use [tests/regression.py](tests/regression.py) for browser regression; [latest results](tests/latest_results.json) record 222 passed, zero failures. Instructions: [tests/README.md](tests/README.md).
+Read [AGENTS.md](AGENTS.md) before editing. Use [tests/regression.py](tests/regression.py) for browser regression; [latest results](tests/latest_results.json) record 231 passed, zero failures. Instructions: [tests/README.md](tests/README.md).
 
 ## Read this first
 
@@ -28,7 +28,7 @@ These nine Markdown files document the current matching application source. They
 | [Changelog_and_Version_History.md](docs/Changelog_and_Version_History.md) | Source revisions, fingerprint, rollback, release process | Version or track a change |
 | [Data_Management_and_Security.md](docs/Data_Management_and_Security.md) | Student records, browser/GitHub storage, import/export, privacy | Any profile, data or deployment change |
 
-**Historical evidence:** the verification document preserves earlier Slate Blue & Coral and Graphite & Copper audit entries; the final r3 release entry identifies the currently tested source and exact new fingerprint.
+**Historical evidence:** the verification document preserves earlier Slate Blue & Coral and Graphite & Copper audit entries; the final r4 release entry identifies the currently tested source and exact new fingerprint.
 
 ## Recommended folder layout
 
@@ -76,6 +76,6 @@ For example, “The Savings-only choice still shows FDR inputs” maps to the ap
 
 ## Release confidence and limits
 
-Current regression executed 222 assertions successfully with zero failures on Chromium 158.0.8127.0. Actual PDF/CSV/JSON downloads saved to the isolated test workspace and parsed. PDF and CSV contents changed intentionally to distinguish estimated other expenses and selected vs mandatory bank reserves; parsed downloads include exact corresponding figures. Unaffected prior raw financial domains were cross-checked. Live student-profile GitHub testing uses a mock API only; actual user browser and physical Android/iPhone/Safari remain open. Formal W3C validation is not claimed. The executable suite lives in tests/regression.py.
+Current regression executed 231 assertions successfully with zero failures on Chromium 158.0.8127.0. Actual PDF/CSV/JSON downloads saved to the isolated test workspace and parsed. The r3 optional-cost policy is unchanged; raw model, rendered data and serialized assessment match r3; PDF text and page pixels match, CSV is byte-identical. Live student-profile GitHub testing uses a mock API only; actual user browser and physical Android/iPhone/Safari remain open. Formal W3C validation is not claimed. The executable suite lives in tests/regression.py.
 
 All figures are the application's internal planning assumptions. They are not a current official immigration, banking, tax or wage determination. Use authoritative updated information and approval before changing these assumptions.

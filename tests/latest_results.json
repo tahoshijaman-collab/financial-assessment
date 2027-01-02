@@ -1,7 +1,7 @@
 {
-  "app_sha256": "fac62c7e871123d8e6530b12aed1588fec8894054c6d2b0d673b028e832c8bf4",
-  "total": 222,
-  "pass": 222,
+  "app_sha256": "2368a658c59621c6f543df86226060be1e37fdc89f60f02f34d2bfbb9eb9d5e6",
+  "total": 231,
+  "pass": 231,
   "fail": 0,
   "checks": [
     {
@@ -174,7 +174,7 @@
       "detail": []
     },
     {
-      "case": "Opt-in reproduces r2 reserve and funding consequences",
+      "case": "All raw model, rendered data and serialized assessment match r3",
       "result": "PASS"
     },
     {
@@ -756,12 +756,12 @@
       "case": "Actual download baseline-checklist.pdf",
       "result": "PASS",
       "detail": {
-        "size": 45629,
+        "size": 47069,
         "filename": "Canada_Checklist_Test_Subject.pdf"
       }
     },
     {
-      "case": "PDF checklist correctly distinguishes optional reserve from bank reserve",
+      "case": "PDF checklist unchanged text and page pixels versus r3",
       "result": "PASS"
     },
     {
@@ -795,12 +795,12 @@
       "case": "Actual download baseline-guide.pdf",
       "result": "PASS",
       "detail": {
-        "size": 48622,
+        "size": 51161,
         "filename": "Canada_Instructions_Test_Subject.pdf"
       }
     },
     {
-      "case": "PDF guide correctly distinguishes optional reserve from bank reserve",
+      "case": "PDF guide unchanged text and page pixels versus r3",
       "result": "PASS"
     },
     {
@@ -834,12 +834,12 @@
       "case": "Actual download baseline-both.pdf",
       "result": "PASS",
       "detail": {
-        "size": 91467,
+        "size": 95446,
         "filename": "Canada_Full_Test_Subject.pdf"
       }
     },
     {
-      "case": "PDF both correctly distinguishes optional reserve from bank reserve",
+      "case": "PDF both unchanged text and page pixels versus r3",
       "result": "PASS"
     },
     {
@@ -874,12 +874,12 @@
       "case": "Actual download baseline.csv",
       "result": "PASS",
       "detail": {
-        "size": 11113,
+        "size": 11511,
         "filename": "study-permit-financial-assessment.csv"
       }
     },
     {
-      "case": "CSV updated with approved own-fund fields",
+      "case": "CSV byte-identical to r3",
       "result": "PASS"
     },
     {
@@ -1006,6 +1006,42 @@
       "result": "PASS"
     },
     {
+      "case": "Fresh Settings prefilled owner, repo, branch; token empty",
+      "result": "PASS"
+    },
+    {
+      "case": "No GitHub requests on fresh page",
+      "result": "PASS"
+    },
+    {
+      "case": "Defaults excluded from assessment serialization",
+      "result": "PASS"
+    },
+    {
+      "case": "Remembered token unchanged; default identity prefilled",
+      "result": "PASS"
+    },
+    {
+      "case": "Remembered token never activates default repo without explicit settings save",
+      "result": "PASS"
+    },
+    {
+      "case": "Explicit Save settings activates prefilled destination in mock only",
+      "result": "PASS"
+    },
+    {
+      "case": "Remembered token excluded from mock snapshots",
+      "result": "PASS"
+    },
+    {
+      "case": "Reload restores prefilled identity and remembered token",
+      "result": "PASS"
+    },
+    {
+      "case": "Reload requires explicit settings save before sync",
+      "result": "PASS"
+    },
+    {
       "case": "Mock GitHub student + master snapshots confirmed",
       "result": "PASS"
     },
@@ -1039,32 +1075,32 @@
     {
       "file": "checklist.pdf",
       "bytes": 47069,
-      "sha256": "4811d436a7654734244b14166a6f5630ad6c9b7d434f16ffefd9ede69fc242a4"
+      "sha256": "679d909b60fb64527b648babf8f3cd60bda3e14a7e55a7bbb8306a96e533322a"
     },
     {
       "file": "baseline-checklist.pdf",
-      "bytes": 45629,
-      "sha256": "19cfeb1fe48acdb581461a9388e0014d3feb7f48517e9f9fb167c93330a60990"
+      "bytes": 47069,
+      "sha256": "2aa0c4b6db522e0b7923b5cdfd985ab6310bbb99675c35678e648f4360895427"
     },
     {
       "file": "guide.pdf",
       "bytes": 51161,
-      "sha256": "eb81593363c341840f67e2d000581af2f59361b80934d56b67f12abae9f66de7"
+      "sha256": "9390bba166026180f02bdc44f4f4c79406097449dea668727731939fbd83c210"
     },
     {
       "file": "baseline-guide.pdf",
-      "bytes": 48622,
-      "sha256": "70bd73425237b8d89808ceaf52c662b2dd2275496628cbc2a9d8824cb8d25701"
+      "bytes": 51161,
+      "sha256": "2b04d74c0f3a882a050957438388c4c3d5804e4d42c5fbc4255c691de9d11fdb"
     },
     {
       "file": "both.pdf",
       "bytes": 95446,
-      "sha256": "68c86e3e4f2b8f75c7cdc007f8846dab2508355de65336da9a415eaf956dbb21"
+      "sha256": "3d2adcf7168ac63869fdfb3db3e7a886867613617dc0723e748a7ce06946bb1c"
     },
     {
       "file": "baseline-both.pdf",
-      "bytes": 91467,
-      "sha256": "6f89aae0fe9ec4f9634217c9d74908c718630e16a003aa6e654a4544fce79172"
+      "bytes": 95446,
+      "sha256": "e00e088237a16771a41d4e1f6247dccf86795a1533246dc6abab0f8196ec0ee6"
     },
     {
       "file": "assessment.csv",
@@ -1073,13 +1109,13 @@
     },
     {
       "file": "baseline.csv",
-      "bytes": 11113,
-      "sha256": "8994e9891f21edf51fbafc26329f37a8e8c785c43e6bad9c701e22884f510eb2"
+      "bytes": 11511,
+      "sha256": "fe92cd16c2e93dd67eacfc9c3171f2fed0020cb3c627f851279db39268e4f220"
     },
     {
       "file": "guide-separate-costs.pdf",
       "bytes": 50978,
-      "sha256": "e10b1c0776eb295f60977ff35da2ae2e0fa3afda0786a1a20cf0aea1efdb5ad1"
+      "sha256": "30d0ff44c0f872a7cc8be82335eb5cbb8d2063803ae2331ccfa48496acd1979a"
     },
     {
       "file": "assessment-separate-costs.csv",
